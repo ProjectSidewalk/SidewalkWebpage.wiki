@@ -1,6 +1,6 @@
 ## Welcome to the Developer Notes!
 
-This page will be used to keep track of any extraneous conditions that exists in the any of the releases that would affect the analysis of the data collected.
+This page will be used to keep track of any extraneous conditions that exists in any of the releases that would affect the analysis of the data collected.
 
 ### v1 and v2 releases
 There are few things to note when analyzing the data stored in the database from v1 and v2 releases. They are listed as follows:
