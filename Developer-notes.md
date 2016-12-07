@@ -2,8 +2,8 @@
 
 This page will be used to keep track of any extraneous conditions that exists in any of the releases that would affect the analysis of the data collected.
 
-### v1 and v2 releases
-There are few things to note when analyzing the data stored in the database from v1 and v2 releases. They are listed as follows:
+### v2 release
+There are few things to note when analyzing the data stored in the database till the v2 release date. They are listed as follows:
 
 * `task_start` column in the `audit_task` table actually stores the session start date i.e. the time when /audit page was loaded by the user. So all the tasks done during this one load has the same `task_start` date. The actual taskStart date can be found in the `audit_task_interaction` table by looking at the timestamp associated with `TaskStart` event. The `task_end` date is accurate in the `audit_task` table.
 
