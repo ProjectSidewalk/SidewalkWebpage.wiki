@@ -1,0 +1,19 @@
+Here's an overview of the process we follow to contribute new code to the [sidewalk repo](https://github.com/ProjectSidewalk/SidewalkWebpage). 
+
+The production server, [projectsidewalk.io](projectsidewalk.io), runs the main `master` branch of the git repo which contains stable code. For adding new features, fixing issues and bugs, we have another branch called `develop`. When you are to work on an issue, you need to create a branch for your work from the `develop` branch (since it has the latest code). To name your branch, follow this convention:
+
+`<git-issue-no>-<main category>-issue-description`
+
+E.g. Say you are developing for this issue: https://github.com/ProjectSidewalk/SidewalkWebpage/issues/474
+
+So the name of the branch would be: `474-admin-update-activities-table`
+
+Here, 'admin' is the main category. More examples could be landing-page, faq, onboarding etc. For some issues, there might not be a category. In those cases, just omit that part from the branch name. 
+
+This nomenclature helps to automatically add a label 'work-in-progress' to the issue you are working on when you publish the branch to the repo.
+
+Finally, when you submit a pull-request that will be reviewed before we merge it with develop (and consequently to master), write descriptive titles and most importantly, in the pull request description, mention the following things:
+1. "Resolves/Fixes #issue-number" Write either the words "Resolves" or "Fixes" along with the issue/bug number. This will automatically add the "pull-request-submitted" label to the issue you are working on and to the pull request. For an example, [see this PR](https://github.com/ProjectSidewalk/SidewalkWebpage/pull/458).
+2. Add a brief description of main changes you made and if it would have any side-effects to other parts of the application. Again, refer to the previous example for reference.
+
+The automatic labeling ('work-in-progress' or 'pull-request-submitted') is done by [waffebot](https://waffle.io/) that we use for managing issues. Hence, the requirements. 
