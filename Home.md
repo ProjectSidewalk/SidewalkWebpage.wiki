@@ -1,1 +1,1 @@
-Welcome to the SidewalkWebpage wiki!
+Welcome to the SidewalkWebpage wiki! Please click on the pages to the right of this text area to get started.
