@@ -4,7 +4,7 @@ The production server, [projectsidewalk.io](projectsidewalk.io), runs the main `
 
 `<git-issue-no>-<main category>-issue-description`
 
-E.g. You are developing for this issue: https://github.com/ProjectSidewalk/SidewalkWebpage/issues/474
+E.g. You are implementing a fix for this issue: https://github.com/ProjectSidewalk/SidewalkWebpage/issues/474
 
 So the name of the branch would be: `474-admin-update-activities-table`
 
