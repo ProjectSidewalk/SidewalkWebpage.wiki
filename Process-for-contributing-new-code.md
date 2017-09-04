@@ -20,4 +20,4 @@ The automatic labeling ('work-in-progress' or 'pull-request-submitted') is done 
 
 **Things to keep in mind:**
 1. Keep the PR small - only related to the issue in hand. Don't try to solve too many issues in one PR.
-2. Before submitting PRs for UI related issues, provide a before and after screenshot in the _issue thread_ first. The team will provide their comments and we will come to a conclusion there. Then submit the PR. The PR thread should be then reserved for all comments related to the implementation and things that come during testing.
+2. Before submitting PRs for UI related issues, provide a before and after screenshot in the _issue thread_ first. The team will provide their comments and we will come to a conclusion there. Then submit the PR. The PR thread should be reserved for all comments related to the implementation and things that come during testing.
