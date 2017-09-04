@@ -17,3 +17,7 @@ Finally, when you [submit a pull-request](https://help.github.com/articles/creat
 2. Add a brief description of main changes you made and if it would have any side-effects to other parts of the application. Again, refer to the previous example for reference.
 
 The automatic labeling ('work-in-progress' or 'pull-request-submitted') is done by [waffebot](https://waffle.io/) that we use for managing issues. Hence, the requirements. Ask before closing an issue associated with a pull-request. The protocol is to test the fix on both `develop` and `master` before being approved for this.
+
+**Things to keep in mind:**
+1. Keep the PR small - only related to the issue in hand. Don't try to solve too many issues in one PR.
+2. Before submitting PRs for UI related issues, provide a before and after screenshot in the _issue thread_ first. The team will provide their comments and we will come to a conclusion there. Then submit the PR. The PR thread should be then reserved for all comments related to the implementation and things that come during testing.
