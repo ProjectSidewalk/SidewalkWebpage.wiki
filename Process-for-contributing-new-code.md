@@ -16,7 +16,7 @@ Finally, when you [submit a pull-request](https://help.github.com/articles/creat
 1. "Resolves/Fixes `<#issue-number>`": Write either the words "Resolves" or "Fixes" along with the issue/bug number. This will automatically add the "pull-request-submitted" label to the issue you are working on and to the pull request. For an example, [see this PR](https://github.com/ProjectSidewalk/SidewalkWebpage/pull/458).
 2. Add a brief description of main changes you made and if it would have any side-effects to other parts of the application. Again, refer to the previous example for reference.
 
-The automatic labeling ('work-in-progress' or 'pull-request-submitted') is done by [waffebot](https://waffle.io/) that we use for managing issues. Hence, the requirements. Ask before closing an issue associated with a pull-request. The protocol is to test the fix on both the issue branch and `develop` before being approved for this.
+The automatic labeling ('work-in-progress' or 'pull-request-submitted') is done by [waffebot](https://waffle.io/) that we use for managing issues. Hence, the requirements. Ask before closing an issue associated with a pull-request. The protocol is to test the fix on both the issue branch and `develop` before closing the issue.
 
 **Things to keep in mind:**
 1. Keep the PR small - only related to the issue in hand. Don't try to solve too many issues in one PR.
