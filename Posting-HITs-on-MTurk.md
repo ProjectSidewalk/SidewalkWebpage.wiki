@@ -1,7 +1,7 @@
 What to do before posting HITs:
 - Make sure no one is working on ground truth (GT) when you redeploy
   - Check to see if anyone is currently working by looking at most recent amt_asmt entries
-  - Send an email to Steven and I saying that you want to redeploy, so we should wait until
+  - Send an email to Steven and me (Mikey) saying that you want to redeploy, so we should wait until
     further notice from you to audit again
   - If someone WAS working on GT, wait for them to respond to the email, or check back
     occasionally to make sure that they have stopped
