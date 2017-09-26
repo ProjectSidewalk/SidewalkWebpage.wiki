@@ -1,6 +1,10 @@
 Here's an overview of the process we follow to contribute new code to the [sidewalk repo](https://github.com/ProjectSidewalk/SidewalkWebpage). 
 
-The production server, [projectsidewalk.io](projectsidewalk.io), runs the main `master` branch of the git repo which contains stable code. For adding new features, fixing issues and bugs, we have another branch called `develop`. When you start to work on an issue, you need to create a branch for your work from the `develop` branch (since it has the latest code). To name your branch, follow this convention:
+## Branch for Solving Issues
+The production server, [projectsidewalk.io](projectsidewalk.io), runs the main `master` branch of the git repo which contains stable code. For adding new features, fixing issues and bugs, we have another branch called `develop`. When you start to work on an issue, you need to create a branch for your work from the `develop` branch (since it has the latest code). 
+
+## Issue Branch Naming Conventions
+To name your branch, follow this convention:
 
 `<git-issue-no>-<main category>-issue-description`
 
@@ -12,6 +16,7 @@ Here, 'admin' is the main category. More examples could be 'landing-page', 'faq'
 
 This nomenclature helps to automatically add a label 'work-in-progress' to the issue you are working on when you publish the branch to the repo and provides a good descriptive branch name.
 
+## Submitting PRs
 Finally, when you [submit a pull-request](https://help.github.com/articles/creating-a-pull-request/) that will be reviewed before we merge it with `develop` branch (and consequently to `master` branch), write descriptive titles and most importantly, in the pull request description, mention the following things:
 1. "Resolves/Fixes `<#issue-number>`": Write either the words "Resolves" or "Fixes" along with the issue/bug number. It needs to be added when you **create the PR**. This will automatically add the "pull-request-submitted" label to the issue you are working on and to the pull request. For an example, [see this PR](https://github.com/ProjectSidewalk/SidewalkWebpage/pull/458).
 2. Add a brief description of the main changes you made and if it would have any side-effects to other parts of the application. Again, refer to the previous example for reference.
