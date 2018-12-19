@@ -16,10 +16,17 @@ Here, 'admin' is the main category. More examples could be 'landing-page', 'faq'
 
 This nomenclature helps to automatically add a label 'work-in-progress' to the issue you are working on when you publish the branch to the repo and provides a good descriptive branch name.
 
+## Testing your Contribution
+To test out changes that will affect different users different ways, you should test your code locally.
+1. To login as a normal user: Simply create an account and login via the "Sign in" button in the top right of the page.
+2. To login as a mechanical turk user, visit `localhost:9000/?referrer=mturk&hitId=h1&workerId=worker_bob&assignmentId=a1` instead of `localhost:9000`.
+3. To login as a researcher/admin, you have to manually change your role id. To do this, open the `user_role` table in the database, and change the `role_id` corresponding to your `user_id` to 3 (Researcher) or 4 (Administrator). These IDs are defined in the `role` table. 
+   - To find your `user_id`, you can search through the recent `webpage_activity` table entries
+
 ## Submitting PRs
 Finally, when you [submit a pull-request](https://help.github.com/articles/creating-a-pull-request/) that will be reviewed before we merge it with `develop` branch (and consequently to `master` branch), write descriptive titles and include the issue number (e.g. `#408: <PR Title>`) in the title. Finally, in the pull request description, mention the following things:
 1. "Resolves/Fixes `<#issue-number>`": Write either the words "Resolves" or "Fixes" along with the issue/bug number. It needs to be added when you **create the PR**. This will automatically add the "pull-request-submitted" label to the issue you are working on and to the pull request. For an example, [see this PR](https://github.com/ProjectSidewalk/SidewalkWebpage/pull/458). 
-2. Add a brief description of the main changes you made and if it would have any side-effects to other parts of the application. Again, refer to the previous example for reference.
+2. Add a brief description of the main changes you made and if it would have any side-effects to other parts of the application. Again, refer to the previous example for reference. Additionally, it is always nice if you give instructions to other users on how to test your changes.
 
 The automatic labeling ('work-in-progress' or 'pull-request-submitted') is done by [waffebot](https://waffle.io/) that we use for managing issues. Hence, the requirements. Ask before closing an issue associated with a pull-request. The protocol is to test the fix on both the issue branch and `develop` before closing the issue.
 
