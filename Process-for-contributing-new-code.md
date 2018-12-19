@@ -17,7 +17,7 @@ Here, 'admin' is the main category. More examples could be 'landing-page', 'faq'
 This nomenclature helps to automatically add a label 'work-in-progress' to the issue you are working on when you publish the branch to the repo and provides a good descriptive branch name.
 
 ## Testing your Contribution
-To test out changes that will affect different users different ways, you should test your code locally.
+To test out changes that will affect different users in different ways, you should test your code locally.
 1. To login as a normal user: Simply create an account and login via the "Sign in" button in the top right of the page.
 2. To login as a mechanical turk user, visit `localhost:9000/?referrer=mturk&hitId=h1&workerId=worker_bob&assignmentId=a1` instead of `localhost:9000`.
 3. To login as a researcher/admin, you have to manually change your role id. To do this, open the `user_role` table in the database, and change the `role_id` corresponding to your `user_id` to 3 (Researcher) or 4 (Administrator). These IDs are defined in the `role` table. 
