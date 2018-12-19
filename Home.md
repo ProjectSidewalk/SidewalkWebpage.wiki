@@ -1,6 +1,6 @@
 Welcome to Project Sidewalk! 
 
-To contributing code, follow these steps:
+To contribute code, follow these steps:
 
 1. Set up your dev environment by following the README instructions in our [Instructions repo.](https://github.com/ProjectSidewalk/Instructions)
 2. Pick an issue to work on, then follow our [instructions for contributing new code.](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Process-for-contributing-new-code)
