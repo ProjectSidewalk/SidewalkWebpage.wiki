@@ -53,12 +53,12 @@ This is intended to be a nearly comprehensive guide for how to download a new ci
 - Create a new unique index for the streets
     - Go to the properties for the streets layer -> Fields -> Field Calculator
     - Give the output field a name like road_id, choose row number to output and click Ok.
-- **TODO** Get the endpoints of the newly split streets
+- Get the endpoints of the newly split streets
     - Install the "Locate points along lines" plugin
     - Use the plugin with the input layer roads as the input layer, a large interval, checking "keep attributes" and "Add endpoints"
 - Create a new unique index for the nodes in the same way as for the streets
 - Add the latitude and longitude to the endpoints of the streets
-    - Go to Vector -> Geometry Tools -> Export/Add Geometry Columns (they will be added as attributes called 'x' and 'y')
+    - Go to Vector -> Geometry Tools -> Export/Add Geometry Columns (they will be added as attributes called 'xcoord' and 'ycoord')
 - **TODO** set  up a database for the data to go in
     - create a database dump with just the structure of the sidewalk database (keep it in plain SQL). You can do this using Valentina Studio by right-clicking on the "sidewalk" schema and clicking "Create Dump". Make sure to _not_ check the "Include CREATE DATABASE statement" box.
     - [valentina-dump-structure.png]
