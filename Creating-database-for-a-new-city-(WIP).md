@@ -81,8 +81,8 @@ This is intended to be a nearly comprehensive guide for how to download a new ci
     - [qgis-new-postgis-connection.png]
     - Go to Database -> DB Manager -> DB Manager -> PostGIS -> your database
     - Click on Import vector layer, choose the layer with your nodes, put it in the "sidewalk" schema, call it qgis_node, fill in the Primary key w/ the unique key you made, make sure to check "Create single-part geometries instead of multi-part"
-    - Click on Import vector layer, choose the layer with your roads, put it in the "sidewalk" schema, call it qgis_road, fill in the Primary key w/ the unique key you made
-    - Click on Import vector layer, choose the layer with your polygons, put it in the "sidewalk" schema, call it qgis_region, fill in the Primary key w/ the unique key you made
+    - Click on Import vector layer, choose the layer with your roads, put it in the "sidewalk" schema, call it qgis_road, fill in the Primary key w/ the unique key you made. Make sure to check the box to make them single-part.
+    - Click on Import vector layer, choose the layer with your polygons, put it in the "sidewalk" schema, call it qgis_region, fill in the Primary key w/ the unique key you made. Make sure to check the box to make them single-part.
 
 ### Getting the database tables filled correctly
 
@@ -112,7 +112,8 @@ Now we take the data that we put into the database and reformat it and put it in
 * Add the tutorial street edge from DC into the database. _NOTE_ you may have to choose a different `street_edge_id` if there are more than 15250 streets in your city. Then it will need to be parameterized by city.
     ```
     INSERT INTO street_edge(street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
-        SELECT 15250, '0102000020E6100000040000007C9E3F6D544453C00A2E56D460784340ECF7C43A554453C02B685A6265784340F29A5775564453C0C4D2C08F6A784340F73DEAAF574453C0B0CBF09F6E784340', -77.067653, 38.940455, -77.067852, 38.940876, 'tertiary', FALSE, '2015-11-17 04:20:19.46+00'
+        SELECT MAX(street_edge_id) + 1, '0102000020E6100000040000007C9E3F6D544453C00A2E56D460784340ECF7C43A554453C02B685A6265784340F29A5775564453C0C4D2C08F6A784340F73DEAAF574453C0B0CBF09F6E784340', -77.067653, 38.940455, -77.067852, 38.940876, 'tertiary', FALSE, '2015-11-17 04:20:19.46+00'
+        FROM street_edge
     ```
 * Initialize the `street_edge_priority` table
     ```
