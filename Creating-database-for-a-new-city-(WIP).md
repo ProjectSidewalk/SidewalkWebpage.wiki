@@ -109,7 +109,7 @@ Now we take the data that we put into the database and reformat it and put it in
     INSERT INTO osm_way_street_edge (osm_way_id, street_edge_id)
         SELECT osm_id, road_id FROM qgis_road
     ```
-* Add the tutorial street edge from DC into the database. _NOTE_ you may have to choose a different `street_edge_id` if there are more than 15250 streets in your city. Then it will need to be parameterized by city.
+* Add the tutorial street edge from DC into the database. We are just giving it a new street edge id that should be added to the `cityparams.conf` file.
     ```
     INSERT INTO street_edge(street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
         SELECT MAX(street_edge_id) + 1, '0102000020E6100000040000007C9E3F6D544453C00A2E56D460784340ECF7C43A554453C02B685A6265784340F29A5775564453C0C4D2C08F6A784340F73DEAAF574453C0B0CBF09F6E784340', -77.067653, 38.940455, -77.067852, 38.940876, 'tertiary', FALSE, '2015-11-17 04:20:19.46+00'
@@ -144,5 +144,6 @@ Now we take the data that we put into the database and reformat it and put it in
     * Then fill in the tutorial street with an arbitrary `region_id`. This is a hack that probably needs to be updated somehow.
         ```
         INSERT INTO street_edge_region (street_edge_id, region_id)
-            SELECT 15250, 1;
+            SELECT MAX(street_edge_id), 1
+            FROM street_edge;
         ```
