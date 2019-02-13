@@ -137,4 +137,5 @@ Now we take the data that we put into the database and reformat it and put it in
         ```
 * Verify that everything worked by visiting the landing page and audit pages.
 * Create an "Owner" account for both Jon and Mikey.
+* Delete the `qgis_*` table from the databases.
 * Create a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
