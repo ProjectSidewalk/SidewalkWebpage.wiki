@@ -59,23 +59,11 @@ This is intended to be a nearly comprehensive guide for how to download a new ci
 - Create a new unique index for the nodes in the same way as for the streets
 - Add the latitude and longitude to the endpoints of the streets
     - Go to Vector -> Geometry Tools -> Export/Add Geometry Columns (they will be added as attributes called 'xcoord' and 'ycoord')
-- **TODO** set  up a database for the data to go in
-    - create a database dump with just the structure of the sidewalk database (keep it in plain SQL). You can do this using Valentina Studio by right-clicking on the "sidewalk" schema and clicking "Create Dump". Make sure to _not_ check the "Include CREATE DATABASE statement" box.
-    - [valentina-dump-structure.png]
-    - create a dump of the records of the following tables: label_type, mission_type, play_evolutions, region_type, role, survey_category_option, survey_option, survey_question, tag, teaser (maybe?). You can do this by right-clicking on a table in Valentina Studio and clicking "Create Dump". You will then be able to choose which tables to dump. Make sure to only dump the records, not the structure.
-    - [valentina-dump-tables-1.png]
-    - [valentina-dump-tables-2.png]
-    - NOTE the tables you need to save records of may change between deployments; you should be looking to save things that aren't changed while the system is live (label_type, for example)
-    - Now restore a new empty database from these two dumps you made
-        - In your VM, run
-        ```
-        createdb -T template0 sidewalk-<new-city-name>
-        psql sidewalk-<new-city-name>
-        CREATE EXTENSION postgis;
-        \q
-        ```
-        - Then in Valentina Studio, you should be able to right-click on the "sidewalk-<new-city-name>" schema and click "Load Dump". Start with the dump of the structure. The only errors you get should be about unrecognized configuration parameters, and those errors are not important. You can then do the same thing for the dump with the tables. Now you have an empty database ready!
-    - **TODO** can we get rid of the region_type table?
+- Create a blank database:
+    ```
+    createdb -T template0 <new-db-name>
+    psql -d <new-db-name> -a -f schema.sql
+    ```
 - **TODO** put the data in the database
     - Connect your database to QGIS by going to Layer -> Add Layer -> Add PostGISLayers...
     - [qgis-new-postgis-connection.png]
@@ -147,3 +135,6 @@ Now we take the data that we put into the database and reformat it and put it in
             SELECT MAX(street_edge_id), 1
             FROM street_edge;
         ```
+* Verify that everything worked by visiting the landing page and audit pages.
+* Create an "Owner" account for both Jon and Mikey.
+* Create a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
