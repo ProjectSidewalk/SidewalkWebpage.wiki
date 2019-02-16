@@ -48,7 +48,8 @@ This is intended to be a nearly comprehensive guide for how to download a new ci
     - Input layer should be the newly split roads, intersect layer the city boundary polygon
     - [intersect-polygon.png]
 - Make sure you have single-linestrings not multi-linestrings: Use the Processing->Toolbox->Multipart to Singleparts tool.
-- **TODO** Split lines based on their length (no longer than 500ft?)
+- **TODO** Split lines based on their length (no longer than 250ft?)
+    - Get an estimate for how long 250 ft is in degrees (possibly using [this site](http://www.csgnetwork.com/degreelenllavcalc.html).
     - Processing -> Toolbox -> v.split.length
 - Create a new unique index for the streets
     - Go to the properties for the streets layer -> Fields -> Field Calculator
