@@ -1,4 +1,3 @@
-# Editing the tutorial
 This document will serve as a basic outline for how the current onboarding tutorial is set up so that you can more quickly edit the tutorial in the event of future changes.
 
 ***
