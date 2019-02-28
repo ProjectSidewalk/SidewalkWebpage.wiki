@@ -136,7 +136,16 @@ Now we take the data that we put into the database and reformat it and put it in
             SELECT MAX(street_edge_id), 1
             FROM street_edge;
         ```
+* Fix the primary key sequences for tables that had data in the schema by running these queries:
+    ```
+    SELECT setval('label_type_label_type_id_seq', (SELECT MAX(label_type_id) from sidewalk.label_type));
+    SELECT setval('mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from sidewalk.mission_type));
+    SELECT setval('role_role_id_seq', (SELECT MAX(role_id) from sidewalk.role));
+    SELECT setval('survey_category_option_survey_category_option_id_seq', (SELECT MAX(survey_category_option_id) from sidewalk.survey_category_option));
+    SELECT setval('survey_question_survey_question_id_seq', (SELECT MAX(survey_question_id) from sidewalk.survey_question));
+    SELECT setval('tag_tag_id_seq', (SELECT MAX(tag_id) from sidewalk.tag));
+    ```
+* Visit the landing page using an incognito window. Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database.
 * Verify that everything worked by visiting the landing page and audit pages.
-* Create an "Owner" account for both Jon and Mikey.
 * Delete the `qgis_*` table from the databases.
 * Create a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
