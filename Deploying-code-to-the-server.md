@@ -10,7 +10,7 @@
 1. Create a pull request from develop to master named v<new_version number> e.g. v4.3.8. This would be merged into master. I always create this PR the day I will push the changes to the server. This way I know when the new version was deployed.
     1. In the description, I list the changes that were done since the last version.
     1. See example - https://github.com/ProjectSidewalk/SidewalkWebpage/pull/1175 Both issue numbers and their PR numbers are mentioned.
-    1. To know which changes were merged since the last update, I usually list the closed PRs sorted by “recently updated”. Sometimes it includes PRs that were from previous versions if they were updated in any way. So I double check by looking at the commits that will be merged to master to see what were the changes since last merge.
+    1. To know which changes were merged since the last update, I usually list the closed PRs sorted by “recently updated”. Sometimes it includes PRs that were from previous versions if they were updated in any way. Github also shows how long ago the PR was merged, so make sure to check that for every PR you reference.
 1. Merge it with the master
     1. This will automatically trigger a code pull and container rebuild on sidewalk.cs.washington.edu. It should take a few minutes for the rebuild to occur, but you should then be able to see the new code there.
 
