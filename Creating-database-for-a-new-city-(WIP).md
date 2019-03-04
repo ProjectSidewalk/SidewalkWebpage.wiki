@@ -43,9 +43,9 @@ This is intended to be a nearly comprehensive guide for how to download a new ci
     - NOTE if you downloaded data in another format, the attribute might be called "highway" instead of "type".
 - Split lines along intersections
     - Processing -> Toolbox -> QGIS geoalgorithms -> Vector overlay tools -> Split lines with lines (use roads for input and split layers)
-- Filter within city limits
+- Filter within city limits and apply `region_id` to streets
     - Go to Vector -> Geoprocessing tools -> Intersection
-    - Input layer should be the newly split roads, intersect layer the city boundary polygon
+    - Input layer should be the newly split roads, intersect layer the neighborhood polygons
     - [intersect-polygon.png]
 - Make sure you have single-linestrings not multi-linestrings: Use the Processing->Toolbox->Multipart to Singleparts tool.
 - **TODO** Split lines based on their length (no longer than 250ft?)
