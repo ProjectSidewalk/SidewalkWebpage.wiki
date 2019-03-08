@@ -6,7 +6,7 @@
 
         `DELETE FROM version WHERE version_id = '4.3.8';`
     1. Push with the following commit message: "<old_version_number> -> <new_version_number>" e.g. "4.3.7 -> 4.3.8"
-1. The changes will be automatically pushed to the sidewalk-test server within the next 15 minutes. Test all the changes once on the test server.
+1. The changes will be automatically pushed to the sidewalk-test server within the next 30 minutes. Test all the changes once on the test server.
 1. Create a pull request from develop to master named v<new_version number> e.g. v4.3.8. This would be merged into master. I always create this PR the day I will push the changes to the server. This way I know when the new version was deployed.
     1. In the description, I list the changes that were done since the last version.
     1. See example - https://github.com/ProjectSidewalk/SidewalkWebpage/pull/1175 Both issue numbers and their PR numbers are mentioned.
