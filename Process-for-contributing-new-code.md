@@ -19,7 +19,7 @@ This nomenclature helps to automatically add a label 'work-in-progress' to the i
 ## Testing your Contribution
 To test out changes that will affect different users in different ways, you should test your code locally.
 1. To login as a normal user: Simply create an account and login via the "Sign in" button in the top right of the page.
-2. To login as a mechanical turk user, visit `localhost:9000/?referrer=mturk&hitId=h1&workerId=worker_bob&assignmentId=a1` instead of `localhost:9000`.
+2. To login as a mechanical turk user, visit `localhost:9000/?referrer=mturk&hitId=h1&workerId=worker1&assignmentId=a1&minutes=60` instead of `localhost:9000`.
 3. To login as a researcher/admin, you have to manually change your role id. To do this, open the `user_role` table in the database, and change the `role_id` corresponding to your `user_id` to 3 (Researcher) or 4 (Administrator). These IDs are defined in the `role` table. 
    - To find your `user_id`, you can search through the recent `webpage_activity` table entries
 4. To run the mocha tests, enter the `public/javascripts/SVLabel/spec` directory, find the respective `<module-name>SpecRunner.html` file (e.g. `RibbonSpecRunner.html` for the `ribbon` module) in the directory named after the module that you changed and open it in your preferred browser. This should bring up an html page outlining the results for the mocha tests for that specific js module. Furthermore, there is a `SpecRunner.html` file in the `public/javascripts/SVLabel/spec` directory which runs all mocha spec tests.
