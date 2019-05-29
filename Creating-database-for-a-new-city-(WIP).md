@@ -149,3 +149,18 @@ Now we take the data that we put into the database and reformat it and put it in
 * Verify that everything worked by visiting the landing page and audit pages.
 * Delete the `qgis_*` table from the databases.
 * Create a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
+
+### Get a server set up with this database.
+Email Jason (jhowe@cs.washington.edu) asking to set up a new server for this city. Here is a template email:
+Hey Jason,
+
+I believe we are ready to roll out a Seattle production server! Here are the specs I remember needing...
+
+* The URL should be sidewalk-sea-test.cs.washington.edu
+* We would like a redirect from sidewalk-seattle-test.cs.washington.edu to the above
+* We want it running the develop branch of https://github.com/ProjectSidewalk/SidewalkWebpage (including the same auto-deploy webhook as sidewalk-newberg-test.cs (on any push to master, not using release tags)
+* I have attached a database dump to use.
+* The environment variable "SIDEWALK_CITY_ID" should be set to "seattle-wa"
+* Make sure the two key files (special_api_key.txt and google_maps_api_key.txt) are in the root directory of the project, like all the other servers (I am attaching them again for convenience)
+* Make sure I have access to the database on barb
+* Would like the same permissions on the database as for the others. Here is what I can remember in case it is useful: SELECT on everything, TRUNCATE on the region_completion table, need SELECT on the spatial_ref_sys table.
