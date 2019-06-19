@@ -24,4 +24,4 @@ Here are some common problems we've encountered with potential solutions.
     sed -i 's/\r//g' db/init.sh
     sed -i 's/\r//g' db/import-dump.sh
     ```
-    You will then want to run `docker exec -it projectsidewalk-db sh -c "/opt/init.sh"` manually before running your `make import-dump` command again.
+    If you are on Mac then you may want to replace `sed -i 's/\r//g'` with `ex -bsc '%!awk "{sub(/\r/,\"\")}1"' -cx`You will then want to run `docker exec -it projectsidewalk-db sh -c "/opt/init.sh"` manually before running your `make import-dump` command again.
