@@ -19,9 +19,14 @@ Here are some common problems we've encountered with potential solutions.
     sh: 1: /opt/import-dump.sh: not found
     ```
 
-    This is a known problem ([#1527](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/1527)). The issue is your files somehow have Windows style line endings, which breaks the shell scripts. You can fix it by running the following lines from outside the Docker shell:
+    This is a known problem ([#1527](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/1527)). The issue is your files somehow have Windows style line endings, which breaks the shell scripts. If you are on Linux or Windows, you can fix it by running the following lines from outside the Docker shell:
     ```
     sed -i 's/\r//g' db/init.sh
     sed -i 's/\r//g' db/import-dump.sh
     ```
-    If you are on Mac then you may want to replace `sed -i 's/\r//g'` with `ex -bsc '%!awk "{sub(/\r/,\"\")}1"' -cx`You will then want to run `docker exec -it projectsidewalk-db sh -c "/opt/init.sh"` manually before running your `make import-dump` command again.
+    If you are on Mac then you will want to run this instead:
+    ```
+    ex -bsc '%!awk "{sub(/\r/,\"\")}1"' -cx db/init.sh
+    ex -bsc '%!awk "{sub(/\r/,\"\")}1"' -cx db/import-dump.sh
+    ```
+    You will then want to run `docker exec -it projectsidewalk-db sh -c "/opt/init.sh"` manually before running your `make import-dump` command again.
