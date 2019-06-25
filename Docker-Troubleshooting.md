@@ -21,8 +21,8 @@ Here are some common problems we've encountered with potential solutions.
 
     This is a known problem ([#1527](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/1527)). The issue is your files somehow have Windows style line endings, which breaks the shell scripts. If you are on Linux or Windows, you can fix it by running the following lines from outside the Docker shell:
     ```
-    sed -i 's/\r//g' db/init.sh
-    sed -i 's/\r//g' db/import-dump.sh
+    sed -i "s/\r//g" db/init.sh
+    sed -i "s/\r//g" db/import-dump.sh
     ```
     If you are on Mac then you will want to run this instead:
     ```
