@@ -1,4 +1,4 @@
-Here's an overview of the process we follow to contribute new code to the [sidewalk repo](https://github.com/ProjectSidewalk/SidewalkWebpage). 
+Here's an overview of the process we follow to contribute new code to the [sidewalk repo](https://github.com/ProjectSidewalk/SidewalkWebpage). As you write code, also make sure to follow our [style guide](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Style-Guide).
 
 ## `develop` Branch for Resolving Issues
 The production server, [projectsidewalk.io](projectsidewalk.io), runs the main `master` branch of the git repo which contains stable code. For adding new features, fixing issues and bugs, we have another branch called `develop`. When you start to work on an issue, you need to create a branch for your work from the `develop` branch (since it has the latest code). 
