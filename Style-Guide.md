@@ -1,0 +1,15 @@
+### General guidelines
+1. Keep lines <=120 characters long whenever it doesn't negatively impact readability.
+1. Comments should start with a space and a capital letter, and they should end with a period.
+    ```
+    // This is the correct style.
+    //this is incorrect
+    ```
+1. End all files with a newline character. You can tell if you did not by looking at your PR on Github.
+
+### JavaScript guidelines
+1. If you are adding new JavaScript files, try to use [ECMA6](https://www.w3schools.com/js/js_es6.asp) instead of [ECMA5](https://www.w3schools.com/js/js_es5.asp). However, most of our code was written using ECMA5, and if you are editing a file that is entirely written using ECMA5, keep with that standard in your edits.
+
+### Scala guidelines
+
+### PostgreSQl guildelines
