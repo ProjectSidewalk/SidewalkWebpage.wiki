@@ -30,3 +30,33 @@ Here are some common problems we've encountered with potential solutions.
     ex -bsc '%!awk "{sub(/\r/,\"\")}1"' -cx db/import-dump.sh
     ```
     You will then want to run `docker exec -it projectsidewalk-db sh -c "/opt/init.sh"` manually before running your `make import-dump` command again.
+
+     If you continue to get this error, run the following lines outside the Docker shell:
+     ```
+     (Get-Content -Raw "db\import-dump.sh").Endswith("`r`n")
+     (Get-Content -Raw "db\init.sh").Endswith("`r`n")
+     ```
+     Which should both return `False`. 
+     If they return `False` and you still receive the error, run the following lines:
+     ```
+     docker ps -a
+     docker stop CONTAINER_ID
+     docker rm CONTAINER_ID
+     docker images
+     docker rmi IMAGE_ID (Make sure to do the ID of projectsidewalk/web)
+     docker rmi IMAGE_ID (Make sure to do the ID of projectsidewalk/db)
+     ```
+     And then run the `make dev` command again.
+
+     If they return 'True' and you still receive the error, then the previous `sed` commands did not convert your line endings from Windows style to Unix style, so you should run:
+     ```
+     (Get-Content -Raw "db\import-dump.sh").Replace("`r`n","`n") | Set-Content ""db\import-dump.sh" -Force
+
+     (Get-Content -Raw "db\init.sh").Replace("`r`n","`n") | Set-Content ""db\init.sh" -Force
+     ```
+     Which should fix the line endings in the case that the `sed` commands did not. Now run:
+     ```
+     (Get-Content -Raw "db\import-dump.sh").Endswith("`r`n")
+     (Get-Content -Raw "db\init.sh").Endswith("`r`n")
+     ```
+     And make sure these are both False and continue as described above.
