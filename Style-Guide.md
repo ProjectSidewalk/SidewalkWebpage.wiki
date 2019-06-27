@@ -9,6 +9,15 @@
 
 ### JavaScript guidelines
 1. If you are adding new JavaScript files, try to use [ECMA6](https://www.w3schools.com/js/js_es6.asp) instead of [ECMA5](https://www.w3schools.com/js/js_es5.asp). However, most of our code was written using ECMA5, and if you are editing a file that is entirely written using ECMA5, keep with that standard in your edits.
+1. If you are declaring multiple variables, add a `var` on each line:
+    ```
+    var do;
+    var this;
+    ```
+    ```
+    var not,
+        this;
+    ```
 
 ### Scala guidelines
 
