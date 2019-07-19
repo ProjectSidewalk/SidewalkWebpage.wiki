@@ -15,11 +15,11 @@
 |ContextMenu_TextBoxBlur|The text box has gone out of focus indicating the user has clicked out of it or closed the context menu|
 |KeyboardShortcut_ModeSwitch_NoSidewalk|The keyboard shortcut to enter the No Sidewalk labeling mode is used|
 |LabelingCanvas_FinishLabeling|The user has placed a label on the canvas (but not yet created severity/notes). Note that they can remove the label later. <br/><br/>After placing a label on the canvas, these events are fired: `LabelingCanvas_MouseDown`, `LowLevelEvent_mousedown`, `ContextMenu_Open`, `LabelingCanvas_FinishLabeling`, `ModeSwitch_Walk`, `LabelingCanvas_MouseUp`, `LowLevelEvent_mouseup`, `LowLevelEvent_click`, `LowLevelEvent_mouseout`, `LowLevelEvent_mouseover`<br/>|
-|LabelingCanvas_MouseDown|The user has pressed down on the mouse while the cursor is displayed the selected label|
+|LabelingCanvas_MouseDown|The user has pressed down on the mouse while the cursor is displayed the selected label|`x:{x},y:{y}`|
 |LabelingCanvas_MouseOut|The cursor have moved outside of the map section of the page where labels can be placed|
-|LabelingCanvas_MouseUp|The user has released the mouse while the cursor is displayed the selected label|
-|LowLevelEvent_keydown|A key is pressed and is in the down position|
-|LowLevelEvent_keyup|A key has been released from its down position|
+|LabelingCanvas_MouseUp|The user has released the mouse while the cursor is displayed the selected label|`x:{x},y:{y}`|
+|LowLevelEvent_keydown|A key is pressed and is in the down position|`keyCode:{}`|
+|LowLevelEvent_keyup|A key has been released from its down position|`keyCode:{}`|
 |LowLevelEvent_mousedown|The user pressed their mouse anywhere on the page|`cursorX:{x},cursorY:{y}`|
 |LowLevelEvent_mousemove|The user moved their mouse anywhere on the page|`cursorX:{x},cursorY:{y}`|
 |LowLevelEvent_mouseout|The user moved their mouse out of a clickable element (for example, a button, the arrows on the road, a link)|`cursorX:{x},cursorY:{y}`|
