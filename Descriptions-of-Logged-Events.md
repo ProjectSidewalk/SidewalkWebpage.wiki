@@ -11,7 +11,7 @@
 |ContextMenu_OKButtonClick|The user has pressed the OK button on the label context menu|`auditTaskId:{}`|
 |ContextMenu_Open|The user has opened the label context menu|`auditTaskId:{}`|
 |ContextMenu_RadioChange|The user has changed the severity rating of a label|`LabelType:{},RadioValue:{},auditTaskId:{}`|
-|ContextMenu_TagAdded|The user had added a tag to their label in the label context menu|
+|ContextMenu_TagAdded|The user had added a tag to their label in the label context menu|`tagId:{},tagName:{},auditTaskId:{}`|
 |ContextMenu_TextBoxBlur|The text box has gone out of focus indicating the user has clicked out of it or closed the context menu|
 |KeyboardShortcut_ModeSwitch_NoSidewalk|The keyboard shortcut to enter the No Sidewalk labeling mode is used|
 |LabelingCanvas_FinishLabeling|The user has placed a label on the canvas (but not yet created severity/notes). Note that they can remove the label later. <br/><br/>After placing a label on the canvas, these events are fired: `LabelingCanvas_MouseDown`, `LowLevelEvent_mousedown`, `ContextMenu_Open`, `LabelingCanvas_FinishLabeling`, `ModeSwitch_Walk`, `LabelingCanvas_MouseUp`, `LowLevelEvent_mouseup`, `LowLevelEvent_click`, `LowLevelEvent_mouseout`, `LowLevelEvent_mouseover`<br/>|
