@@ -30,11 +30,11 @@
 * **ModeSwitch_Obstacle** : The user has entered the mode to label an Obstacle
 * **ModeSwitch_SurfaceProblem** : The user has entered the mode to label a Surface Problem
 * **ModeSwitch_Walk** : The user has entered the explore mode to navigate around the map
-* **PanoId_Changed** : The user has moved into a different pano
+* **PanoId_Changed** : The user has moved into a new pano
 * **POV_Changed** : The current view of the map has changed
 * **RefreshTracker** : Information is sent to the backend either once a mission is completed or a certain amount of interactions has been logged.
 * **TaskEnd** : The user has completed their current audit task
 * **TaskStart** : The user has started a new audit task
-* **ViewControl_DoubleClick** : The cursor has changed to display that indicates the mouse has been double clicked
-* **ViewControl_MouseDown** : The cursor has changed to display that indicates a mouse is being pressed
-* **ViewControl_MouseUp** : The cursor has changed to display that the mouse has been released
+* **ViewControl_DoubleClick** : The cursor has double-clicked on the pano
+* **ViewControl_MouseDown** : The cursor has pressed their mouse down on the pano
+* **ViewControl_MouseUp** : The cursor has released their mouse on the pano
