@@ -26,7 +26,7 @@
 |LowLevelEvent_mouseover|The user moved their mouse over a clickable element|`cursorX:{x},cursorY:{y}`|
 |LowLevelEvent_mouseup|The user released their mouse anywhere on the page|`cursorX:{x},cursorY:{y}`|
 |LowLevelEvent_click|The user has completed a full click with their mouse. For example, when a user clicks anywhere on the page, `LowLevelEvent_mousedown`, `LowLevelEvent_mouseup`, and `LowLevelEvent_click` are fired in that order.|`cursorX:{x},cursorY:{y}`|
-|LowLevelEvent_dblclick|The user has double-clicked with their mouse|`cursorX:{x},cursorY:{y}`|
+|LowLevelEvent_dblclick|The user has double-clicked with their mouse|
 |MissionComplete|The user finished a mission|`missionId:{},missionType:audit,distanceMeters:{},regionId:{}`|
 |ModeSwitch_NoCurbRamp|The user has entered the mode to label No Curb Ramp. Differs from `Click_ModeSwitch_NoCurbRamp` in that this doesn't require a click (e.g. the user used a keyboard shortcut.) For example, when a user clicks on the `NoCurbRamp` switch, `Click_ModeSwitch_NoCurbRamp`, `ModeSwitch_NoCurbRamp`, and `LowLevelEvent_click` are fired in that order.|
 |ModeSwitch_NoSidewalk|The user has entered the mode to label No Sidewalk|
@@ -39,5 +39,5 @@
 |TaskEnd|The user has completed their current audit task|
 |TaskStart|The user has started a new audit task|
 |ViewControl_DoubleClick|The cursor has double-clicked on the pano|
-|ViewControl_MouseDown|The cursor has pressed their mouse down on the pano|
-|ViewControl_MouseUp|The cursor has released their mouse on the pano
+|ViewControl_MouseDown|The cursor has pressed their mouse down on the pano|`cursorX:{x},cursorY:{y}`|
+|ViewControl_MouseUp|The cursor has released their mouse on the pano|`cursorX:{x},cursorY:{y}`|
