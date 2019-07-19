@@ -19,13 +19,13 @@
 * **LowLevelEvent_dblclick** : The user has double-clicked with their mouse
 * **LowLevelEvent_keydown** : A key is pressed and is in the down position
 * **LowLevelEvent_keyup** :A key has been released from its down position
-* **LowLevelEvent_mousedown** : The user has pressed down on their mouse
-* **LowLevelEvent_mousemove** :The user has moved their mouse position
-* **LowLevelEvent_mouseout** : The user has moved their mouse out of the area of the certain part of the webpage
-* **LowLevelEvent_mouseover** : The user has moved their mouse over a new part of the webpage
-* **LowLevelEvent_mouseup** : The user has released their mouse
-* **MissionComplete** : The user has finished a mission
-* **ModeSwitch_NoCurbRamp** : The user has entered the mode to label No Curb Ramp
+* **LowLevelEvent_mousedown** : The user pressed their mouse anywhere on the page
+* **LowLevelEvent_mousemove** :The user moved their mouse anywhere on the page
+* **LowLevelEvent_mouseout** : The user moved their mouse out of a clickable element (for example, a button, the arrows on the road, a link)
+* **LowLevelEvent_mouseover** : The user moved their mouse over a clickable element
+* **LowLevelEvent_mouseup** : The user released their mouse anywhere on the page
+* **MissionComplete** : The user finished a mission
+* **ModeSwitch_NoCurbRamp** : The user has entered the mode to label No Curb Ramp. Differs from `Click_ModeSwitch_NoCurbRamp` in that this doesn't require a click (e.g. the user used a keyboard shortcut.) For example, when a user clicks on the `NoCurbRamp` switch, `Click_ModeSwitch_NoCurbRamp`, `ModeSwitch_NoCurbRamp`, and `LowLevelEvent_click` are fired in that order.
 * **ModeSwitch_NoSidewalk** : The user has entered the mode to label No Sidewalk
 * **ModeSwitch_Obstacle** : The user has entered the mode to label an Obstacle
 * **ModeSwitch_SurfaceProblem** : The user has entered the mode to label a Surface Problem
