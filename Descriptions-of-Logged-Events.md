@@ -15,8 +15,6 @@
 * **LabelingCanvas_MouseDown** : The user has pressed down on the mouse while the cursor is displayed the selected label
 * **LabelingCanvas_MouseOut** : The cursor have moved outside of the map section of the page where labels can be placed
 * **LabelingCanvas_MouseUp** : The user has released the mouse while the cursor is displayed the selected label
-* **LowLevelEvent_click** : The user has completed a full click with their mouse
-* **LowLevelEvent_dblclick** : The user has double-clicked with their mouse
 * **LowLevelEvent_keydown** : A key is pressed and is in the down position
 * **LowLevelEvent_keyup** :A key has been released from its down position
 * **LowLevelEvent_mousedown** : The user pressed their mouse anywhere on the page
@@ -24,6 +22,8 @@
 * **LowLevelEvent_mouseout** : The user moved their mouse out of a clickable element (for example, a button, the arrows on the road, a link)
 * **LowLevelEvent_mouseover** : The user moved their mouse over a clickable element
 * **LowLevelEvent_mouseup** : The user released their mouse anywhere on the page
+* **LowLevelEvent_click** : The user has completed a full click with their mouse. For example, when a user clicks anywhere on the page, `LowLevelEvent_mousedown`, `LowLevelEvent_mouseup`, and `LowLevelEvent_click` are fired in that order.
+* **LowLevelEvent_dblclick** : The user has double-clicked with their mouse
 * **MissionComplete** : The user finished a mission
 * **ModeSwitch_NoCurbRamp** : The user has entered the mode to label No Curb Ramp. Differs from `Click_ModeSwitch_NoCurbRamp` in that this doesn't require a click (e.g. the user used a keyboard shortcut.) For example, when a user clicks on the `NoCurbRamp` switch, `Click_ModeSwitch_NoCurbRamp`, `ModeSwitch_NoCurbRamp`, and `LowLevelEvent_click` are fired in that order.
 * **ModeSwitch_NoSidewalk** : The user has entered the mode to label No Sidewalk
