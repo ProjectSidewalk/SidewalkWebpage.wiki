@@ -5,6 +5,7 @@
     // This is the correct style.
     //this is incorrect
     ```
+1. Use spaces instead of tabs.
 1. End all files with a newline character. You can tell if you did not by looking at your PR on Github.
 
 ### JavaScript guidelines
