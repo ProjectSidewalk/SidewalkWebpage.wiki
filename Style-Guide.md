@@ -7,6 +7,10 @@
     ```
 1. Use spaces instead of tabs.
 1. End all files with a newline character. You can tell if you did not by looking at your PR on Github.
+1. Commit messages on Github should be descriptive. Say what change you actually made to the code. Here are some common commit messages people make that are not descriptive enough:
+    * Fixes #880
+    * Addresses feedback from PR
+    * Update ModalMissionComplete.js
 
 ### JavaScript guidelines
 1. If you are adding new JavaScript files, try to use [ECMA6](https://www.w3schools.com/js/js_es6.asp) instead of [ECMA5](https://www.w3schools.com/js/js_es5.asp). However, most of our code was written using ECMA5, and if you are editing a file that is entirely written using ECMA5, keep with that standard in your edits.
