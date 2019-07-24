@@ -60,3 +60,5 @@ Here are some common problems we've encountered with potential solutions.
      (Get-Content -Raw "db\init.sh").Endswith("`r`n")
      ```
      And make sure these are both False and continue as described above.
+
+1. If it seems like commands that you run using `make` are just not working, first try reinstalling `make`. If the issue persists, one workaround has been to look at the `Makefile` and manually run each command that `make` is an alias for whenever you need to run something. For example, if you wanted to run `make ssh target=web`, you would instead run `docker exec -it projectsidewalk-web /bin/bash` (you can see where the comes from by looking at the `Makefile`).
