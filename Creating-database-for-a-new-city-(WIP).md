@@ -163,4 +163,4 @@ I believe we are ready to roll out a Seattle production server! Here are the spe
 * The environment variable "SIDEWALK_CITY_ID" should be set to "seattle-wa"
 * Make sure the two key files (special_api_key.txt and google_maps_api_key.txt) are in the root directory of the project, like all the other servers (I am attaching them again for convenience)
 * Make sure I have access to the database on barb
-* Would like the same permissions on the database as for the others. Here is what I can remember in case it is useful: SELECT on everything, TRUNCATE on the region_completion table, need SELECT on the spatial_ref_sys table.
+* Would like the same permissions on the database as for the others (which was full r/w permission).
