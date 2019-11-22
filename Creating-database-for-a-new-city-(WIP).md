@@ -47,7 +47,7 @@ Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 
 #### Create a new unique index for the regions
 - Go to the properties for the region layer -> Fields -> Field Calculator
-- Give the output field a name like region_id, choose row number to output and click Ok.
+- Give the output field the name `region_id`, choose row number to output and click Ok.
 ![](images/field-calculator-street.png)
 
 #### Import the street data
@@ -75,13 +75,13 @@ Use the Processing->Toolbox->Multipart to Singleparts tool.
 
 #### Create a new unique index for the streets
 - Go to the properties for the streets layer -> Fields -> Field Calculator
-- Give the output field a name like road_id, choose row number to output and click Ok.
+- Give the output field the name `road_id`, choose row number to output and click Ok.
 
 #### Get the endpoints of the newly split streets
 - Install the "Locate points along lines" plugin
 - Use the plugin with the input layer roads as the input layer, a large interval, checking "keep attributes" and "Add endpoints"
 
-#### Create a new unique index for the nodes in the same way as for the streets
+#### Create a new unique index for the nodes in the same way as for the streets (called `node_id`)
 
 #### Add the latitude and longitude to the endpoints of the streets
 Go to Vector -> Geometry Tools -> Export/Add Geometry Columns (they will be added as attributes called 'xcoord' and 'ycoord')
@@ -94,11 +94,10 @@ psql -d <new-db-name> -a -f schema.sql
 
 #### **TODO** put the data in the database
 - Connect your database to QGIS by going to Layer -> Add Layer -> Add PostGISLayers...
-- [qgis-new-postgis-connection.png]
 - Go to Database -> DB Manager -> DB Manager -> PostGIS -> your database
-- Click on Import vector layer, choose the layer with your nodes, put it in the "sidewalk" schema, call it qgis_node, fill in the Primary key w/ the unique key you made, make sure to check "Create single-part geometries instead of multi-part"
-- Click on Import vector layer, choose the layer with your roads, put it in the "sidewalk" schema, call it qgis_road, fill in the Primary key w/ the unique key you made. Make sure to check the box to make them single-part.
-- Click on Import vector layer, choose the layer with your polygons, put it in the "sidewalk" schema, call it qgis_region, fill in the Primary key w/ the unique key you made. Make sure to check the box to make them single-part.
+- Click on Import vector layer, choose the layer with your nodes, put it in the "sidewalk" schema, call it `qgis_node`, fill in the primary key with `node_id`, make sure to check "Create single-part geometries instead of multi-part"
+- Click on Import vector layer, choose the layer with your roads, put it in the "sidewalk" schema, call it `qgis_road`, fill in the primary key with `road_id`. Make sure to check the box to make them single-part.
+- Click on Import vector layer, choose the layer with your polygons, put it in the "sidewalk" schema, call it `qgis_region`, fill in the primary key `region_id`. Make sure to check the box to make them single-part.
 
 ## Getting the database tables filled correctly
 
