@@ -1,79 +1,106 @@
 This is intended to be a nearly comprehensive guide for how to download a new city's data from OpenStreetMap, transform it to be in the format we need for Project Sidewalk, and put it into a fresh database. It is a work in progress, and is only based off of my (Mikey's) experience creating the database for Newberg, OR thus far.
 
-- Downloading data: We typically use https://extract.bbbike.org/ to download the data from OpenStreetMap. Just make a bounding box that encompasses the entire city (but try to make it as small as possible while still getting the whole city). You can see the boundaries of a city using lots of different tools, including Google Maps. An ESRI Shapefile works as an output format.
-- Downloading data on city limits / neighborhoods
-    - First try and find the data available for download on the city's website. This was super easy for DC, as they have a big open data initiative, but other places (especially smaller places like Newberg, OR) may not have that data readily available for download online. If you can't find it online, it is best to contact the city to ask for this information, because I can't imagine how they wouldn't have those files somewhere.
-    - If you need to get in touch with the city, you can try and find the boundary data elsewhere on the internet in the meantime. This is the site I've used for this: https://wambachers-osm.website/boundaries/. I've found that the boundary data can also be out of date (can cross-reference with what the boundary looks like in Google Maps). If the boundary in this open dataset seems to match up with Google Maps exactly, I wouldn't worry so much about getting the exact data from the city government.
-- Install QGIS (https://www.qgis.org/en/site/forusers/download.html)
-- Importing a shapefile into QGIS: Go to Layer -> Add layer -> Add vector layer, and find the .shp file
-- Make sure projection is EPSG:4326, WGS 84
-    - Check the CRS (coordinate reference system) by going to the properties for each layer you add and checking the General tab
-    - If the CRS is not EPSG:4326, WGS 84, exit the properties, right click on the layer and choose Save As... Pick the correct CRS there. This will tranform the shapefile and save a new version in the correct CRS.
-- You may have to filter the data you get to only have the city boundary.
-    - I will typically right-click on the layer to open the attribute table to search for an attribute to filter on.
-    - Then right-click on the layer and go to Filter..., you should be able to write a simple filter there in SQL style (e.g., `"Boundary" = 'City Limit'`).
-- Make sure you have a single-polygon not a multi-polygon:
-    - You will want to fill in any holes using the Processing->Toolbox->Delete Holes tool.
-    - Then you will want to convert the polygon from a multi-polygon to a single-polygon using the Processing->Toolbox->Multipart to Singleparts tool.
-- If there is no neighborhood data, you may have to create "neighborhoods" yourself by splitting up the city manually
-    - Install the digitizing tools plugin
-    - Create a new line layer: Layer -> Create Layer -> New Shapefile Layer...
-    - Make sure you can snap vertices of lines together: Settings -> Snapping Options -> snap to vertex & tolerance at ~0.001
-    - If you are creating `n` "neighborhoods", you probably want `n - 1` multilinestrings. The best way to describe how to create the lines is to show:
-        - First, toggle editing, then click on "Add Feature"
-        - Each time you add a new multiline, make sure to snap to the nodes from the other multilines you already drew
-        ![](images/line1.png)
-        ![](images/line2.png)
-        ![](images/line3.png)
-        ![](images/line4.png)
-    - Now you want to split the city based on those lines. For each of the `n - 1` lines you created:
-        - Select one of the lines (maybe there is a better way to select one, but I've been using the attribute table to do it).
-        - Select the chunk of the city that still needs to be split further.
-        - Toggle the polygon for editing and use the "Split selected features with selected line from another layer" in the new digitizing tools toolbar
-        - The city polygon should now be split along that that multiline, as seen below:
-        ![](images/first-region-split.png)
-- Create a new unique index for the regions
-    - Go to the properties for the region layer -> Fields -> Field Calculator
-    - Give the output field a name like region_id, choose row number to output and click Ok.
-    ![](images/field-calculator-street.png)
-- Import the street data: If it is in shapefile format, you should be able to just import the roads.shp file. If it is in the OSM format, you should be able to select just the "lines" (shouldn't need the multilinestrings).
-- Filtering the streets
-    - In QGIS, right click on the polylines layer and click on "Filter"
-    - Add the line `"type" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential')`
-    - NOTE if you downloaded data in another format, the attribute might be called "highway" instead of "type".
-- Split lines along intersections
-    - Processing -> Toolbox -> QGIS geoalgorithms -> Vector overlay tools -> Split lines with lines (use roads for input and split layers)
-- Filter within city limits and apply `region_id` to streets
-    - Go to Vector -> Geoprocessing tools -> Intersection
-    - Input layer should be the newly split roads, intersect layer the neighborhood polygons
-    - [intersect-polygon.png]
-- Make sure you have single-linestrings not multi-linestrings: Use the Processing->Toolbox->Multipart to Singleparts tool.
-- **TODO** Split lines based on their length (no longer than 250ft?)
-    - Get an estimate for how long 250 ft is in degrees (possibly using [this site](http://www.csgnetwork.com/degreelenllavcalc.html).
-    - Processing -> Toolbox -> v.split.length
-- Create a new unique index for the streets
-    - Go to the properties for the streets layer -> Fields -> Field Calculator
-    - Give the output field a name like road_id, choose row number to output and click Ok.
-- Get the endpoints of the newly split streets
-    - Install the "Locate points along lines" plugin
-    - Use the plugin with the input layer roads as the input layer, a large interval, checking "keep attributes" and "Add endpoints"
-- Create a new unique index for the nodes in the same way as for the streets
-- Add the latitude and longitude to the endpoints of the streets
-    - Go to Vector -> Geometry Tools -> Export/Add Geometry Columns (they will be added as attributes called 'xcoord' and 'ycoord')
-- Create a blank database:
-    ```
-    createdb -T template0 <new-db-name>
-    psql -d <new-db-name> -a -f schema.sql
-    ```
-- **TODO** put the data in the database
-    - Connect your database to QGIS by going to Layer -> Add Layer -> Add PostGISLayers...
-    - [qgis-new-postgis-connection.png]
-    - Go to Database -> DB Manager -> DB Manager -> PostGIS -> your database
-    - Click on Import vector layer, choose the layer with your nodes, put it in the "sidewalk" schema, call it qgis_node, fill in the Primary key w/ the unique key you made, make sure to check "Create single-part geometries instead of multi-part"
-    - Click on Import vector layer, choose the layer with your roads, put it in the "sidewalk" schema, call it qgis_road, fill in the Primary key w/ the unique key you made. Make sure to check the box to make them single-part.
-    - Click on Import vector layer, choose the layer with your polygons, put it in the "sidewalk" schema, call it qgis_region, fill in the Primary key w/ the unique key you made. Make sure to check the box to make them single-part.
+## Prepare the road network using QGIS
 
-### Getting the database tables filled correctly
+#### Downloading road network data
+We typically use https://extract.bbbike.org/ to download the data from OpenStreetMap. Just make a bounding box that encompasses the entire city (but try to make it as small as possible while still getting the whole city). You can see the boundaries of a city using lots of different tools, including Google Maps. An ESRI Shapefile works as an output format.
+
+#### Downloading data on city limits / neighborhoods
+- First try and find the data available for download on the city's website. This was super easy for DC, as they have a big open data initiative, but other places (especially smaller places like Newberg, OR) may not have that data readily available for download online. If you can't find it online, it is best to contact the city to ask for this information, because I can't imagine how they wouldn't have those files somewhere.
+- If you need to get in touch with the city, you can try and find the boundary data elsewhere on the internet in the meantime. This is the site I've used for this: https://wambachers-osm.website/boundaries/. I've found that the boundary data can also be out of date (can cross-reference with what the boundary looks like in Google Maps). If the boundary in this open dataset seems to match up with Google Maps exactly, I wouldn't worry so much about getting the exact data from the city government.
+
+#### Install QGIS
+https://www.qgis.org/en/site/forusers/download.html
+
+#### Importing a shapefile into QGIS
+Go to Layer -> Add layer -> Add vector layer, and find the .shp file
+
+#### Make sure projection is EPSG:4326, WGS 84
+- Check the CRS (coordinate reference system) by going to the properties for each layer you add and checking the General tab
+- If the CRS is not EPSG:4326, WGS 84, exit the properties, right click on the layer and choose Save As... Pick the correct CRS there. This will tranform the shapefile and save a new version in the correct CRS.
+
+#### Make sure you have a single-polygon not a multi-polygon:
+- You will want to fill in any holes using the Processing->Toolbox->Delete Holes tool.
+- Then you will want to convert the polygon from a multi-polygon to a single-polygon using the Processing->Toolbox->Multipart to Singleparts tool.
+
+#### If there is no neighborhood data, you may have to create "neighborhoods" yourself by splitting up the city manually
+<details>
+    <summary>hopefully you have neighborhoods and don't need to do this</summary>
+
+- Install the digitizing tools plugin
+- Create a new line layer: Layer -> Create Layer -> New Shapefile Layer...
+- Make sure you can snap vertices of lines together: Settings -> Snapping Options -> snap to vertex & tolerance at ~0.001
+- If you are creating `n` "neighborhoods", you probably want `n - 1` multilinestrings. The best way to describe how to create the lines is to show:
+    - First, toggle editing, then click on "Add Feature"
+    - Each time you add a new multiline, make sure to snap to the nodes from the other multilines you already drew
+    ![](images/line1.png)
+    ![](images/line2.png)
+    ![](images/line3.png)
+    ![](images/line4.png)
+- Now you want to split the city based on those lines. For each of the `n - 1` lines you created:
+    - Select one of the lines (maybe there is a better way to select one, but I've been using the attribute table to do it).
+    - Select the chunk of the city that still needs to be split further.
+    - Toggle the polygon for editing and use the "Split selected features with selected line from another layer" in the new digitizing tools toolbar
+    - The city polygon should now be split along that that multiline, as seen below:
+    ![](images/first-region-split.png)
+</details>
+
+#### Create a new unique index for the regions
+- Go to the properties for the region layer -> Fields -> Field Calculator
+- Give the output field a name like region_id, choose row number to output and click Ok.
+![](images/field-calculator-street.png)
+
+#### Import the street data
+If it is in shapefile format, you should be able to just import the roads.shp file. If it is in the OSM format, you should be able to select just the "lines" (shouldn't need the multilinestrings).
+
+#### Filtering the streets
+- In QGIS, right click on the polylines layer and click on "Filter"
+- Add the line `"type" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential')`
+- NOTE if you downloaded data in another format, the attribute might be called "highway" instead of "type".
+
+#### Split lines along intersections
+- Processing -> Toolbox -> QGIS geoalgorithms -> Vector overlay tools -> Split lines with lines (use roads for input and split layers)
+
+#### Filter within city limits and apply `region_id` to streets
+- Go to Vector -> Geoprocessing tools -> Intersection
+- Input layer should be the newly split roads, intersect layer the neighborhood polygons
+- [intersect-polygon.png]
+
+#### Make sure you have single-linestrings not multi-linestrings
+Use the Processing->Toolbox->Multipart to Singleparts tool.
+
+#### **TODO** Split lines based on their length (no longer than 250ft?)
+- Get an estimate for how long 250 ft is in degrees (possibly using [this site](http://www.csgnetwork.com/degreelenllavcalc.html)).
+- Processing -> Toolbox -> v.split.length
+
+#### Create a new unique index for the streets
+- Go to the properties for the streets layer -> Fields -> Field Calculator
+- Give the output field a name like road_id, choose row number to output and click Ok.
+
+#### Get the endpoints of the newly split streets
+- Install the "Locate points along lines" plugin
+- Use the plugin with the input layer roads as the input layer, a large interval, checking "keep attributes" and "Add endpoints"
+
+#### Create a new unique index for the nodes in the same way as for the streets
+
+#### Add the latitude and longitude to the endpoints of the streets
+Go to Vector -> Geometry Tools -> Export/Add Geometry Columns (they will be added as attributes called 'xcoord' and 'ycoord')
+
+#### Create a blank database:
+```
+createdb -T template0 <new-db-name>
+psql -d <new-db-name> -a -f schema.sql
+```
+
+#### **TODO** put the data in the database
+- Connect your database to QGIS by going to Layer -> Add Layer -> Add PostGISLayers...
+- [qgis-new-postgis-connection.png]
+- Go to Database -> DB Manager -> DB Manager -> PostGIS -> your database
+- Click on Import vector layer, choose the layer with your nodes, put it in the "sidewalk" schema, call it qgis_node, fill in the Primary key w/ the unique key you made, make sure to check "Create single-part geometries instead of multi-part"
+- Click on Import vector layer, choose the layer with your roads, put it in the "sidewalk" schema, call it qgis_road, fill in the Primary key w/ the unique key you made. Make sure to check the box to make them single-part.
+- Click on Import vector layer, choose the layer with your polygons, put it in the "sidewalk" schema, call it qgis_region, fill in the Primary key w/ the unique key you made. Make sure to check the box to make them single-part.
+
+## Getting the database tables filled correctly
 
 Now we take the data that we put into the database and reformat it and put it into the correct tables so that we can actually run Project Sidewalk using this database. This is all in the form of SQL queries.
 
@@ -150,7 +177,7 @@ Now we take the data that we put into the database and reformat it and put it in
 * Delete the `qgis_*` table from the databases.
 * Create a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
 
-### Get a server set up with this database.
+## Get a server set up with this database.
 Email Jason (jhowe@cs.washington.edu) asking to set up a new server for this city. Here is a template email:
 Hey Jason,
 
@@ -166,6 +193,6 @@ I believe we are ready to roll out a Seattle production server! Here are the spe
 * Would like the same permissions on the database as for the others (which was full r/w permission).
 
 
-### Changes to config/cityparams.conf file
+## Changes to config/cityparams.conf file
 * For the lat/lng bounds, I typically use Google Maps to get the lat-lng for the center of the city. Then I play around with the bound parameters a bit, refreshing to look at a map on the website until I find that I can pan an amount that feels similar to how much you can pan on the servers for other cities.
 * You'll need to create a new Google Analytics ID for this city. Login at analytics.google.com, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file.
