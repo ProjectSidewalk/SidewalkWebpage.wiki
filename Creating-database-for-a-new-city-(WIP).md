@@ -113,64 +113,64 @@ Now we take the data that we put into the database and reformat it and put it in
         FROM (
             SELECT qgis_road.road_id, qgis_road.geom, qgis_road.type,
                    MAX(node_id) AS max_node_id, MIN(node_id) AS min_node_id
-            FROM qgis_road
-            INNER JOIN qgis_node ON qgis_road.road_id = qgis_node.road_id
+            FROM sidewalk.qgis_road
+            INNER JOIN sidewalk.qgis_node ON qgis_road.road_id = qgis_node.road_id
             GROUP BY qgis_road.road_id
         ) "min_max_road"
-        INNER JOIN qgis_node n1 ON min_max_road.max_node_id = n1.node_id
-        INNER JOIN qgis_node n2 ON min_max_road.min_node_id = n2.node_id
+        INNER JOIN sidewalk.qgis_node n1 ON min_max_road.max_node_id = n1.node_id
+        INNER JOIN sidewalk.qgis_node n2 ON min_max_road.min_node_id = n2.node_id
     ```
 * Fill in the `osm_way_street_edge` table to link streets to their original OSM ways.
     ```
-    INSERT INTO osm_way_street_edge (osm_way_id, street_edge_id)
-        SELECT osm_id, road_id FROM qgis_road
+    INSERT INTO sidewalk.osm_way_street_edge (osm_way_id, street_edge_id)
+        SELECT osm_id, road_id FROM sidewalk.qgis_road
     ```
 * Add the tutorial street edge from DC into the database. We are just giving it a new street edge id that should be added to the `cityparams.conf` file.
     ```
-    INSERT INTO street_edge(street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
+    INSERT INTO sidewalk.street_edge(street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
         SELECT MAX(street_edge_id) + 1, '0102000020E6100000040000007C9E3F6D544453C00A2E56D460784340ECF7C43A554453C02B685A6265784340F29A5775564453C0C4D2C08F6A784340F73DEAAF574453C0B0CBF09F6E784340', -77.067653, 38.940455, -77.067852, 38.940876, 'tertiary', FALSE, '2015-11-17 04:20:19.46+00'
-        FROM street_edge
+        FROM sidewalk.street_edge
     ```
 * Initialize the `street_edge_priority` table
     ```
-    INSERT INTO street_edge_priority (street_edge_id, priority)
+    INSERT INTO sidewalk.street_edge_priority (street_edge_id, priority)
         SELECT street_edge_id, 1
-        FROM street_edge
+        FROM sidewalk.street_edge
         WHERE deleted = FALSE;
     ```
 * Fill in the `region` table using the `qgis_region` table. _NOTE_ fill in the `data_source` column in a way that seems appropriate. The `description` column also may need to be modified in some way.
     ```
-    INSERT INTO region (region_id, region_type_id, data_source, description, geom, deleted)
+    INSERT INTO sidewalk.region (region_id, region_type_id, data_source, description, geom, deleted)
         SELECT region_id, 2, 'Keith.McKinnon@newbergoregon.gov', boundary, geom, FALSE
-        FROM qgis_region;
+        FROM sidewalk.qgis_region;
     ```
 * Add the neighborhood names into the `region_property` table. I first added the entries with the query below, then manually edited the `value` column to contain the correct neighborhood names. A better method should be found for larger cities where you don't have to manually create the neighborhoods.
     ```
-    INSERT INTO region_property(region_id, key, value)
-        SELECT region_id, 'Neighborhood Name', 'Newberg'
-        FROM qgis_region;
+    INSERT INTO sidewalk.region_property(region_id, key, value)
+        SELECT region_id, 'Neighborhood Name', neighborhood_name
+        FROM sidewalk.qgis_region;
     ```
 * Fill in the `street_edge_region` table.
     * First fill in the streets for the new city
         ```
-        INSERT INTO street_edge_region (street_edge_id, region_id)
+        INSERT INTO sidewalk.street_edge_region (street_edge_id, region_id)
             SELECT road_id, region_id
-            FROM qgis_road;
+            FROM sidewalk.qgis_road;
         ```
     * Then fill in the tutorial street with an arbitrary `region_id`. This is a hack that probably needs to be updated somehow.
         ```
-        INSERT INTO street_edge_region (street_edge_id, region_id)
+        INSERT INTO sidewalk.street_edge_region (street_edge_id, region_id)
             SELECT MAX(street_edge_id), 1
-            FROM street_edge;
+            FROM sidewalk.street_edge;
         ```
 * Fix the primary key sequences for tables that had data in the schema by running these queries:
     ```
-    SELECT setval('label_type_label_type_id_seq', (SELECT MAX(label_type_id) from sidewalk.label_type));
-    SELECT setval('mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from sidewalk.mission_type));
-    SELECT setval('role_role_id_seq', (SELECT MAX(role_id) from sidewalk.role));
-    SELECT setval('survey_category_option_survey_category_option_id_seq', (SELECT MAX(survey_category_option_id) from sidewalk.survey_category_option));
-    SELECT setval('survey_question_survey_question_id_seq', (SELECT MAX(survey_question_id) from sidewalk.survey_question));
-    SELECT setval('tag_tag_id_seq', (SELECT MAX(tag_id) from sidewalk.tag));
+    SELECT setval('sidewalk.label_type_label_type_id_seq', (SELECT MAX(label_type_id) from sidewalk.label_type));
+    SELECT setval('sidewalk.mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from sidewalk.mission_type));
+    SELECT setval('sidewalk.role_role_id_seq', (SELECT MAX(role_id) from sidewalk.role));
+    SELECT setval('sidewalk.survey_category_option_survey_category_option_id_seq', (SELECT MAX(survey_category_option_id) from sidewalk.survey_category_option));
+    SELECT setval('sidewalk.survey_question_survey_question_id_seq', (SELECT MAX(survey_question_id) from sidewalk.survey_question));
+    SELECT setval('sidewalk.tag_tag_id_seq', (SELECT MAX(tag_id) from sidewalk.tag));
     ```
 * Visit the landing page using an incognito window. Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database.
 * Verify that everything worked by visiting the landing page and audit pages.
