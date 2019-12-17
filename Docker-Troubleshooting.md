@@ -14,6 +14,26 @@ Here are some common problems we've encountered with potential solutions.
 
     This is a known problem ([#1517](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/1517)). You can fix it by running `npm install grunt` from inside the Docker shell.
 
+1. If you run `make import-dump db=sidewalk-seattle` and you see an errors like this:
+    ```
+    could not execut query: ERROR role "sidewalk_seattle" does not exist
+    could not execut query: ERROR role "saugstad" does not exist
+    ```
+    then run the following line of code for each role that does not exist:
+    ```
+    docker exec -it projectsidewalk-db psql -c "CREATE ROLE sidewalk_seattle SUPERUSER LOGIN ENCRYPTED PASSWORD 'sidewalk';" -U postgres -d sidewalk-seattle
+    ```
+
+1. If you try to load the webpage and it says `Database 'default' is in an inconsistent state` and the error specifically mentions the following line:
+    ```
+    INSERT INTO mission_type (mission_type) VALUES ('labelmapValidation');
+    ```
+    then you should edit the `conf/evolutions/default/68.sql` file, add the following line after the `!Ups` line:
+    ```
+    SELECT setval('mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from mission_type));
+    ```
+    and click "Mark it resolved". The webpage should then load normally. Once it loads, remove the line you just added and refresh. The website should still work normally after you remove the line.
+
 1. If you see an error like:
     ```
     sh: 1: /opt/import-dump.sh: not found
