@@ -86,10 +86,10 @@ Here are some common problems we've encountered with potential solutions.
 1. If you are having trouble connecting to the database, one potential issue might be that your docker container for the database might not have the configs set correctly for listening addresses. `ssh` into the db container and edit the `/var/lib/postgresql/data/postgresql.conf` file, setting `listen_addresses = '*'`.
 
 1. If you see an error like:
-```
- gpg: keyserver receive failed: Server indicated a failure
-```
+   ```
+   gpg: keyserver receive failed: Server indicated a failure
+   ```
    your system is treating this warning as a fatal error and is not completing the build.  To fix this, add this line to the Dockerfile at line 2:
-```
-ENV APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE=1
-```
+   ```
+   ENV APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE=1
+   ```
