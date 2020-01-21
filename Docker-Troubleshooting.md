@@ -84,3 +84,12 @@ Here are some common problems we've encountered with potential solutions.
 1. If it seems like commands that you run using `make` are just not working, first try reinstalling `make`. If the issue persists, one workaround has been to look at the `Makefile` and manually run each command that `make` is an alias for whenever you need to run something. For example, if you wanted to run `make ssh target=web`, you would instead run `docker exec -it projectsidewalk-web /bin/bash` (you can see where the comes from by looking at the `Makefile`).
 
 1. If you are having trouble connecting to the database, one potential issue might be that your docker container for the database might not have the configs set correctly for listening addresses. `ssh` into the db container and edit the `/var/lib/postgresql/data/postgresql.conf` file, setting `listen_addresses = '*'`.
+
+1. If you see an error like:
+```
+ gpg: keyserver receive failed: Server indicated a failure
+```
+   your system is treating this warning as a fatal error and is not completing the build.  To fix this, add this line to the Dockerfile at line 2:
+```
+ENV APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE=1
+```
