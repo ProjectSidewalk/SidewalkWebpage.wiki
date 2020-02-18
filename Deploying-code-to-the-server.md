@@ -13,6 +13,10 @@
     1. To know which changes were merged since the last update, I usually list the closed PRs sorted by “recently updated”. Sometimes it includes PRs that were from previous versions if they were updated in any way. Github also shows how long ago the PR was merged, so make sure to check that for every PR you reference.
 1. Merge it with the master
     1. This will automatically trigger a code pull and container rebuild on sidewalk.cs.washington.edu. It should take a few minutes for the rebuild to occur, but you should then be able to see the new code there.
+1. Once you see the updated code on the production server, [create a new release](https://github.com/ProjectSidewalk/SidewalkWebpage/releases/new).
+    1. Use "v4.3.8" as the tag version and release title.
+    1. Use the master branch as the target branch.
+    1. Copy the description of your PR for this version into the description for this release.
 
 
 Versioning Guidelines:
