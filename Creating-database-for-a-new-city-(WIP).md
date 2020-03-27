@@ -1,4 +1,4 @@
-This is intended to be a nearly comprehensive guide for how to download a new city's data from OpenStreetMap, transform it to be in the format we need for Project Sidewalk, and put it into a fresh database. It is a work in progress, and is only based off of my (Mikey's) experience creating the database for Newberg, OR thus far.
+This is intended to be a nearly comprehensive guide for how to download a new city's data from OpenStreetMap, transform it to be in the format we need for Project Sidewalk, and put it into a fresh database. It is a work in progress, and is only based off of my (Mikey's) experience creating the database for Newberg, OR; Columbus, OH; and Mexico City thus far.
 
 ## Prepare the road network using QGIS
 
@@ -25,7 +25,7 @@ Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 
 #### If there is no neighborhood data, you may have to create "neighborhoods" yourself by splitting up the city manually
 <details>
-    <summary>hopefully you have neighborhoods and don't need to do this</summary>
+    <summary>Hopefully you have neighborhoods and don't need to do this. The instructions for making your own neighborhoods are pretty hacky and I'm sure there are better ways.</summary>
 
 - Install the digitizing tools plugin
 - Create a new line layer: Layer -> Create Layer -> New Shapefile Layer...
@@ -53,7 +53,7 @@ Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 #### Import the street data
 If it is in shapefile format, you should be able to just import the roads.shp file. If it is in the OSM format, you should be able to select just the "lines" (shouldn't need the multilinestrings).
 
-#### Filtering the streets
+#### Filter the streets
 - In QGIS, right click on the polylines layer and click on "Filter"
 - Add the line `"type" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential')`
 - NOTE if you downloaded data in another format, the attribute might be called "highway" instead of "type".
@@ -64,12 +64,11 @@ If it is in shapefile format, you should be able to just import the roads.shp fi
 #### Filter within city limits and apply `region_id` to streets
 - Go to Vector -> Geoprocessing tools -> Intersection
 - Input layer should be the newly split roads, intersect layer the neighborhood polygons
-- [intersect-polygon.png]
 
 #### Make sure you have single-linestrings not multi-linestrings
 Use the Processing->Toolbox->Multipart to Singleparts tool.
 
-#### **TODO** Split lines based on their length (no longer than 250ft?)
+#### **TODO** (not currently doing this) Split lines based on their length; no longer than 250ft?
 - Get an estimate for how long 250 ft is in degrees (possibly using [this site](http://www.csgnetwork.com/degreelenllavcalc.html)).
 - Processing -> Toolbox -> v.split.length
 
@@ -91,8 +90,9 @@ Go to Vector -> Geometry Tools -> Export/Add Geometry Columns (they will be adde
 createdb -T template0 <new-db-name>
 psql -d <new-db-name> -a -f schema.sql
 ```
+You can find schema.sql in the db directory of the repo.
 
-#### **TODO** put the data in the database
+#### Put the data in the database
 - Connect your database to QGIS by going to Layer -> Add Layer -> Add PostGISLayers...
 - Go to Database -> DB Manager -> DB Manager -> PostGIS -> your database
 - Click on Import vector layer, choose the layer with your nodes, put it in the "sidewalk" schema, call it `qgis_node`, fill in the primary key with `node_id`, make sure to check "Create single-part geometries instead of multi-part"
