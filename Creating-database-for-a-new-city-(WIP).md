@@ -195,3 +195,9 @@ I believe we are ready to roll out a Seattle production server! Here are the spe
 ## Changes to config/cityparams.conf file
 * For the lat/lng bounds, I typically use Google Maps to get the lat-lng for the center of the city. Then I play around with the bound parameters a bit, refreshing to look at a map on the website until I find that I can pan an amount that feels similar to how much you can pan on the servers for other cities.
 * You'll need to create a new Google Analytics ID for this city. Login at analytics.google.com, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file.
+
+## Removing streets with no imagery
+* Create CSV from `street_edge` table with the columns `street_edge_id`, `x1`, `y1`, `x2`, and `y2`, name it street_edge_endpoints.csv.
+* Run the `check_streets_for_imagery.py` file (`python2 check_streets_for_imagery.py`). Depending on the city, this could take a very long time. You can leave it to run in the background. But it will occasionally fail to connect with the Google Maps servers and quit. Just restart the script and it will start from where it left off. When it is completely finished, you will have a CSV named `streets_with_no_imagery.csv`.
+* Mark the `deleted` column as `TRUE` in the `street_edge` table for all of the IDs listed in `streets_with_no_imagery.csv`.
+* Force the `region_completion` table to update by running the query `TRUNCATE TABLE region_completion;`
