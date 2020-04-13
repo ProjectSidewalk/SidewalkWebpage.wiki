@@ -201,3 +201,9 @@ I believe we are ready to roll out a Seattle production server! Here are the spe
 * Run the `check_streets_for_imagery.py` file (`python2 check_streets_for_imagery.py`). Depending on the city, this could take a very long time. You can leave it to run in the background. But it will occasionally fail to connect with the Google Maps servers and quit. Just restart the script and it will start from where it left off. When it is completely finished, you will have a CSV named `streets_with_no_imagery.csv`.
 * Mark the `deleted` column as `TRUE` in the `street_edge` table for all of the IDs listed in `streets_with_no_imagery.csv`.
 * Force the `region_completion` table to update by running the query `TRUNCATE TABLE region_completion;`
+
+## Setting up pano scraper
+* Make sure the production server is set up before setting up the pano scraper.
+* Log on to the `sftp` UW server (ask Mikey how to get on it) and create a new directory for the city.
+* Log on to the EC2 Instance (ask Mikey how to get on it). Edit the `/var/spool/cron/crontabs/ubuntu` and add a new entry for the new city. Just copy one of the other commands and change the storage location on the sftp server and the new city's URL.
+* Change the hour that the scraper runs for each city (2nd column in the crontab file) to space them out evenly throughout the day.
