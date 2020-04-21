@@ -25,5 +25,6 @@
     ```
 
 ### Scala guidelines
+1. For comments/documentation, try to adhere to the [Scaladoc style guide](https://docs.scala-lang.org/style/scaladoc.html).
 
 ### PostgreSQl guildelines
