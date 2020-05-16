@@ -179,14 +179,35 @@ Now we take the data that we put into the database and reformat it and put it in
 * A temporary fix to deal with some issues with the evolutions files:
     * Edit conf/evolutions/default/68.sql, adding the line `SELECT setval('mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from "mission_type"));` after the "!Ups" line.
     * Edit conf/evolutions/default/72.sql, adding the line `SELECT setval('tag_tag_id_seq', (SELECT MAX(tag_id) from "tag"));` after the "!Ups" line.
-    * Visit the landing page using an incognito window. If the page successfully loads, then the fix worked. Revert the two previous changes you made to the evolutions files since we don't need them anymore.
-* Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database.
-* Verify that everything worked by visiting the landing page and audit pages.
+    * Visit the landing page using an incognito window (but don't go to the audit page yet). If the page successfully loads, then the fix worked. Revert the two previous changes you made to the evolutions files since we don't need them anymore.
+* Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database (again, don't visit anything but the landing page yet).
 * Delete the `qgis_*` table from the databases.
-* Create a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
+
+
+## Removing streets with no imagery
+* Create a CSV from `street_edge` table with the columns `street_edge_id`, `x1`, `y1`, `x2`, and `y2`, name it street_edge_endpoints.csv.
+* Run the `check_streets_for_imagery.py` file (`python2 check_streets_for_imagery.py`). Depending on the city, this could take a very long time. You can leave it to run in the background. But it will occasionally fail to connect with the Google Maps servers and quit. Just restart the script and it will start from where it left off. When it is completely finished, you will have a CSV named `streets_with_no_imagery.csv`.
+* Mark the `deleted` column as `TRUE` in the `street_edge` table for all of the IDs listed in `streets_with_no_imagery.csv`.
+* Delete the entries in the `street_edge_priority` table for all deleted streets:
+    ```
+    DELETE FROM street_edge_priority
+    USING street_edge
+    WHERE street_edge_priority.street_edge_id = street_edge.street_edge_id
+        AND deleted = TRUE;
+    ```
+* Force the `region_completion` table to update by running the query `TRUNCATE TABLE region_completion;`
+
+
+## Changes to config/cityparams.conf file
+* For the lat/lng bounds, I typically use Google Maps to get the lat-lng for the center of the city. Then I play around with the bound parameters a bit, refreshing to look at a map on the website until I find that I can pan an amount that feels similar to how much you can pan on the servers for other cities.
+* You'll need to create a new Google Analytics ID for this city. Login at analytics.google.com, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file.
+* Once you've made the appropriate changes to the cityparams.conf file, you can visit the audit page and test to make sure the entire site works.
+
 
 ## Get a server set up with this database.
-Email Jason (jhowe@cs.washington.edu) asking to set up a new server for this city. Here is a template email:
+Start by creating a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
+
+Then email Jason (jhowe@cs.washington.edu) asking to set up a new server for this city. Here is a template email:
 Hey Jason,
 
 I believe we are ready to roll out a Seattle production server! Here are the specs I remember needing...
@@ -200,23 +221,6 @@ I believe we are ready to roll out a Seattle production server! Here are the spe
 * Make sure I have access to the database on barb
 * Would like the same permissions on the database as for the others (which was full r/w permission).
 
-
-## Changes to config/cityparams.conf file
-* For the lat/lng bounds, I typically use Google Maps to get the lat-lng for the center of the city. Then I play around with the bound parameters a bit, refreshing to look at a map on the website until I find that I can pan an amount that feels similar to how much you can pan on the servers for other cities.
-* You'll need to create a new Google Analytics ID for this city. Login at analytics.google.com, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file.
-
-## Removing streets with no imagery
-* Create CSV from `street_edge` table with the columns `street_edge_id`, `x1`, `y1`, `x2`, and `y2`, name it street_edge_endpoints.csv.
-* Run the `check_streets_for_imagery.py` file (`python2 check_streets_for_imagery.py`). Depending on the city, this could take a very long time. You can leave it to run in the background. But it will occasionally fail to connect with the Google Maps servers and quit. Just restart the script and it will start from where it left off. When it is completely finished, you will have a CSV named `streets_with_no_imagery.csv`.
-* Mark the `deleted` column as `TRUE` in the `street_edge` table for all of the IDs listed in `streets_with_no_imagery.csv`.
-* Delete the entries in the `street_edge_priority` table for all deleted streets:
-    ```
-    DELETE FROM street_edge_priority
-    USING street_edge
-    WHERE street_edge_priority.street_edge_id = street_edge.street_edge_id
-        AND deleted = TRUE;
-    ```
-* Force the `region_completion` table to update by running the query `TRUNCATE TABLE region_completion;`
 
 ## Setting up pano scraper
 * Make sure the production server is set up before setting up the pano scraper.
