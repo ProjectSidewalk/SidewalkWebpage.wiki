@@ -176,7 +176,11 @@ Now we take the data that we put into the database and reformat it and put it in
     SELECT setval('sidewalk.survey_question_survey_question_id_seq', (SELECT MAX(survey_question_id) from sidewalk.survey_question));
     SELECT setval('sidewalk.tag_tag_id_seq', (SELECT MAX(tag_id) from sidewalk.tag));
     ```
-* Visit the landing page using an incognito window. Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database.
+* A temporary fix to deal with some issues with the evolutions files:
+    * Edit conf/evolutions/default/68.sql, adding the line `SELECT setval('mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from "mission_type"));` after the "!Ups" line.
+    * Edit conf/evolutions/default/72.sql, adding the line `SELECT setval('tag_tag_id_seq', (SELECT MAX(tag_id) from "tag"));` after the "!Ups" line.
+    * Visit the landing page using an incognito window. If the page successfully loads, then the fix worked. Revert the two previous changes you made to the evolutions files since we don't need them anymore.
+* Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database.
 * Verify that everything worked by visiting the landing page and audit pages.
 * Delete the `qgis_*` table from the databases.
 * Create a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
