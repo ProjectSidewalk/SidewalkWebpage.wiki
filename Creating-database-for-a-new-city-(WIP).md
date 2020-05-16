@@ -53,6 +53,11 @@ Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 #### Import the street data
 If it is in shapefile format, you should be able to just import the roads.shp file. If it is in the OSM format, you should be able to select just the "lines" (shouldn't need the multilinestrings).
 
+#### Remove streets outside the city
+This isn't strictly necessary, but you will definitely want to do it for large cities (or if you just requested the road network for a very large bounding box). It will drastically improve the running time of the algorithm that splits streets at intersections. You can do this by selecting features by area and deleting them.
+
+Just make sure to check every time you highlight some streets to verify that none of them are actually part of the road network of the city. A caveat: if a street only intersects a neighborhood polygon just a tiny bit near it's endpoint, it is actually best to just delete that street. That little tiny piece of a street would end up being a street that someone has to audit, and it is a bit of a confusing experience for the user.
+
 #### Filter the streets
 - In QGIS, right click on the polylines layer and click on "Filter"
 - Add the line `"type" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential')`
