@@ -185,7 +185,7 @@ Now we take the data that we put into the database and reformat it and put it in
 
 
 ## Removing streets with no imagery
-* Create a CSV from `street_edge` table with the columns `street_edge_id`, `x1`, `y1`, `x2`, and `y2`, name it street_edge_endpoints.csv.
+* Create a CSV from `street_edge` table with the columns `street_edge_id`, `region_id`, `x1`, `y1`, `x2`, and `y2`, name it street_edge_endpoints.csv.
 * Run the `check_streets_for_imagery.py` file (`python2 check_streets_for_imagery.py`). Depending on the city, this could take a very long time. You can leave it to run in the background. But it will occasionally fail to connect with the Google Maps servers and quit. Just restart the script and it will start from where it left off. When it is completely finished, you will have a CSV named `streets_with_no_imagery.csv`.
 * Mark the `deleted` column as `TRUE` in the `street_edge` table for all of the IDs listed in `streets_with_no_imagery.csv`.
 * Delete the entries in the `street_edge_priority` table for all deleted streets:
@@ -196,6 +196,7 @@ Now we take the data that we put into the database and reformat it and put it in
         AND deleted = TRUE;
     ```
 * Force the `region_completion` table to update by running the query `TRUNCATE TABLE region_completion;`
+* Note that the total street distance (which is used to calculate percentage of the city that is complete on the landing page) does not update automatically when the streets are marked as `deleted`. If you are doing this on your dev environment, you can just restart the web server to invalidate the cache. If this is on a server that you don't have direct access to, it will restarted too. Hopefully we can add a button to the admin page to clear the caches soon (see issue [#2104](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/2104)).
 
 
 ## Changes to config/cityparams.conf file
