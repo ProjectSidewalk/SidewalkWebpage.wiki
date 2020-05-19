@@ -202,6 +202,7 @@ Now we take the data that we put into the database and reformat it and put it in
 ## Changes to config/cityparams.conf file
 * For the lat/lng bounds, I typically use Google Maps to get the lat-lng for the center of the city. Then I play around with the bound parameters a bit, refreshing to look at a map on the website until I find that I can pan an amount that feels similar to how much you can pan on the servers for other cities.
 * You'll need to create a new Google Analytics ID for this city. Login at analytics.google.com, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file.
+* You'll also want to create a new directory in public/assets that has the name of the city-id for the new city. Add any files there that the other cities have. As of this writing, it is just a skyline.png; all cities have the same skyline except for Seattle.
 * Once you've made the appropriate changes to the cityparams.conf file, you can visit the audit page and test to make sure the entire site works.
 
 
