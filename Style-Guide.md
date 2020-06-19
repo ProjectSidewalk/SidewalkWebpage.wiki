@@ -7,6 +7,23 @@
     ```
 1. Use spaces instead of tabs.
 1. End all files with a newline character. You can tell if you did not by looking at your PR on Github.
+1. Spacing conventions:
+    * DO include a space:
+        1. Before any open `{`
+        1. Between _keywords_ such as `if` or `for` and an open `(`
+    * DO NOT include a space:
+        1. Between a _function name_ and an open `(`
+        1. Before and after operators like `+`, `&&`, or `==`
+    * Here is some example code with the correct conventions:
+        ```
+        function doSomething(param) {
+            if (param === "firstOption") {
+                doSomethingElse();
+            } else {
+                doSomethingElseElse();
+            }
+        }
+        ```
 1. Commit messages on Github should be descriptive. Say what change you actually made to the code. Here are some common commit messages people make that are not descriptive enough:
     * Fixes #880
     * Addresses feedback from PR
