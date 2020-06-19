@@ -32,7 +32,11 @@ Here are some common problems we've encountered with potential solutions.
     ```
     SELECT setval('mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from mission_type));
     ```
-    and click "Mark it resolved". The webpage should then load normally. Once it loads, remove the line you just added and refresh. The website should still work normally after you remove the line.
+    then edit the `conf/evolutions/default/72.sql` file, adding the following line after the `!Ups` line:
+    ```
+    SELECT setval('tag_tag_id_seq', (SELECT MAX(tag_id) from "tag"));
+    ```
+    and click "Mark it resolved". The webpage should then load normally. Once it loads, remove the lines you just added and refresh. The website should still work normally after you remove the line.
 
 1. If you see an error like:
     ```
