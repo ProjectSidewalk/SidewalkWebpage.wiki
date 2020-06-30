@@ -17,6 +17,7 @@
 
 6. Select the horizontal type tool(looks like this [[images/TextTool.png]]).
 7. Create a text box over the area where the text previously was, copy and paste translated    text, then format the text to mimic the previous text(e.g., size, color, font).
+
 Examples
 
 ![](https://user-images.githubusercontent.com/6518824/78303700-14e9dd80-74f2-11ea-9770-de65ee98f569.png) [[images/DoubleClickTranslated.png]]
