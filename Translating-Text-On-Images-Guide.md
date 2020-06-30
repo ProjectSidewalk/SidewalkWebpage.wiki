@@ -1,5 +1,6 @@
 **Recommended Software**
 * Ideally Photoshop for editing the pictures
+
 **Editing Text on Images**
 
 1. Launch Photoshop, choose open from File Menu, and select the image desired to edit.
