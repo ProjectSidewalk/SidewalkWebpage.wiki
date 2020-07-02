@@ -43,6 +43,7 @@
     ```
 
 ### Scala guidelines
+1. In almost all cases, try to declare the data type of variables. E.g., prefer `val x: Int = 5` over `val x = 5`. You can use some discretion here, particularly if the data type is very long and/or uninformative, which can happen when the type is coming from some library (like Slick). Another case where you could use discretion is if the type is pretty obvious, but it would make the code look much less readable or cause a line to go over the 120 character limit.
 1. Use the [Slick library](http://slick.lightbend.com/doc/2.1.0/queries.html) for accessing the database instead of plain SQL whenever possible (because there is compiler type checking for it).
 1. For comments/documentation, try to adhere to the [Scaladoc style guide](https://docs.scala-lang.org/style/scaladoc.html).
 
