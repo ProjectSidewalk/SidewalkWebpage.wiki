@@ -1,5 +1,6 @@
-**Recommended Software**
-* Ideally Photoshop for editing the pictures
+**Software**
+
+* Photoshop
 
 **Editing Text on Images**
 
