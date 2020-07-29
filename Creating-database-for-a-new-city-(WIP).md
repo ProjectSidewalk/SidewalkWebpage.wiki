@@ -225,6 +225,7 @@ I believe we are ready to roll out a Seattle test server! Here are the specs I r
 * We want it running the develop branch of https://github.com/ProjectSidewalk/SidewalkWebpage (including the same auto-deploy webhook as sidewalk-newberg-test (on any push to develop)
 * I have attached a database dump to use.
 * The environment variable "SIDEWALK_CITY_ID" should be set to "seattle-wa"
+* The environment variable "ENV_TYPE" should be set to "test"
 * Can you set the "SIDEWALK_EMAIL_ADDRESS" and "SIDEWALK_EMAIL_PASSWORD" env variables to be the same as on other servers
 * Make sure the two key files (special_api_key.txt and google_maps_api_key.txt) are in the root directory of the project, like all the other servers (I am attaching them again for convenience)
 * Make sure I have access to the database on barb
