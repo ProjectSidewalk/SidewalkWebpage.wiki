@@ -237,3 +237,9 @@ I believe we are ready to roll out a Seattle test server! Here are the specs I r
 * Log on to the `sftp` UW server (ask Mikey how to get on it) and create a new directory for the city.
 * Log on to the EC2 Instance (ask Mikey how to get on it). Edit the `/var/spool/cron/crontabs/ubuntu` and add a new entry for the new city. Just copy one of the other commands and change the storage location on the sftp server and the new city's URL.
 * Change the hour that the scraper runs for each city (2nd column in the crontab file) to space them out evenly throughout the day.
+
+## Setting up Uptime Robot to ping servers
+* [Log in](https://uptimerobot.com/login) to Uptime Robot
+* Click "Add New Monitor", choose the HTTP(s) monitor type at a 5 minute interval.
+* Set the URL to use https and set it to the signIn endpoint (e.g., https://sidewalk-pittsburgh-test.cs.washington.edu/signIn).
+* Share prod server alerts with Jon, Mikey, and the ML Lab, but share test server alerts with just Mikey.
