@@ -204,6 +204,26 @@ Now we take the data that we put into the database and reformat it and put it in
 * Force the `region_completion` table to update by running the query `TRUNCATE TABLE region_completion;`
 * Note that the total street distance (which is used to calculate percentage of the city that is complete on the landing page) does not update automatically when the streets are marked as `deleted`. If you are doing this on your dev environment, you can just restart the web server to invalidate the cache. If this is on a server that you don't have direct access to, it will restarted too. Hopefully we can add a button to the admin page to clear the caches soon (see issue [#2104](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/2104)).
 
+## If you want to start with a subset of neighborhoods (needs testing)
+* Figure out the region_ids of the regions you want to start with. For the example queries, I'll use regions 1, 2, and 3.
+* Make sure that tutorial street is in one of the regions that is _not_ deleted by modifying it's entry in the `street_edge_region` table.
+* Mark the other regions as deleted (`UPDATE region SET deleted = TRUE WHERE region_id NOT IN (1, 2, 3);`).
+* Mark the streets outside those regions as deleted:
+    ```
+    UPDATE street_edge
+    SET deleted = TRUE
+    FROM street_edge_region
+    WHERE street_edge.street_edge_id = street_edge_region.street_edge_id
+        AND street_edge_region.region_id NOT IN (1, 2, 3);
+    ```
+* Delete the entries in the `street_edge_priority` table for streets outside those regions:
+    ```
+    DELETE FROM street_edge_priority
+    USING street_edge
+    WHERE street_edge_priority.street_edge_id = street_edge.street_edge_id
+        AND street_edge.deleted = TRUE;
+    ```
+* Truncate the `region_completion` table (`TRUNCATE TABLE region_completion;`).
 
 ## Changes to config/cityparams.conf file
 * For the lat/lng bounds, I typically use Google Maps to get the lat-lng for the center of the city. Then I play around with the bound parameters a bit, refreshing to look at a map on the website until I find that I can pan an amount that feels similar to how much you can pan on the servers for other cities.
