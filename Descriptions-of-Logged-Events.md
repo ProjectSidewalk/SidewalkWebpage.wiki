@@ -34,8 +34,8 @@
 | ModeSwitch_Obstacle | The user has entered the mode to label an Obstacle | | :heavy_check_mark: | :x: | :x: |
 | ModeSwitch_SurfaceProblem | The user has entered the mode to label a Surface Problem | | :heavy_check_mark: | :x: | :x: |
 | ModeSwitch_Walk | The user has entered the explore mode to navigate around the map | | :heavy_check_mark: | :x: | :x: |
-| PageGainedFocus | The webpage has come into focus for the user; their browser is in focus and the correct tab is open | | :heavy_check_mark: | :heavy_check_mark: | |
-| PageLostFocus | The webpage has not in focus for the user; their browser is not in focus and/or the correct tab is not open | | :heavy_check_mark: | :heavy_check_mark: | |
+| PageGainedFocus | The webpage has come into focus for the user; their browser is in focus and the correct tab is open | | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+| PageLostFocus | The webpage has not in focus for the user; their browser is not in focus and/or the correct tab is not open | | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 | PanoId_Changed | The user has moved into a new pano | | :heavy_check_mark: | :x: | :x: |
 | Pinch_ZoomIn_End | The mobile user has stopped pinch zooming in, or has reversed from pinch zooming in to zooming out | | :x: | :x: | :heavy_check_mark: |
 | Pinch_ZoomIn_Start | The mobile user has started to pinch zoom in, or has reversed from pinch zooming out to zooming in | | :x: | :x: | :heavy_check_mark: |
