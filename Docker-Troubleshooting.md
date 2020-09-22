@@ -1,5 +1,7 @@
 Here are some common problems we've encountered with potential solutions.
 
+## Execution exception[[NoSuchElementException: None.get]]
+
 1. If you see an error like:
     ```
     Execution exception[[NoSuchElementException: None.get]]
@@ -7,6 +9,7 @@ Here are some common problems we've encountered with potential solutions.
 
     This is because the data from the database is missing and you'd need to import the sql dump. The schema import that's a part of init script only sets the schema and does not import the data.
 
+## Error 2
 1. If you see an error like:
     ```
     sh: 1: grunt: not found
