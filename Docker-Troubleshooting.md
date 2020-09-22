@@ -16,7 +16,7 @@ sh: 1: grunt: not found
 This is a known problem ([#1517](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/1517)). You can fix it by running `npm install grunt` from inside the Docker shell.
 
 ## Running "make import-dump db=sidewalk" fails:
-If you run `make import-dump db=sidewalk-seattle` (or similar) and you see an errors like this:
+If you run `make import-dump db=sidewalk-seattle` (or similar) and you see errors like this:
 ```
 could not execut query: ERROR role "sidewalk_seattle" does not exist
 could not execut query: ERROR role "saugstad" does not exist
