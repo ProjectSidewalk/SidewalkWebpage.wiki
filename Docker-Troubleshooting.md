@@ -1,38 +1,41 @@
 Here are some common problems we've encountered with potential solutions.
 
-## Execution exception[[NoSuchElementException: None.get]]
+## Execution exception: NoSuchElementException: None.get
+If you see an error like:
+```
+Execution exception[[NoSuchElementException: None.get]]
+```
 
-1. If you see an error like:
-    ```
-    Execution exception[[NoSuchElementException: None.get]]
-    ```
+This is because the data from the database is missing and you'd need to import the sql dump. The schema import that's a part of init script only sets the schema and does not import the data.
 
-    This is because the data from the database is missing and you'd need to import the sql dump. The schema import that's a part of init script only sets the schema and does not import the data.
+## sh: 1: grunt: not found
+If you see an error like:
+```
+sh: 1: grunt: not found
+```
+This is a known problem ([#1517](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/1517)). You can fix it by running `npm install grunt` from inside the Docker shell.
 
-## Error 2
-1. If you see an error like:
-    ```
-    sh: 1: grunt: not found
-    ```
+## Running "make import-dump db=sidewalk" fails:
+If you run `make import-dump db=sidewalk-seattle` (or similar) and you see an errors like this:
+```
+could not execut query: ERROR role "sidewalk_seattle" does not exist
+could not execut query: ERROR role "saugstad" does not exist
+```
 
-    This is a known problem ([#1517](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/1517)). You can fix it by running `npm install grunt` from inside the Docker shell.
+or like this:
 
-1. If you run `make import-dump db=sidewalk-seattle` and you see an errors like this:
-    ```
-    could not execut query: ERROR role "sidewalk_seattle" does not exist
-    could not execut query: ERROR role "saugstad" does not exist
-    ```
-or 
 ```
 pg_restore: [archiver (db)] Error while PROCESSING TOC:
 pg_restore: [archiver (db)] Error from TOC entry 9; 2615 189957 SCHEMA sidewalk sidewalk_spgg
 pg_restore: [archiver (db)] could not execute query: ERROR:  role "sidewalk_spgg" does not exist
 ```
-    then run the following line of code for each role that does not exist:
-    ```
-    docker exec -it projectsidewalk-db psql -c "CREATE ROLE sidewalk_seattle SUPERUSER LOGIN ENCRYPTED PASSWORD 'sidewalk';" -U postgres -d sidewalk-seattle
-    ```
-    For example, to add the role `saugstad`, you would type:
+then run the following line of code for each role that does not exist:
+    
+```
+docker exec -it projectsidewalk-db psql -c "CREATE ROLE sidewalk_seattle SUPERUSER LOGIN ENCRYPTED PASSWORD 'sidewalk';" -U postgres -d sidewalk-seattle
+```
+
+For example, to add the role `saugstad`, you would type:
 ```
 docker exec -it projectsidewalk-db psql -c "CREATE ROLE saugstad SUPERUSER LOGIN ENCRYPTED PASSWORD 'sidewalk';" -U postgres -d sidewalk
 ```
