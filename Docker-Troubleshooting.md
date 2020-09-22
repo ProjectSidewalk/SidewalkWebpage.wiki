@@ -19,10 +19,20 @@ Here are some common problems we've encountered with potential solutions.
     could not execut query: ERROR role "sidewalk_seattle" does not exist
     could not execut query: ERROR role "saugstad" does not exist
     ```
+or 
+```
+pg_restore: [archiver (db)] Error while PROCESSING TOC:
+pg_restore: [archiver (db)] Error from TOC entry 9; 2615 189957 SCHEMA sidewalk sidewalk_spgg
+pg_restore: [archiver (db)] could not execute query: ERROR:  role "sidewalk_spgg" does not exist
+```
     then run the following line of code for each role that does not exist:
     ```
     docker exec -it projectsidewalk-db psql -c "CREATE ROLE sidewalk_seattle SUPERUSER LOGIN ENCRYPTED PASSWORD 'sidewalk';" -U postgres -d sidewalk-seattle
     ```
+    For example, to add the role `saugstad`, you would type:
+```
+docker exec -it projectsidewalk-db psql -c "CREATE ROLE saugstad SUPERUSER LOGIN ENCRYPTED PASSWORD 'sidewalk';" -U postgres -d sidewalk
+```
 
 1. If you try to load the webpage and it says `Database 'default' is in an inconsistent state` and the error specifically mentions the following line:
     ```
