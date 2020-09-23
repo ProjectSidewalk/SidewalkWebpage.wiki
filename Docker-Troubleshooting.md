@@ -1,4 +1,4 @@
-Here are some common problems we've encountered with potential solutions.
+Here are some common problems we've encountered while setting up the dev environment along with potential solutions. We've ordered this list roughly based on when you might observe the problem in the setup process.
 
 ## Execution exception: NoSuchElementException: None.get
 If you see an error like:
