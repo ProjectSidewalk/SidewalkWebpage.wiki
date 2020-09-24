@@ -109,6 +109,23 @@ You will then want to run `docker exec -it projectsidewalk-db sh -c "/opt/init.s
  ```
  And make sure these are both False and continue as described above. 
 
+## FileNotFoundException: google_maps_api_key.txt (No Such file or directory)
+If you execute `npm start` but run into this error:
+
+```
+[info] play - Application started (Dev)
+[error] application -
+
+! @7h87h0af1 - Internal server error, for (GET) [/] ->
+
+play.api.Application$$anon$1: Execution exception[[FileNotFoundException: google_maps_api_key.txt (No such file or directory)]]
+        at play.api.Application$class.handleError(Application.scala:296) ~[play_2.10-2.3.8.jar:2.3.8]
+        at play.api.DefaultApplication.handleError(Application.scala:402) [play_2.10-2.3.8.jar:2.3.8]
+        ...
+```
+
+Make sure you put the Google Maps API key (received from Mikey) into the root directory of your project with the file named exactly `google_maps_api_key.txt`.
+
 ## The "make" command is just not working
 If it seems like commands that you run using `make` are just not working, first try reinstalling `make`. If the issue persists, one workaround has been to look at the `Makefile` and manually run each command that `make` is an alias for whenever you need to run something. For example, if you wanted to run `make ssh target=web`, you would instead run `docker exec -it projectsidewalk-web /bin/bash` (you can see where the comes from by looking at the `Makefile`).
 
