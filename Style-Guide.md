@@ -47,4 +47,4 @@
 1. Use the [Slick library](http://slick.lightbend.com/doc/2.1.0/queries.html) for accessing the database instead of plain SQL whenever possible (because there is compiler type checking for it).
 1. For comments/documentation, try to adhere to the [Scaladoc style guide](https://docs.scala-lang.org/style/scaladoc.html).
 
-### PostgreSQl guildelines
+### PostgreSQl guidelines
