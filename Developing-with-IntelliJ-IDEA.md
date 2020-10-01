@@ -18,8 +18,4 @@ To view the classes, methods, and other elements of the current file, open the S
 ### Project JDK is not defined
 ![Image showing the "Project JDK is not defined" error message in IntelliJ IDEA](images/IntellJ-IDEA-ProjectJDKIsNotDefined.png)
 
-If at the top of the interface, you get an error like "Project JDK is not defined" or "No Scala SDK in module" then the IntelliJ IDEA cannot find your JDK or Scala SDK and thus cannot compile your code. If you're using Docker, then you need to point IntelliJ IDEA to your Docker container and JVM (but I don't yet know how to do that). If you're not using Docker, then you need to install version XX of the JDK (download here) and version YY of the Scala SDK (download here).
-
-
-
-
+If at the top of the interface, you get an error like "Project JDK is not defined" or "No Scala SDK in module" then the IntelliJ IDEA cannot find your JDK or Scala SDK and thus cannot compile your code. If you're using Docker, then you should be able to point IntelliJ IDEA to your Docker container and JVM (but I don't yet know how to do that). Otherwise, you can install the Java 8 JDK; [download here](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html) for Mac/Windows, or run `sudo apt install openjdk-8-jdk` on Linux.
