@@ -12,9 +12,13 @@ To install the plugins, open IDEA and select `File -> Settings`. In the Settings
 ## Viewing file structure
 To view the classes, methods, and other elements of the current file, open the Structure pane by selecting `Alt-7`. See Figure below and [docs here](https://www.jetbrains.com/help/idea/viewing-structure-of-a-source-file.html).
 
-TODO: move this imgur image somewhere else where it can be embedded directly in this Wiki.
-![](https://imgur.com/a/XWUmWXv)
+![Image showing file structure by using Alt-7](images/IntellJ-IDEA-ProjectJDKIsNotDefined.png)
 
+## Problems
+### Project JDK is not defined
+![Image showing the "Project JDK is not defined" error message in IntelliJ IDEA](images/IntellJ-IDEA-ProjectJDKIsNotDefined.png)
+
+If at the top of the interface, you get an error like "Project JDK is not defined" or "No Scala SDK in module" then the IntelliJ IDEA cannot find your JDK or Scala SDK and thus cannot compile your code. If you're using Docker, then you need to point IntelliJ IDEA to your Docker container and JVM (but I don't yet know how to do that). If you're not using Docker, then you need to install version XX of the JDK (download here) and version YY of the Scala SDK (download here).
 
 
 
