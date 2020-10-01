@@ -142,3 +142,11 @@ your system is treating this warning as a fatal error and is not completing the 
 ```
 ENV APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE=1
 ```
+## Slow Compile Time on Windows
+In order to give more resources to docker on Windows:
+1. Enable use of Hyper-V on Windows [(follow this tutorial)](https://docs.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v)
+2. Open the docker dashboard, and click the settings gear on the top right
+a. If the settings is disabled, sign in to docker
+3. Go to resources &rarr; advanced.
+4. Slide the CPU bar all the way to the right.
+a. This will increase the speed of compile times. Docker will only use all cores during compile, so there is no need to worry about the performance of other programs.
