@@ -150,3 +150,16 @@ a. If the settings is disabled, sign in to docker
 3. Go to resources &rarr; advanced.
 4. Slide the CPU bar all the way to the right.
 a. This will increase the speed of compile times. Docker will only use all cores during compile, so there is no need to worry about the performance of other programs.
+
+## ERROR: Cannot create container for service web: Conflict.
+After restarting laptop, you run `> make dev` but receive an error like this:
+
+```
+> make dev
+projectsidewalk-db is up-to-date
+Starting projectsidewalk-db ... done
+ERROR: Cannot create container for service web: Conflict. The container name "/projectsidewalk-web" is already in use by container "abeedfd010f3bbf9e03d9725b69ab9560b796e9b7e48bef8ff656243fb40a494". You have to remove (or rename) that container to be able to reuse that name.
+make: *** [docker-run] Error 1
+```
+
+Mikey suggests removing that docker container: `> docker container rm <container_id>`. So, in the above error case, we would run `> docker container rm /projectsidewalk-web`.
