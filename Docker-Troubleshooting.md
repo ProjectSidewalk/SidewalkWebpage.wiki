@@ -162,4 +162,4 @@ ERROR: Cannot create container for service web: Conflict. The container name "/p
 make: *** [docker-run] Error 1
 ```
 
-Mikey suggests removing that docker container: `> docker container rm <container_id>`. So, in the above error case, we would run `> docker container rm /projectsidewalk-web`.
+Mikey suggests removing that docker container: `> docker container rm <container_id>`. So, in the above error case, we would run `> docker container rm /projectsidewalk-web`. This worked for me (Jon).
