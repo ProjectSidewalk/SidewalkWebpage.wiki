@@ -1,4 +1,4 @@
-From the beginning, Project Sidewalk's overarching vision has been to develop tools & techniques that semi-automatically map and assess all of the sidewalks in the world--using an intermixing of computer vision, machine learning, and crowdsourcing. As part of this vision, we are looking for new deployment cities outside of the US.
+From the beginning, Project Sidewalk's overarching vision has been to develop tools & techniques that semi-automatically map and assess all of the sidewalks in the world—using an intermixing of computer vision, machine learning, and crowdsourcing. As part of this vision, we are looking for new deployment cities outside of the US.
 
 Based on our experiences deploying into four US cities and two Mexican cities, here are our primary considerations:
 - Most importantly, the presence of strong local advocates such as citizens, non-profit organizations, or government officials who can help us recruit and sustain communities of volunteers to help. We want to **partner** with you to make this work.
