@@ -40,4 +40,6 @@ This is a guide for when we start a city with only a subset of it's neighborhood
     TRUNCATE TABLE region_completion;
     ```
 
+1. Log in and go to the admin dashboard. Click the `Clear Play cache` button. This will reset the cached value for the full distance for the neighborhood. The percent complete on the landing page should now be correct.
+
 1. You can then delete the `street_edge_endpoints.csv` and `streets_with_no_imagery.csv` files.
