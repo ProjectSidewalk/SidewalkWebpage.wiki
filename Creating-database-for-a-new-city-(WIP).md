@@ -225,11 +225,12 @@ Now we take the data that we put into the database and reformat it and put it in
     ```
 * Truncate the `region_completion` table (`TRUNCATE TABLE region_completion;`).
 
-## Changes to config/cityparams.conf file
+## Changes to config/cityparams.conf file and other configuration changes
 * For the lat/lng bounds, I typically use Google Maps to get the lat-lng for the center of the city. Then I play around with the bound parameters a bit, refreshing to look at a map on the website until I find that I can pan an amount that feels similar to how much you can pan on the servers for other cities.
 * You'll need to create a new Google Analytics ID for this city. Login at analytics.google.com, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file.
 * You'll also want to create a new directory in public/assets that has the name of the city-id for the new city. Add any files there that the other cities have. As of this writing, it is just a skyline.png; all cities have the same skyline except for Seattle.
 * Once you've made the appropriate changes to the cityparams.conf file, you can visit the audit page and test to make sure the entire site works.
+* You'll need to log in to the [Google Cloud Console](https://console.cloud.google.com/), click on APIs & Services -> Credentials. Click on the main API key, and add the future URLs for the test and prod servers to the list of websites that can be used with the API key.
 
 
 ## Get a server set up with this database.
@@ -246,8 +247,6 @@ I believe we are ready to roll out a Seattle test server! Here are the specs I r
 * I have attached a database dump to use.
 * The environment variable "SIDEWALK_CITY_ID" should be set to "seattle-wa"
 * The environment variable "ENV_TYPE" should be set to "test"
-* Can you set the "SIDEWALK_EMAIL_ADDRESS" and "SIDEWALK_EMAIL_PASSWORD" env variables to be the same as on other servers
-* Make sure the two key files (special_api_key.txt and google_maps_api_key.txt) are in the root directory of the project, like all the other servers (I am attaching them again for convenience)
 * Make sure I have access to the database on barb
 * Would like the same permissions on the database as for the others (which was full r/w permission).
 
