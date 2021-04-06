@@ -60,7 +60,7 @@ Just make sure to check every time you highlight some streets to verify that non
 
 #### Filter the streets
 - In QGIS, right click on the polylines layer and click on "Filter"
-- Add the line `"type" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential')`
+- Add the line `"type" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential', 'pedestrian')`
 - NOTE if you downloaded data in another format, the attribute might be called "highway" instead of "type".
 
 #### Split lines along intersections
