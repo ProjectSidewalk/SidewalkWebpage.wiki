@@ -83,7 +83,7 @@ Use the Processing->Toolbox->Multipart to Singleparts tool.
 
 #### Get the endpoints of the newly split streets
 - Install the "Locate points along lines" plugin
-- Use the plugin with the input layer roads as the input layer, a large interval, checking "keep attributes" and "Add endpoints"
+- Use the plugin with roads as the input layer, a large interval (1 is good), checking "keep attributes" and "Add endpoints"
 
 #### Create a new unique index for the nodes in the same way as for the streets (called `node_id`)
 
