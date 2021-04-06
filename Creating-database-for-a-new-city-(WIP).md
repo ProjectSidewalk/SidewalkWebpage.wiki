@@ -143,16 +143,10 @@ Now we take the data that we put into the database and reformat it and put it in
         FROM sidewalk.street_edge
         WHERE deleted = FALSE;
     ```
-* Fill in the `region` table using the `qgis_region` table. _NOTE_ fill in the `data_source` column in a way that seems appropriate. The `description` column also may need to be modified in some way.
+* Fill in the `region` table using the `qgis_region` table. _NOTE_ fill in the `data_source` column in a way that seems appropriate. The `description` column should hold the name of the neighborhood; you can always fix that manually later.
     ```
-    INSERT INTO sidewalk.region (region_id, region_type_id, data_source, description, geom, deleted)
-        SELECT region_id, 2, 'Keith.McKinnon@newbergoregon.gov', boundary, geom, FALSE
-        FROM sidewalk.qgis_region;
-    ```
-* Add the neighborhood names into the `region_property` table. I first added the entries with the query below, then manually edited the `value` column to contain the correct neighborhood names. A better method should be found for larger cities where you don't have to manually create the neighborhoods.
-    ```
-    INSERT INTO sidewalk.region_property(region_id, key, value)
-        SELECT region_id, 'Neighborhood Name', neighborhood_name
+    INSERT INTO sidewalk.region (region_id, data_source, description, geom, deleted)
+        SELECT region_id, 'Keith.McKinnon@newbergoregon.gov', boundary, geom, FALSE
         FROM sidewalk.qgis_region;
     ```
 * Fill in the `street_edge_region` table.
