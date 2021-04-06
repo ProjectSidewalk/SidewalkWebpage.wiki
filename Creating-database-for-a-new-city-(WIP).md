@@ -109,7 +109,7 @@ You can find schema.sql in the db directory of the repo.
 
 Now we take the data that we put into the database and reformat it and put it into the correct tables so that we can actually run Project Sidewalk using this database. This is all in the form of SQL queries.
 
-* Fill in the `street_edge` table using the `qgis_road` and `qgis_node` tables.
+* Fill in the `street_edge` table using the `qgis_road` and `qgis_node` tables (note that `type` might be `highway` depending on data source).
     ```
     INSERT INTO sidewalk.street_edge (street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
         SELECT min_max_road.road_id, min_max_road.geom,
