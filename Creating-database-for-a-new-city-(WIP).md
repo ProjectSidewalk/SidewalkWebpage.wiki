@@ -182,7 +182,7 @@ Now we take the data that we put into the database and reformat it and put it in
 ## Removing streets with no imagery
 * Create a CSV from the following query, naming it street_edge_endpoints.csv. Note that if you are starting with only a subset of the neighborhoods, you probably want to filter for just those regions in this query.
     ```
-    SELECT street_edge.street_edge_id, region_id, x1, y1, x2, y2
+    SELECT street_edge.street_edge_id, region_id, x1, y1, x2, y2, geom
     FROM street_edge
     INNER JOIN street_edge_region ON street_edge.street_edge_id = street_edge_region.street_edge_id
     ```
