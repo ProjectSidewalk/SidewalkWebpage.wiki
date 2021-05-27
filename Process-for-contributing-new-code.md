@@ -1,5 +1,9 @@
 Here's an overview of the process we follow to contribute new code to the [sidewalk repo](https://github.com/ProjectSidewalk/SidewalkWebpage). As you write code, also make sure to follow our [style guide](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Style-Guide).
 
+One problem that it may be worth mentioning at the top here: When you're ready to commit changes to your code, do not commit everything at once with `git commit .` or `git commit -a`. Use `git status` to see which files have been edited, then use `git diff <path-to-file>` to make sure that the only changes there are changes you intended to make. Then you can use `git add <path-to-file>` to add that file for committing.
+
+This is particularly important because you do _not_ want to commit your local changes to the `docker-compose.yml`, since that will post our API keys publicly, which means that we will need to regenerate the API key and everyone on the team will need to update their keys. When you run `git status` you will also often see files in the `.ivy2/cache` directory that have edits. You never want to commit those files (and the edits are usually just timestamps automatically being changed). It isn't dangerous to edit them, it just clogs up the git history :)
+
 ## `develop` Branch for Resolving Issues
 The production server, [projectsidewalk.io](projectsidewalk.io), runs the main `master` branch of the git repo which contains stable code. For adding new features, fixing issues and bugs, we have another branch called `develop`. When you start to work on an issue, you need to create a branch for your work from the `develop` branch (since it has the latest code). 
 
