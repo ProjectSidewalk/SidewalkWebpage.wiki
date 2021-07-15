@@ -49,3 +49,4 @@
 | ViewControl_DoubleClick | The cursor has double-clicked on the pano | | :heavy_check_mark: | :x: | :x: |
 | ViewControl_MouseDown | The cursor has pressed their mouse down on the pano|`x:{x},y:{y}` | :heavy_check_mark: | :x: | :x: |
 | ViewControl_MouseUp | The cursor has released their mouse on the pano | `x:{x},y:{y}` | :heavy_check_mark: | :x: | :x: |
+| WalkTowards | White navigation arrows clicked | `TargetPanoId:{}` | :heavy_check_mark: | :x: | :x: |
