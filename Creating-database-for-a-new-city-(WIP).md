@@ -5,6 +5,10 @@ This is intended to be a nearly comprehensive guide for how to download a new ci
 #### Downloading road network data
 We typically use https://extract.bbbike.org/ to download the data from OpenStreetMap. Just make a bounding box that encompasses the entire city (but try to make it as small as possible while still getting the whole city). You can see the boundaries of a city using lots of different tools, including Google Maps. An ESRI Shapefile works as an output format.
 
+If the city is too large to use bbbike, another option that accepts a wider range would be the [HOT Export Tool](https://export.hotosm.org/en/v3/). You can make a many-sided polygon to cover the area you're looking for. Or you can import a geojson file containing a polygon that you want to query for.
+
+The HOT Export Tool also has a limit, so you might have to learn how to use the [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) for a very large area.
+
 #### Downloading data on city limits / neighborhoods
 - First try and find the data available for download on the city's website. This was super easy for DC, as they have a big open data initiative, but other places (especially smaller places like Newberg, OR) may not have that data readily available for download online. If you can't find it online, it is best to contact the city to ask for this information, because I can't imagine how they wouldn't have those files somewhere.
 - If you need to get in touch with the city, you can try and find the boundary data elsewhere on the internet in the meantime. This is the site I've used for this: https://wambachers-osm.website/boundaries/. I've found that the boundary data can also be out of date (can cross-reference with what the boundary looks like in Google Maps). If the boundary in this open dataset seems to match up with Google Maps exactly, I wouldn't worry so much about getting the exact data from the city government.
