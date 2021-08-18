@@ -2,7 +2,7 @@ This is a guide for when we start a city with only a subset of it's neighborhood
 
 1. First, we want to check for streets in the new neighborhoods that do not have GSV imagery. We have a script for that, but we need to get the street data first. Run the following query and save it in a file named `street_edge_endpoints.csv` and put it in the root directory of the Sidewalk repo. Make sure to fill in the `region_id` filter with the IDs of the neighborhoods you want to add.
     ```
-    SELECT street_edge.street_edge_id, region_id, x1, y1, x2, y2
+    SELECT street_edge.street_edge_id, region_id, x1, y1, x2, y2, geom
     FROM street_edge
     INNER JOIN street_edge_region ON street_edge.street_edge_id = street_edge_region.street_edge_id
     WHERE region_id IN ();
