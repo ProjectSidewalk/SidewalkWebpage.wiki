@@ -20,8 +20,8 @@ https://www.qgis.org/en/site/forusers/download.html
 Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 
 #### Make sure projection is EPSG:4326, WGS 84
-- Check the CRS (coordinate reference system) by going to the properties for each layer you add and checking the General tab
-- If the CRS is not EPSG:4326, WGS 84, exit the properties, right click on the layer and choose Save As... Pick the correct CRS there. This will tranform the shapefile and save a new version in the correct CRS.
+- Check the CRS (coordinate reference system) by going to the properties for each layer you add and checking the Information tab
+- If the CRS is not EPSG:4326, WGS 84, exit the properties, right click on the layer and choose Export -> Save Features As... Pick the correct CRS there. This will tranform the shapefile and save a new version in the correct CRS.
 
 #### Make sure you have a single-polygon not a multi-polygon:
 - You will want to fill in any holes using the Processing->Toolbox->Delete Holes tool.
