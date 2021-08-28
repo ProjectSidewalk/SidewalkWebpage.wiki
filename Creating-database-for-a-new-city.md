@@ -23,10 +23,6 @@ Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 - Check the CRS (coordinate reference system) by going to the properties for each layer you add and checking the Information tab
 - If the CRS is not EPSG:4326, WGS 84, exit the properties, right click on the layer and choose Export -> Save Features As... Pick the correct CRS there. This will tranform the shapefile and save a new version in the correct CRS.
 
-#### Make sure you have a single-polygon not a multi-polygon:
-- You will want to fill in any holes using the Processing->Toolbox->Delete Holes tool.
-- Then you will want to convert the polygon from a multi-polygon to a single-polygon using the Processing->Toolbox->Multipart to Singleparts tool.
-
 #### If there is no neighborhood data, you may have to create "neighborhoods" yourself by splitting up the city manually
 <details>
     <summary>Hopefully you have neighborhoods and don't need to do this. The instructions for making your own neighborhoods are pretty hacky and I'm sure there are better ways.</summary>
@@ -72,7 +68,7 @@ Just make sure to check every time you highlight some streets to verify that non
 
 #### Filter within city limits and apply `region_id` to streets
 - Go to Vector -> Geoprocessing tools -> Intersection
-- Input layer should be the newly split roads, intersect layer the neighborhood polygons
+- Input layer should be the newly split roads, overlay layer the neighborhood polygons
 
 #### Make sure you have single-linestrings not multi-linestrings
 Use the Processing->Toolbox->Multipart to Singleparts tool.
@@ -92,7 +88,7 @@ Use the Processing->Toolbox->Multipart to Singleparts tool.
 #### Create a new unique index for the nodes in the same way as for the streets (called `node_id`)
 
 #### Add the latitude and longitude to the endpoints of the streets
-Go to Vector -> Geometry Tools -> Export/Add Geometry Columns (they will be added as attributes called 'xcoord' and 'ycoord')
+Go to Vector -> Geometry Tools -> Add Geometry Attributes (they will be added as attributes called 'xcoord' and 'ycoord')
 
 #### Create a blank database:
 Make sure you have psql version 9.2.24. Our servers use CentOS which uses that version psql. If we create dumps using `pg_dump` from new versions of psql, we won't be able to restore those dumps using the older version.
@@ -105,9 +101,9 @@ You can find schema.sql in the db directory of the repo.
 #### Put the data in the database
 - Connect your database to QGIS by going to Layer -> Add Layer -> Add PostGISLayers...
 - Go to Database -> DB Manager -> DB Manager -> PostGIS -> your database
-- Click on Import vector layer, choose the layer with your nodes, put it in the "sidewalk" schema, call it `qgis_node`, fill in the primary key with `node_id`, make sure to check "Create single-part geometries instead of multi-part"
-- Click on Import vector layer, choose the layer with your roads, put it in the "sidewalk" schema, call it `qgis_road`, fill in the primary key with `road_id`. Make sure to check the box to make them single-part.
-- Click on Import vector layer, choose the layer with your polygons, put it in the "sidewalk" schema, call it `qgis_region`, fill in the primary key `region_id`. Make sure to check the box to make them single-part.
+- Click on Import Layer/File, choose the layer with your nodes, put it in the "sidewalk" schema, call it `qgis_node`, fill in the primary key with `node_id`, make sure to check "Do not promote to multi-part".
+- Click on Import Layer/File, choose the layer with your roads, put it in the "sidewalk" schema, call it `qgis_road`, fill in the primary key with `road_id`, make sure to check "Do not promote to multi-part".
+- Click on Import Layer/File, choose the layer with your polygons, put it in the "sidewalk" schema, call it `qgis_region`, fill in the primary key `region_id`, but **DO NOT** check "Do not promote to multi-part".
 
 ## Getting the database tables filled correctly
 
@@ -150,7 +146,7 @@ Now we take the data that we put into the database and reformat it and put it in
 * Fill in the `region` table using the `qgis_region` table. _NOTE_ fill in the `data_source` column in a way that seems appropriate. The `description` column should hold the name of the neighborhood; you can always fix that manually later.
     ```
     INSERT INTO sidewalk.region (region_id, data_source, description, geom, deleted)
-        SELECT region_id, 'Keith.McKinnon@newbergoregon.gov', boundary, geom, FALSE
+        SELECT region_id, 'a URL or email address or something', region_name, geom, FALSE
         FROM sidewalk.qgis_region;
     ```
 * Fill in the `street_edge_region` table.
