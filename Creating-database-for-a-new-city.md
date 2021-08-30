@@ -23,26 +23,17 @@ Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 - Check the CRS (coordinate reference system) by going to the properties for each layer you add and checking the Information tab
 - If the CRS is not EPSG:4326, WGS 84, exit the properties, right click on the layer and choose Export -> Save Features As... Pick the correct CRS there. This will tranform the shapefile and save a new version in the correct CRS.
 
-#### If there is no neighborhood data, you may have to create "neighborhoods" yourself by splitting up the city manually
+#### Create neighborhoods if we have none, or split up neighborhoods if they are too large
 <details>
-    <summary>Hopefully you have neighborhoods and don't need to do this. The instructions for making your own neighborhoods are pretty hacky and I'm sure there are better ways.</summary>
+    <summary>You'll only need to do this if you can't track down a dataset with neighborhoods for the city or if the neighborhoods you have turn out to be way too large (in the sum of the lengths of the streets). For neighborhoods that are too large, I typically wait until I get to the end of the process, then check the sum of the lengths of the streets in the neighborhood. Then I will start from the beginning, splitting up the neighborhoods that are too large on the 2nd attempt. I start over just to prevent us from splitting up neighborhoods that we don't need to. Click the arrow to expand if you need to do this.</summary>
 
 - Install the digitizing tools plugin
-- Create a new line layer: Layer -> Create Layer -> New Shapefile Layer...
-- Make sure you can snap vertices of lines together: Settings -> Snapping Options -> snap to vertex & tolerance at ~0.001
-- If you are creating `n` "neighborhoods", you probably want `n - 1` multilinestrings. The best way to describe how to create the lines is to show:
-    - First, toggle editing, then click on "Add Feature"
-    - Each time you add a new multiline, make sure to snap to the nodes from the other multilines you already drew
-    ![](images/line1.png)
-    ![](images/line2.png)
-    ![](images/line3.png)
-    ![](images/line4.png)
-- Now you want to split the city based on those lines. For each of the `n - 1` lines you created:
-    - Select one of the lines (maybe there is a better way to select one, but I've been using the attribute table to do it).
-    - Select the chunk of the city that still needs to be split further.
-    - Toggle the polygon for editing and use the "Split selected features with selected line from another layer" in the new digitizing tools toolbar
-    - The city polygon should now be split along that that multiline, as seen below:
-    ![](images/first-region-split.png)
+- Make sure you can snap vertices together: Project -> Snapping Options -> set units to degrees & tolerance to ~0.001
+- Toggle editing for the polygons you want to split up
+- Click on "Split Features" in the Digitizing toolbar
+- To do the split, left click either on a vertex of the polygon (you know it's on a vertex because a purple box shows up on the cursor) or fully outside the polygon. Then continue to left click to add more vertices to a linestring that indicates where the cut should be. After adding your final vertex (again on a vertex of the polygon or completely outside the polygon), you can right click to complete the cut.
+- You should now be able to see that the polygon has been split in two, both with identical attributes in the attributes table. If the neighborhood was called "Blah", then you'll probably want to rename the two parts into something like "Blah North" and "Blah South".
+- If you want to split the polygon into more parts, you can continue to do so! Just follow the same process again to split one of those smaller polygons into two even smaller ones.
 </details>
 
 #### Create a new unique index for the regions
