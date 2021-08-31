@@ -31,7 +31,10 @@ Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 - Make sure you can snap vertices together: Project -> Snapping Options -> set units to degrees & tolerance to ~0.001
 - Toggle editing for the polygons you want to split up
 - Click on "Split Features" in the Digitizing toolbar
-- To do the split, left click either on a vertex of the polygon (you know it's on a vertex because a purple box shows up on the cursor) or fully outside the polygon. Then continue to left click to add more vertices to a linestring that indicates where the cut should be. After adding your final vertex (again on a vertex of the polygon or completely outside the polygon), you can right click to complete the cut.
+- To do the split, left click either on a vertex of the polygon (you know it's on a vertex because a purple box shows up on the cursor) or fully outside the polygon. Then continue to left click to add more vertices to a linestring that indicates where the cut should be.
+![](images/region-split-example-1.png)
+- After adding your final vertex (again on a vertex of the polygon or completely outside the polygon), you can right click to complete the cut.
+![](images/region-split-example-2.png) ![](images/region-split-example-3.png)
 - You should now be able to see that the polygon has been split in two, both with identical attributes in the attributes table. If the neighborhood was called "Blah", then you'll probably want to rename the two parts into something like "Blah North" and "Blah South".
 - If you want to split the polygon into more parts, you can continue to do so! Just follow the same process again to split one of those smaller polygons into two even smaller ones.
 </details>
