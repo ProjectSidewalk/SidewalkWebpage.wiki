@@ -117,18 +117,18 @@ Now we take the data that we put into the database and reformat it and put it in
             GROUP BY qgis_road.road_id
         ) "min_max_road"
         INNER JOIN sidewalk.qgis_node n1 ON min_max_road.max_node_id = n1.node_id
-        INNER JOIN sidewalk.qgis_node n2 ON min_max_road.min_node_id = n2.node_id
+        INNER JOIN sidewalk.qgis_node n2 ON min_max_road.min_node_id = n2.node_id;
     ```
 * Fill in the `osm_way_street_edge` table to link streets to their original OSM ways.
     ```
     INSERT INTO sidewalk.osm_way_street_edge (osm_way_id, street_edge_id)
-        SELECT osm_id, road_id FROM sidewalk.qgis_road
+        SELECT osm_id, road_id FROM sidewalk.qgis_road;
     ```
 * Add the tutorial street edge from DC into the database. We are just giving it a new street edge id that should be added to the `cityparams.conf` file.
     ```
     INSERT INTO sidewalk.street_edge(street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
         SELECT MAX(street_edge_id) + 1, '0102000020E6100000040000007C9E3F6D544453C00A2E56D460784340ECF7C43A554453C02B685A6265784340F29A5775564453C0C4D2C08F6A784340F73DEAAF574453C0B0CBF09F6E784340', -77.067653, 38.940455, -77.067852, 38.940876, 'tertiary', FALSE, '2015-11-17 04:20:19.46+00'
-        FROM sidewalk.street_edge
+        FROM sidewalk.street_edge;
     ```
 * Initialize the `street_edge_priority` table
     ```
@@ -215,10 +215,10 @@ Now we take the data that we put into the database and reformat it and put it in
 
 ## Changes to config/cityparams.conf file and other configuration changes
 * For the lat/lng bounds, I typically use Google Maps to get the lat-lng for the center of the city. Then I play around with the bound parameters a bit, refreshing to look at a map on the website until I find that I can pan an amount that feels similar to how much you can pan on the servers for other cities.
-* You'll need to create a new Google Analytics ID for this city. Login at analytics.google.com, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file.
+* You'll need to create a new Google Analytics ID for this city. Login at analytics.google.com, click on "Admin" in the bottom left, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file.
 * You'll also want to create a new directory in public/assets that has the name of the city-id for the new city. Add any files there that the other cities have. As of this writing, it is just a skyline.png; all cities have the same skyline except for Seattle.
-* Once you've made the appropriate changes to the cityparams.conf file, you can visit the audit page and test to make sure the entire site works.
 * You'll need to log in to the [Google Cloud Console](https://console.cloud.google.com/), click on APIs & Services -> Credentials. Click on the main API key, and add the future URLs for the test and prod servers to the list of websites that can be used with the API key.
+* Once you've made the changes above, you can visit the audit page and test to make sure the entire site works.
 
 
 ## Get a server set up with this database.
