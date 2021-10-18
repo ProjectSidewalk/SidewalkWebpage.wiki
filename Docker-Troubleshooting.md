@@ -61,6 +61,13 @@ SELECT setval('tag_tag_id_seq', (SELECT MAX(tag_id) from "tag"));
 
 and click "Mark it resolved". The webpage should then load normally. Once it loads, remove the lines you just added and refresh. The website should still work normally after you remove the line.
 
+If it is still showing a similar error, I'd try to run the command above that corresponds to the error message, and I'd run that command manually on the database. You should be able to run it like this (_outside_ the docker shell):
+```
+docker exec -it projectsidewalk-db psql -c "<command>" -U postgres -d sidewalk
+```
+
+After running that command, try clicking "mark as resolved". If it still doesn't work, I'd run the command again, and click "mark as resolved" again. Hopefully the error message at least changes, which would mean that you're making progress. You may have to try a few times with different commands, but doing this should usually resolve this error :)
+
 ## sh: 1: /opt/import-dump.sh: not found
 If you see an error like:
 
