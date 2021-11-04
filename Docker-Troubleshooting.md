@@ -2,13 +2,24 @@ Here are some common problems we've encountered while setting up the dev environ
 
 You can always ask questions in Slack #core. We are here to help!
 
+## could not execute query: ERROR:  schema "public" already exists
+If you see an error like:
+```
+pg_restore: while PROCESSING TOC:
+pg_restore: from TOC entry 9; 2615 2200 SCHEMA public postgres
+pg_restore: error: could not execute query: ERROR:  schema "public" already exists
+Command was: CREATE SCHEMA public;
+```
+
+This is actually the one error that you can simply ignore! :) It doesn't have any effect.
+
 ## Execution exception: NoSuchElementException: None.get
 If you see an error like:
 ```
 Execution exception[[NoSuchElementException: None.get]]
 ```
 
-This is because the data from the database is missing and you'd need to import the sql dump. The schema import that's a part of init script only sets the schema and does not import the data.
+This is most likely because the data from the database is missing and you'd need to import the sql dump. The schema import that's a part of init script only sets the schema and does not import the data.
 
 ## sh: 1: grunt: not found
 If you see an error like:
