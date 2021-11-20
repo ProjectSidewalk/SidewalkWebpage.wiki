@@ -41,7 +41,7 @@
 | Pinch_ZoomIn_Start | The mobile user has started to pinch zoom in, or has reversed from pinch zooming out to zooming in | | :x: | :x: | :heavy_check_mark: |
 | Pinch_ZoomOut_End | The mobile user has stopped pinch zooming out, or has reversed from pinch zooming out to zooming in | | :x: | :x: | :heavy_check_mark: |
 | Pinch_ZoomOut_Start | The mobile user has started to pinch zoom out, or has reversed from pinch zooming in to zooming out | | :x: | :x: | :heavy_check_mark: |
-| POV_Changed | The current view of the map has changed | | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+| POV_Changed | The user has panned in GSV or moved to a new pano | | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 | RefreshTracker | Information is sent to the backend either once a mission is completed or a certain amount of interactions has been logged. | | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 | RemoveLabel | A label has been deleted | `labelType:{}` | :heavy_check_mark: | :x: | :x: | :x: |
 | TaskEnd | The user has completed their current audit task | | :heavy_check_mark: | :x: | :x: |
