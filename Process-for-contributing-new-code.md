@@ -34,8 +34,12 @@ To test out changes that will affect different users in different ways, you shou
 1. To login as a normal user: Simply create an account and login via the "Sign in" button in the top right of the page.
 1. To login as a mechanical turk user, visit `localhost:9000/?referrer=mturk&hitId=h1&workerId=worker1&assignmentId=a1&minutes=60` instead of `localhost:9000`. If the session you made for that user times out, you can just change the `workerId`, `hitId`, and `assignmentId` in the URL to start an account for a new turker. If you want another session with the same user, just change the `hitId` and `assignmentId`.
 1. To login as a researcher/admin, you have to manually change your role id. To do this, open the `user_role` table in the database, and change the `role_id` corresponding to your `user_id` to 3 (Researcher) or 4 (Administrator). These IDs are defined in the `role` table. 
-   - To find your `user_id`, you can search through the `sidewalk_user` table entries for your username.
-1. If you are modifying the validation interface, you will want to test on mobile as well. To test on your mobile device, find you IP address using `ipconfig`. Then go to `<ip_address>:9000` on your mobile device instead of `localhost:9000`.
+    - To find your `user_id`, you can search through the `sidewalk_user` table entries for your username.
+    - If you've never viewed the database before, there are instructions for that [here](https://github.com/ProjectSidewalk/SidewalkWebpage#database-tools)
+1. If you are modifying the validation interface, you will want to test on mobile as well. To test on your mobile device, find you IP address using `ipconfig`. Then go to `<ip_address>:9000` on your mobile device instead of `localhost:9000`. Some caveats:
+    - Your computer and phone need to be on the same wifi network for this to work
+    - This often doesn't work at coffee shops and the like. Presumably they have some security measures in place to prevent this.
+    - Tools like `ipconfig` and `ifconfig` can sometimes show you multiple different IP addresses. Make sure to try all of them to find the right one!
 1. Does your code change or add any new text that users see? If so, post in the Github issue thread with all the changes/additions in English and ask for translations into Spanish so those can be added with your PR. Then add both the English and Spanish versions. You can find examples of how to do it in both HTML and JavaScript throughout the code, but it will looks something like this:
     1. If you are adding to the HTML, add a line to both `conf/messages.en` and `conf/messages.es` with the translations, and reference those in the HTML file using `@Messages("your.translation.id")`.
     1. If you are adding to JavaScript, add the translations to the appropriate files in `public/locales` and reference them in the JavaScript using `i18next.t('your-translation-id')`.
