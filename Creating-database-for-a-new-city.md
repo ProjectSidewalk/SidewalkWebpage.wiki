@@ -3,7 +3,7 @@ This is intended to be a nearly comprehensive guide for how to download a new ci
 ## Prepare the road network using QGIS
 
 #### Downloading road network data
-We typically use https://extract.bbbike.org/ to download the data from OpenStreetMap. Just make a bounding box that encompasses the entire city (but try to make it as small as possible while still getting the whole city). You can see the boundaries of a city using lots of different tools, including Google Maps. An ESRI Shapefile works as an output format.
+We typically use https://extract.bbbike.org/ to download the data from OpenStreetMap. Just make a bounding box that encompasses the entire city (but try to make it as small as possible while still getting the whole city). You can see the boundaries of a city using lots of different tools, including Google Maps. An ESRI Shapefile or OSM XML work as output formats; if the data looks messed up in one format, try it in another format.
 
 If the city is too large to use bbbike, another option that accepts a wider range would be the [HOT Export Tool](https://export.hotosm.org/en/v3/). You can make a many-sided polygon to cover the area you're looking for. Or you can import a geojson file containing a polygon that you want to query for.
 
