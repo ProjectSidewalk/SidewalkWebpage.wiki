@@ -85,7 +85,7 @@ Use the Processing->Toolbox->Multipart to Singleparts tool.
 Go to Vector -> Geometry Tools -> Add Geometry Attributes (they will be added as attributes called 'xcoord' and 'ycoord')
 
 #### Create a blank database:
-Make sure you have psql version 9.2.24. Our servers use CentOS which uses that version psql. If we create dumps using `pg_dump` from new versions of psql, we won't be able to restore those dumps using the older version.
+Make sure you have psql version 12.5. Our servers use CentOS which uses that version psql. We may not be able to restore database dumps created using a vastly different version of psql.
 ```
 createdb -T template0 <new-db-name>
 psql -d <new-db-name> -a -f schema.sql
