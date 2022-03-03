@@ -244,6 +244,9 @@ I believe we are ready to roll out a Seattle test server! Here are the specs I r
 * Log on to the `sftp` UW server (ask Mikey how to get on it) and create a new directory for the city.
 * Log on to the EC2 Instance (ask Mikey how to get on it). Edit the `/var/spool/cron/crontabs/ubuntu` and add a new entry for the new city. Just copy one of the other commands and change the storage location on the sftp server and the new city's URL.
 * Change the hour that the scraper runs for each city (2nd column in the crontab file) to space them out evenly throughout the day.
+* In your own file system, create a file called `log.csv` with the same headers we have for the scraper logs for other cities. Make sure the file does not end in a newline.
+* On the SFTP server with the panos, create a new directory `sidewalk_panos/Panoramas/scrapes_dump_<city-name>`.
+* In that directory, run `put /<local>/<path>/<to>/log.csv` to upload that file to the remote server.
 
 ## Setting up Uptime Robot to ping servers
 * [Log in](https://uptimerobot.com/login) to Uptime Robot
