@@ -137,11 +137,16 @@ Now we take the data that we put into the database and reformat it and put it in
         FROM sidewalk.street_edge
         WHERE deleted = FALSE;
     ```
-* Fill in the `region` table using the `qgis_region` table. _NOTE_ fill in the `data_source` column in a way that seems appropriate. The `description` column should hold the name of the neighborhood; you can always fix that manually later.
+* Fill in the `region` table using the `qgis_region` table. _NOTE_ fill in the `data_source` column in a way that seems appropriate. The `description` column should hold the name of the neighborhood; you can always fix that manually later. We also need to fill in the `region_property` table here, because our schema is out of date. Once we update the seed schema, we should be able to remove the `region_type_id` column and the inserts to the `region_type` table altogether.
     ```
-    INSERT INTO sidewalk.region (region_id, data_source, description, geom, deleted)
-        SELECT region_id, 'a URL or email address or something', region_name, geom, FALSE
+    INSERT INTO sidewalk.region (region_id, region_type_id, data_source, description, geom, deleted)
+        SELECT region_id, 2, 'a URL or email address or something', region_name, geom, FALSE
         FROM sidewalk.qgis_region;
+    ```
+    ```
+    INSERT INTO sidewalk.region_property (region_id, key, value)
+        SELECT region_id, 'Neighborhood Name', description
+        FROM sidewalk.region;
     ```
 * Fill in the `street_edge_region` table.
     * First fill in the streets for the new city
@@ -174,7 +179,7 @@ Now we take the data that we put into the database and reformat it and put it in
 
 
 ## Removing streets with no imagery
-* Create a CSV from the following query, naming it street_edge_endpoints.csv. Note that if you are starting with only a subset of the neighborhoods, you probably want to filter for just those regions in this query.
+* Create a CSV from the following query, naming it `street_edge_endpoints.csv`. Note that if you are starting with only a subset of the neighborhoods, you probably want to filter for just those regions in this query.
     ```
     SELECT street_edge.street_edge_id, region_id, x1, y1, x2, y2, geom
     FROM street_edge
