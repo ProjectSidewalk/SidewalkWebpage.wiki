@@ -200,7 +200,7 @@ Now we take the data that we put into the database and reformat it and put it in
         AND deleted = TRUE;
     ```
 * Force the `region_completion` table to update by running the query `TRUNCATE TABLE region_completion;`
-* Note that the total street distance (which is used to calculate percentage of the city that is complete on the landing page) does not update automatically when the streets are marked as `deleted`. If you are doing this on your dev environment, you can just restart the web server to invalidate the cache. If this is on a server that you don't have direct access to, it will restarted too. Hopefully we can add a button to the admin page to clear the caches soon (see issue [#2104](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/2104)).
+* Note that the total street distance (which is used to calculate percentage of the city that is complete on the landing page) does not update automatically when the streets are marked as `deleted`. If you are doing this on your dev environment, you can just restart the web server to invalidate the cache. If this is being done on a live server, you can use the 'Clear Play cache' button on the admin page.
 
 ## If you want to start with a subset of neighborhoods (needs testing)
 * Figure out the region_ids of the regions you want to start with. For the example queries, I'll use regions 1, 2, and 3.
