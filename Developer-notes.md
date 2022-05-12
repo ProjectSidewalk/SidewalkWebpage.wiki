@@ -2,6 +2,9 @@
 
 This page will be used to keep track of any extraneous conditions that exists in any of the releases that would affect the analysis of the data collected.
 
+### v7.5.0
+Up until v7.5.0 (May of 2022), the `gallery_task_interaction` and `gallery_task_environment` table were missing a `user_id` column, so there was no way to connect them to a specific user. This was fixed in PR [#2895](https://github.com/ProjectSidewalk/SidewalkWebpage/pull/2895).
+
 ### v2 release
 There are a few things to note when analyzing the data stored in the database till the v2 release date. They are listed as follows:
 
