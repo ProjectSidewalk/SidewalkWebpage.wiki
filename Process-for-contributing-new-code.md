@@ -1,7 +1,7 @@
 Here's an overview of the process we follow to contribute new code to the [sidewalk repo](https://github.com/ProjectSidewalk/SidewalkWebpage). As you write code, also make sure to follow our [style guide](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Style-Guide). This is broadly the process that you will follow when you're ready to write code for a new ticket while using git through the command line (though you can do the same things through Github Desktop):
 ```
 $ git checkout develop                // always make sure to branch off of develop
-$ get pull                            // make sure you have the most recent code from the repo
+$ git pull                            // make sure you have the most recent code from the repo
 $ git checkout -b <new-branch-name>   // see branch naming convention section below
 $                                     // write some code
 $ git status                          // see what you've changed; ignore changes to docker-compose.yml and .ivy2/ files
