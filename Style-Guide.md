@@ -11,9 +11,9 @@
     * DO include a space:
         1. Before any open `{`
         1. Between _keywords_ such as `if` or `for` and an open `(`
+        1. Before and after operators like `+`, `&&`, or `==`
     * DO NOT include a space:
         1. Between a _function name_ and an open `(`
-        1. Before and after operators like `+`, `&&`, or `==`
     * Here is some example code with the correct conventions:
         ```
         function doSomething(param) {
