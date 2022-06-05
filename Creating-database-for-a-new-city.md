@@ -231,7 +231,9 @@ Now we take the data that we put into the database and reformat it and put it in
 * Once you've made the changes above, you can visit the audit page and test to make sure the entire site works.
 
 
-## Get a server set up with this database.
+## Get a server set up with this database
+This is internal documentation for setting up the server at UW. We do not have experience setting up a dedicated server elsewhere, so we won't be able to assist with this step, unfortunately!
+
 Start by creating a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
 
 Then email Jason (jhowe@cs.washington.edu) asking to set up a new server for this city. Here is a template email:
@@ -249,7 +251,9 @@ I believe we are ready to roll out a Seattle test server! Here are the specs I r
 * Would like the same permissions on the database as for the others (which was full r/w permission).
 
 
-## Setting up pano scraper
+## Setting up pano scraper (optional)
+This is section is only necessary if the goal of setting up this database is to create a dataset for training computer vision models. You can skip if your goal is just to collect accessibility data through Project Sidewalk. Much of these instructions will need to be adapted for your own situation either way.
+
 * Make sure the production server is set up before setting up the pano scraper.
 * Log on to the `sftp` UW server (ask Mikey how to get on it) and create a new directory for the city.
 * In your own file system, create a file called `log.csv` with the same headers we have for the scraper logs for other cities. Make sure the file does not end in a newline with the command `truncate -s -1 log.csv`.
@@ -258,7 +262,7 @@ I believe we are ready to roll out a Seattle test server! Here are the specs I r
 * On the SFTP server with the panos, create a new directory `sidewalk_panos/Panoramas/scrapes_dump_<city-name>`.
 * In that directory, run `put /<local>/<path>/<to>/log.csv` to upload that file to the remote server.
 
-## Setting up Uptime Robot to ping servers
+## Setting up Uptime Robot to ping servers (optional)
 * [Log in](https://uptimerobot.com/login) to Uptime Robot
 * Click "Add New Monitor", choose the HTTP(s) monitor type at a 5 minute interval.
 * Set the URL to use https and set it to the signIn endpoint (e.g., https://sidewalk-pittsburgh-test.cs.washington.edu/signIn).
