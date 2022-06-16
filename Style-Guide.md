@@ -29,6 +29,9 @@
     * Addresses feedback from PR
     * Update ModalMissionComplete.js
 
+### HTML/CSS guidelines
+1. Styling should almost always be done in CSS files, not directly in the HTML. Though there are some cases where styling is dynamically changed using JavaScript.
+
 ### JavaScript guidelines
 1. If you are adding new JavaScript files, try to use [ECMA6](https://www.w3schools.com/js/js_es6.asp) instead of [ECMA5](https://www.w3schools.com/js/js_es5.asp). However, most of our code was written using ECMA5, and if you are editing a file that is entirely written using ECMA5, keep with that standard in your edits.
 1. For consistency, try to use single quotes (') for string literals instead of double quotes ("). Of course, backticks (`) allow for string interpolation and multi-line strings, so if those features are useful for a given string, definitely use those.
