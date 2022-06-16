@@ -31,6 +31,7 @@
 
 ### HTML/CSS guidelines
 1. Styling should almost always be done in CSS files, not directly in the HTML. Though there are some cases where styling is dynamically changed using JavaScript.
+1. Unlike most of your code, do not include spaces around `=` in HTML.
 
 ### JavaScript guidelines
 1. If you are adding new JavaScript files, try to use [ECMA6](https://www.w3schools.com/js/js_es6.asp) instead of [ECMA5](https://www.w3schools.com/js/js_es5.asp). However, most of our code was written using ECMA5, and if you are editing a file that is entirely written using ECMA5, keep with that standard in your edits.
