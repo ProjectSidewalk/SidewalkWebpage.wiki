@@ -8,7 +8,7 @@ $ git status                          // see what you've changed; ignore changes
 $ git diff <filename>                 // use on each file you edited to ensure you don't commit something you didn't mean to
 $ git add <filename>                  // if the changes look good, git add "stages" the file for commit
 $ git commit -m "descriptive message" // commit the changes to the files you staged to your local branch
-$ git push origin <new-branch-name>   // push your new branch to Github!
+$ git push origin <new-branch-name>   // push your changes to Github!
 ```
 
 One problem that it may be worth mentioning at the top here: When you're ready to commit changes to your code, do not commit everything at once with `git commit .` or `git commit -a`. Use `git status` to see which files have been edited, then use `git diff <path-to-file>` to make sure that the only changes there are changes you intended to make. Then you can use `git add <path-to-file>` to add that file for committing.
