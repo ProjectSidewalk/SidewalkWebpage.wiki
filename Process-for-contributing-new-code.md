@@ -1,14 +1,16 @@
 Here's an overview of the process we follow to contribute new code to the [sidewalk repo](https://github.com/ProjectSidewalk/SidewalkWebpage). As you write code, also make sure to follow our [style guide](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Style-Guide). This is broadly the process that you will follow when you're ready to write code for a new ticket while using git through the command line (though you can do the same things through Github Desktop):
 ```
-$ git checkout develop                // always make sure to branch off of develop
-$ git pull                            // make sure you have the most recent code from the repo
-$ git checkout -b <new-branch-name>   // see branch naming convention section below
-$                                     // write some code
-$ git status                          // see what you've changed; ignore changes to docker-compose.yml and .ivy2/ files
-$ git diff <filename>                 // use on each file you edited to ensure you don't commit something you didn't mean to
-$ git add <filename>                  // if the changes look good, git add "stages" the file for commit
-$ git commit -m "descriptive message" // commit the changes to the files you staged to your local branch
-$ git push origin <new-branch-name>   // push your changes to Github!
+$ git checkout develop                                            // always make sure to branch off of develop
+$ git pull                                                        // make sure you have the most recent code from the repo
+$ git checkout -b <branch-name>                                   // see branch naming convention section below
+$ git push origin <branch-name>                                   // push your branch to Github for the first time
+$ git branch --set-upstream-to=origin/<branch-name> <branch-name> // connect local branch to the one on Github
+$                                                                 // write some code
+$ git status                                                      // see what you changed; ignore changes to docker-compose.yml and .ivy2/ files
+$ git diff <filename>                                             // use on each file you edit to ensure you don't commit something accidentally
+$ git add <filename>                                              // if the changes look good, git add "stages" the file for commit
+$ git commit -m "descriptive message"                             // commit the changes to the files you staged to your local branch
+$ git push origin <new-branch-name>                               // push your changes to Github!
 ```
 
 One problem that it may be worth mentioning at the top here: When you're ready to commit changes to your code, do not commit everything at once with `git commit .` or `git commit -a`. Use `git status` to see which files have been edited, then use `git diff <path-to-file>` to make sure that the only changes there are changes you intended to make. Then you can use `git add <path-to-file>` to add that file for committing.
