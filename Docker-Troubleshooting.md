@@ -79,6 +79,18 @@ docker exec -it projectsidewalk-db psql -c "<command>" -U postgres -d sidewalk
 
 After running that command, try clicking "mark as resolved". If it still doesn't work, I'd run the command again, and click "mark as resolved" again. Hopefully the error message at least changes, which would mean that you're making progress. You may have to try a few times with different commands, but doing this should usually resolve this error :)
 
+HOWEVER if the error message references
+```
+INSERT INTO gsv_data VALUES ( 'tutorial', 13312, 6656, 512, 512, '2014-05', 1, '', FALSE, now() );
+```
+
+Then you should edit `conf/evolutions/73.sql`, changing it to
+```
+INSERT INTO gsv_data VALUES ( 'tutorial', 13312, 6656, 512, 512, '2014-05', '', FALSE, now(), 1 );
+```
+
+But you'll just have to leave the file like this from now on! But do not commit it ever :)
+
 ## sh: 1: /opt/import-dump.sh: not found
 If you see an error like:
 
