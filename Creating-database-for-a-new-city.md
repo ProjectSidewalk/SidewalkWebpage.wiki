@@ -228,6 +228,12 @@ Now we take the data that we put into the database and reformat it and put it in
 * You'll need to create a new Google Analytics ID for this city. Login at analytics.google.com, click on "Admin" in the bottom left, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file. You'll need to make a separate property for the prod and test server. When you create a property, you'll then create a data stream; the data stream is what will give you your Google Analytics ID.
 * You'll also want to create a new directory in public/assets that has the name of the city-id for the new city. Add any files there that the other cities have. As of this writing, it is just a skyline.png; all cities have the same skyline except for Seattle.
 * You'll need to log in to the [Google Cloud Console](https://console.cloud.google.com/), click on APIs & Services -> Credentials. Click on the main API key, and add the future URLs for the test and prod servers to the list of websites that can be used with the API key.
+* You'll then want to fill in any params in the `cityparams.conf` file that have no value for your city.
+    * `update-offset-hours` can be set to any integer, we just use it to spread out work on the server.
+    * `excluded-tags` can be an empty list for now, but you'll want to go through the tags and remove any that aren't relevant to your municipality before deployment. If you're unsure, you can copy the config for a city with similar infrastructure.
+    * `landing-page-url` should eventually be filled in, but you can start with an empty string to test out the page locally.
+    * `mapathon-event-link` is not required.
+    * `old-google-analystics-id` is not required.
 * Once you've made the changes above, you can visit the audit page and test to make sure the entire site works.
 
 
