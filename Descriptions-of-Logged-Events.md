@@ -14,6 +14,9 @@
 | ContextMenu_RadioChange | The user has changed the severity rating of a label | `LabelType:{},RadioValue:{},auditTaskId:{}` | :heavy_check_mark: | :x: | :x: |
 | ContextMenu_TagAdded | The user had added a tag to their label in the label context menu | `tagId:{},tagName:{},auditTaskId:{}` | :heavy_check_mark: | :x: | :x: |
 | ContextMenu_TextBoxBlur | The text box has gone out of focus indicating the user has clicked out of it or closed the context menu | | :heavy_check_mark: | :x: | :x: |
+| GSVInfoButton_Click | The user clicked on the info button on the bottom-left of a GSV window | | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+| GSVInfoCopyToClipboard_Click | The user copied the text of the GSV info button popover to their clipboard | | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+| GSVInfoViewInGSV_Click | The user clicked the View in GSV button on the GSV info button popover | | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 | KeyboardShortcut_ModeSwitch_NoSidewalk | The keyboard shortcut to enter the No Sidewalk labeling mode is used | | :heavy_check_mark: | :x: | :x: |
 | LabelingCanvas_FinishLabeling | The user has placed a label on the canvas (but not yet created severity/notes). Note that they can remove the label later. <br/><br/>After placing a label on the canvas, these events are fired: `LabelingCanvas_MouseDown`, `LowLevelEvent_mousedown`, `ContextMenu_Open`, `LabelingCanvas_FinishLabeling`, `ModeSwitch_Walk`, `LabelingCanvas_MouseUp`, `LowLevelEvent_mouseup`, `LowLevelEvent_click`, `LowLevelEvent_mouseout`, `LowLevelEvent_mouseover`<br/> | | :heavy_check_mark: | :x: | :x: |
 | LabelingCanvas_MouseDown | The user has pressed down on the mouse while the cursor is displayed the selected label | `x:{x},y:{y}` | :heavy_check_mark: | :x: | :x: |
