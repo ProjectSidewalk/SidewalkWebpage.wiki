@@ -2,10 +2,10 @@ From the beginning, Project Sidewalk's overarching vision has been to develop to
 
 Based on our experiences deploying into cities in the US, the Netherlands, and Mexico, here are our primary considerations:
 - **Strong, active partners.** Most importantly, the presence of strong local advocates such as citizens, non-profit organizations, or government officials who can help us recruit and sustain communities of volunteers to help (_e.g._, to help run mapathons, to engage local schools and youth organizations, etc.). We want to *partner* with you to make this work. Ideally, we would also work with people with mobility disabilities in our deployment cities to help inform how to deploy and improve our tools and help impact change. As some examples:
-  - In [Newberg, Oregon](https://newberg.projectsidewalk.org/) we worked directly with local community accessibility advocates and the city government
+  - In [Newberg, Oregon](http://newberg.projectsidewalk.org/) we worked directly with local community accessibility advocates and the city government
   - In [San Pedro Mexico](http://spgg.projectsidewalk.org/), we worked with a Mexico-based NGO called Liga Peatonal and the local government
   - In [Amsterdam](http://amsterdam.projectsidewalk.org/), we worked with the local government and the organization [World Enabled](https://worldenabled.org/)
-  - In [Oradell, New Jersey](https://oradell.projectsidewalk.org/) we worked with local Girl Scout troops, the local MS society, and the local hospital
+  - In [Oradell, New Jersey](http://oradell.projectsidewalk.org/) we worked with local Girl Scout troops, the local MS society, and the local hospital
 
 
 - **City size.** smaller cities tend to have fewer resources and thus may benefit more from Project Sidewalk. If your city is large, we may want to do a slow-roll deployment where we start with a smaller subsection (e.g., 100-120 miles or 160-193 kilometers). Typically, our users can label at a rate of ~1.8 mph though this is based on expertise and skill.
