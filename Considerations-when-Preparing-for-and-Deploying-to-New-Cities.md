@@ -5,6 +5,8 @@ Based on our experiences deploying into cities in the US, the Netherlands, and M
   - In [Newberg, Oregon](https://newberg.projectsidewalk.org/) we worked directly with local community accessibility advocates and the city government
   - In [San Pedro Mexico](http://spgg.projectsidewalk.org/), we worked with a Mexico-based NGO called Liga Peatonal and the local government
   - In [Amsterdam](http://amsterdam.projectsidewalk.org/), we worked with the local government and the organization [World Enabled](https://worldenabled.org/)
+  - In [Oradell, New Jersey](https://oradell.projectsidewalk.org/) we worked with local Girl Scout troops, the local MS society, and the local hospital
+
 
 - **City size.** smaller cities tend to have fewer resources and thus may benefit more from Project Sidewalk. If your city is large, we may want to do a slow-roll deployment where we start with a smaller subsection (e.g., 100-120 miles or 160-193 kilometers). Typically, our users can label at a rate of ~1.8 mph though this is based on expertise and skill.
 - **Need.** Are the sidewalks in your city currently in https://www.openstreetmap.org/? Does your city employ on-the-ground workers for physical accessibility inspection? Is this information publicly available (e.g., on an open government website)? What is the state of your pedestrian infrastructure?
