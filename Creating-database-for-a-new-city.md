@@ -3,7 +3,7 @@ This is intended to be a nearly comprehensive guide for how to download a new ci
 ## Prepare the road network using QGIS
 
 #### Downloading road network data
-We typically use https://extract.bbbike.org/ to download the data from OpenStreetMap. Just make a bounding box that encompasses the entire city (but try to make it as small as possible while still getting the whole city). You can see the boundaries of a city using lots of different tools, including Google Maps. An ESRI Shapefile or OSM XML work as output formats; if the data looks messed up in one format, try it in another format. Note that on the [bbbike status page](https://download.bbbike.org/osm/extract/) you can get a link back to your map so that you can download it in a different format (really useful if you carefully sculpted around city boundaries).
+We typically use https://extract.bbbike.org/ to download the data from OpenStreetMap. Just make a bounding box that encompasses the entire city (but try to make it as small as possible while still getting the whole city). You can see the boundaries of a city using lots of different tools, including Google Maps. I generally use OSM XML 7z, though the file can be quite large for bigger cities. An ESRI Shapefile is more compact, but I usually find weird errors in Shapefiles from bbbike. Right after importing the street data into QGIS, I usually export it again as a Shapefile locally to improve performance. Note that on the [bbbike status page](https://download.bbbike.org/osm/extract/) you can get a link back to your map so that you can download it in a different format (really useful if you carefully sculpted around city boundaries).
 
 If the city is too large to use bbbike, another option that accepts a wider range would be the [HOT Export Tool](https://export.hotosm.org/en/v3/). You can make a many-sided polygon to cover the area you're looking for. Or you can import a geojson file containing a polygon that you want to query for.
 
@@ -54,8 +54,8 @@ Just make sure to check every time you highlight some streets to verify that non
 
 #### Filter the streets
 - In QGIS, right click on the polylines layer and click on "Filter"
-- Add the line `"type" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'pedestrian', 'living_street')`
-- NOTE if you downloaded data in another format, the attribute might be called "highway" instead of "type".
+- Add the line `"highway" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'pedestrian', 'living_street')`
+- NOTE if you downloaded data in another format, the attribute might be called "type" instead of "highway".
 
 #### Split lines along intersections
 - Processing -> Toolbox -> QGIS geoalgorithms -> Vector overlay tools -> Split lines with lines (use roads for input and split layers)
@@ -103,14 +103,14 @@ You can find schema.sql in the db directory of the repo.
 
 Now we take the data that we put into the database and reformat it and put it into the correct tables so that we can actually run Project Sidewalk using this database. This is all in the form of SQL queries.
 
-* Fill in the `street_edge` table using the `qgis_road` and `qgis_node` tables (note that `type` might be `highway` depending on data source).
+* Fill in the `street_edge` table using the `qgis_road` and `qgis_node` tables (note that `highway` might be `type` depending on data source).
     ```
     INSERT INTO sidewalk.street_edge (street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
         SELECT min_max_road.road_id, min_max_road.geom,
                n1.xcoord, n1.ycoord, n2.xcoord, n2.ycoord,
-               min_max_road.type, FALSE, now()
+               min_max_road.highway, FALSE, now()
         FROM (
-            SELECT qgis_road.road_id, qgis_road.geom, qgis_road.type,
+            SELECT qgis_road.road_id, qgis_road.geom, qgis_road.highway,
                    MAX(node_id) AS max_node_id, MIN(node_id) AS min_node_id
             FROM sidewalk.qgis_road
             INNER JOIN sidewalk.qgis_node ON qgis_road.road_id = qgis_node.road_id
