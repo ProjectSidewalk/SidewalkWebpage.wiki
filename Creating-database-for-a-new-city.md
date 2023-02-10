@@ -122,7 +122,7 @@ Now we take the data that we put into the database and reformat it and put it in
 * Fill in the `osm_way_street_edge` table to link streets to their original OSM ways.
     ```
     INSERT INTO sidewalk.osm_way_street_edge (osm_way_id, street_edge_id)
-        SELECT osm_id, road_id FROM sidewalk.qgis_road;
+        SELECT CAST(osm_id AS INT), road_id FROM sidewalk.qgis_road;
     ```
 * Add the tutorial street edge from DC into the database. We are just giving it a new street edge id that should be added to the `cityparams.conf` file.
     ```
@@ -161,6 +161,30 @@ Now we take the data that we put into the database and reformat it and put it in
             SELECT MAX(street_edge_id), 1
             FROM sidewalk.street_edge;
         ```
+
+## Optional: Filter for streets in boundary separate from neighborhoods
+We often start off working on just a subset of streets around transit stations, for example. In this case, we'll be given a different set of region boundaries for it, and we want to only reveal those streets. 
+* Use the "extract by location" tool back in qgis. Extract features from your finished street layer, comparing to features from your given boundary. Check the "intersect" box.
+* Manually examine the streets that were included. Depending on what you're looking for, you might remove some streets that are mostly outside the boundary or all streets that are not fully in the boundary. Sometimes I'll use aerial imagery to help decide.
+* Add this layer of streets to your database as well. Call it `qgis_road_filtered`.
+* Mark all streets except those in your smaller boundary as `deleted`:
+    ```
+    UPDATE street_edge SET deleted = TRUE;
+    
+    UPDATE street_edge
+    SET deleted = FALSE
+    FROM qgis_road_filtered
+    WHERE street_edge.street_edge_id = qgis_road_filtered.road_id;
+    ```
+* Delete the entries in the street_edge_priority table for all deleted streets:
+    ```
+    DELETE FROM street_edge_priority
+    USING street_edge
+    WHERE street_edge_priority.street_edge_id = street_edge.street_edge_id
+        AND deleted = TRUE;
+    ```
+
+## Run the site for the first time!
 * Fix the primary key sequences for tables that had data in the schema by running these queries:
     ```
     SELECT setval('sidewalk.label_type_label_type_id_seq', (SELECT MAX(label_type_id) from sidewalk.label_type));
@@ -176,6 +200,7 @@ Now we take the data that we put into the database and reformat it and put it in
     * Visit the landing page using an incognito window (but don't go to the audit page yet). If the page successfully loads, then the fix worked. Revert the two previous changes you made to the evolutions files since we don't need them anymore.
 * Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database (again, don't visit anything but the landing page yet).
 * Delete the `qgis_*` table from the databases.
+* Try to audit the tutorial street by going to /audit/street/\<tutorial-street-id\>. This is just to avoid end users having the DC tutorial street pop up for them.
 
 
 ## Removing streets with no imagery
