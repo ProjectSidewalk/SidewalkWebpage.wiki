@@ -200,7 +200,6 @@ We often start off working on just a subset of streets around transit stations, 
     * Visit the landing page using an incognito window (but don't go to the audit page yet). If the page successfully loads, then the fix worked. Revert the two previous changes you made to the evolutions files since we don't need them anymore.
 * Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database (again, don't visit anything but the landing page yet).
 * Delete the `qgis_*` table from the databases.
-* Try to audit the tutorial street by going to /audit/street/\<tutorial-street-id\>. This is just to avoid end users having the DC tutorial street pop up for them.
 
 
 ## Removing streets with no imagery
@@ -259,6 +258,7 @@ We often start off working on just a subset of streets around transit stations, 
     * `mapathon-event-link` is not required.
     * `old-google-analystics-id` is not required.
 * Once you've made the changes above, you can visit the audit page and test to make sure the entire site works.
+* Try to audit the tutorial street by going to /audit/street/\<tutorial-street-id\>. This is just to avoid end users having the DC tutorial street pop up for them.
 
 
 ## Get a server set up with this database
