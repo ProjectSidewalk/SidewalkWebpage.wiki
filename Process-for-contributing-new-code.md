@@ -17,44 +17,50 @@ One problem that it may be worth mentioning at the top here: When you're ready t
 
 This is particularly important because you do _not_ want to commit your local changes to the `docker-compose.yml`, since that will post our API keys publicly, which means that we will need to regenerate the API key and everyone on the team will need to update their keys. When you run `git status` you will also often see files in the `.ivy2/cache` directory that have edits. You never want to commit those files (and the edits are usually just timestamps automatically being changed). It isn't dangerous to edit them, it just clogs up the git history :)
 
-In addition, when before creating a PR (as well as before you ask for another review after making changes to a PR), pull the most recent changes from the develop branch into your branch using `git pull origin develop`. You should then test again using this most recent code from the develop branch to make sure that your changes still work!
+In addition, before creating a PR (as well as before you ask for another review after making changes to a PR), pull the most recent changes from the develop branch into your branch using `git pull origin develop`. You should then test again using this most recent code from the develop branch to make sure that your changes still work!
 
-## `develop` Branch for Resolving Issues
-The production server, [projectsidewalk.io](projectsidewalk.io), runs the main `master` branch of the git repo which contains stable code. For adding new features, fixing issues and bugs, we have another branch called `develop`. When you start to work on an issue, you need to create a branch for your work from the `develop` branch (since it has the latest code). 
+## Use `develop` Branch for Resolving Issues
+The production server, [projectsidewalk.io](projectsidewalk.io), runs the main `master` branch of the git repo which contains stable code. For adding new features, fixing issues and bugs, we have another branch called `develop`. When you start to work on an issue, you need to create a branch for your work from the `develop` branch (since it has the latest code). This is why you start with `git checkout develop` before running `git checkout -b <branch-name>`.
 
 ## Issue Branch Naming Conventions
 To name your branch, follow this convention:
 
 `<git-issue-no>-<brief-description>`
 
-E.g. You are implementing a fix for this issue: https://github.com/ProjectSidewalk/SidewalkWebpage/issues/474
+E.g. if you are implementing a fix for this issue: https://github.com/ProjectSidewalk/SidewalkWebpage/issues/474, you might name your branch`474-admin-update-activities-table`. Please refrain from including the '#' sign at the beginning of the branch name, because that can mess up command line autocomplete :)
 
-So the name of the branch would be: `474-admin-update-activities-table`
+## Notes on Writing and Testing Code
 
-This nomenclature helps to automatically add a label 'work-in-progress' to the issue you are working on when you publish the branch to the repo and provides a good descriptive branch name. Please refrain from including the '#' sign at the beginning of the branch name, because that can mess up command line autocomplete :)
+### Does your code add or change any text that users see on the site?
+If so, then you will need to add in temporary translations into Spanish, Dutch, and Mandarin. You can use Google Translate for this. Mikey will compile a list of all the temporary translations that we make using Google Translate and will occasionally send that list to our partners that provide official translations. Below is _how_ to add new translations:
+* If you are adding text in a `.scala.html` file, add a line to each of the `conf/messages.en/es/nl/zh` files with the translations, and reference those in the HTML file using `@Messages("your.translation.id")`.
+* If you are adding text in a JavaScript file, add the translations to the appropriate files in `public/locales` and reference them in the JavaScript using `i18next.t('your-translation-id')`.
 
-## Testing your Contribution
-To test out changes that will affect different users in different ways, you should test your code locally.
-1. To login as a normal user: Simply create an account and login via the "Sign in" button in the top right of the page.
-1. To login as a mechanical turk user, visit `localhost:9000/?referrer=mturk&hitId=h1&workerId=worker1&assignmentId=a1&minutes=60` instead of `localhost:9000`. If the session you made for that user times out, you can just change the `workerId`, `hitId`, and `assignmentId` in the URL to start an account for a new turker. If you want another session with the same user, just change the `hitId` and `assignmentId`.
-1. To login as a researcher/admin, you have to manually change your role id. To do this, open the `user_role` table in the database, and change the `role_id` corresponding to your `user_id` to 3 (Researcher) or 4 (Administrator). These IDs are defined in the `role` table. 
-    - To find your `user_id`, you can search through the `sidewalk_user` table entries for your username.
-    - If you've never viewed the database before, there are instructions for that [here](https://github.com/ProjectSidewalk/SidewalkWebpage#database-tools)
-1. If you are modifying the validation interface, you will want to test on mobile as well. To test on your mobile device, find you IP address using `ipconfig`. Then go to `<ip_address>:9000` on your mobile device instead of `localhost:9000`. Some caveats:
+### Are you making changes to the Validate page?
+If so, you will want to test on mobile as well; our mobile site shows only the Validate and sign in/up pages Here is how to test out the mobile website:
+1. Start by testing using Google Chrome's dev tools. You can see some quick instructions for how to open those [here](https://blog.j-labs.pl/2019/08/Testing-and-simulating-mobile-devices-in-Chrome-DevTools#:~:text=Open%20a%20site%20that%20you,mobile%20device%20icon%20shown%20below.).
+1. If things look good in Chrome's dev tools, you should then test on your own mobile device if possible (the emulator is far from perfect). To test on your mobile device, find you IP address using `ipconfig` or `ifconfig` in your terminal. Then go to `<ip_address>:9000` on your mobile device instead of `localhost:9000`. Some caveats:
     - Your computer and phone need to be on the same wifi network for this to work
     - This often doesn't work at coffee shops and the like. Presumably they have some security measures in place to prevent this.
     - Tools like `ipconfig` and `ifconfig` can sometimes show you multiple different IP addresses. Make sure to try all of them to find the right one!
-1. Does your code change or add any new text that users see? If so, post in the Github issue thread with all the changes/additions in English and ask for translations into Spanish so those can be added with your PR. Then add both the English and Spanish versions. You can find examples of how to do it in both HTML and JavaScript throughout the code, but it will looks something like this:
-    1. If you are adding to the HTML, add a line to both `conf/messages.en` and `conf/messages.es` with the translations, and reference those in the HTML file using `@Messages("your.translation.id")`.
-    1. If you are adding to JavaScript, add the translations to the appropriate files in `public/locales` and reference them in the JavaScript using `i18next.t('your-translation-id')`.
-1. The last thing to do before creating a PR is to pull the most recent changes from on the develop branch into your own branch using `git pull origin develop`. Then test your changes on last time using this updated code, push that merge commit to your branch on Github, then create a PR.
 
-## Submitting PRs
-Finally, when you [submit a pull-request](https://help.github.com/articles/creating-a-pull-request/) that will be reviewed before we merge it with `develop` branch (and consequently to `master` branch), write descriptive titles and include the issue number (e.g. `#408: <PR Title>`) in the title. Finally, in the pull request description, mention the following things:
-1. "Resolves/Fixes `<#issue-number>`": Write either the words "Resolves" or "Fixes" along with the issue/bug number. It needs to be added when you **create the PR**. This will automatically add the "pull-request-submitted" label to the issue you are working on and to the pull request. For an example, [see this PR](https://github.com/ProjectSidewalk/SidewalkWebpage/pull/458). 
-1. Add a brief description of the main changes you made and if it would have any side-effects to other parts of the application. Again, refer to the previous example for reference. Additionally, it is always nice if you give instructions to other users on how to test your changes.
+### Do you need to login as an admin user?
+If so, you can create an admin account in your local dev environment relatively easily by changing the "role" for an account in the database to "Administrator". Steps below:
+1. Create an account on your local environment if you haven't already.
+1. Open your database in a database manager like Valentina Studio (instructions on that [here](https://github.com/ProjectSidewalk/SidewalkWebpage#database-tools)). Or you can work fully command line by running `make ssh target=db` in the root project directory, followed by `psql -U sidewalk -d <your-database-name>`.
+1. Find your `user_id` in the database. You can do this visually by looking at entries in the `sidewalk_user` table, or by running the query `SELECT user_id FROM sidewalk_user WHERE username = '<your-username>';`.
+1. Update your role in the `user_role` table from 1 (Registered) to 4 (Administrator). Again, you can do this visually by looking through the `user_role` table and updating the entry, or by running the query `UPDATE user_role SET role_id = 4 WHERE user_id = '<your-user-id>';`.
 
-The automatic labeling ('work-in-progress' or 'pull-request-submitted') is done by [waffebot](https://waffle.io/) that we use for managing issues. Hence, the requirements. Ask before closing an issue associated with a pull-request. The protocol is to test the fix on both the issue branch and `develop` before closing the issue.
+### Do expect the code you wrote to look/work differently for different types of users?
+If so, you should test the site for those different types of users! Instructions on how log in as each type of user below:
+* Anonymous user: You are given an anon account by default when visiting the site for the first time. The easiest way to test like this is to open a new incognito/private browser window, which should give you a fresh anon account (you should see the "Sign in" button in the navbar, not a username).
+* Registered user: Simply create an account and login via the "Sign in" button in the top right of the page.
+* Administrator: Instructions in the section above this one!
+* Amazon Mechanical ("MTurk") Turk user ("Turker"): To login as a mechanical turk user, visit `localhost:9000/?referrer=mturk&hitId=h1&workerId=worker1&assignmentId=a1&minutes=60` instead of `localhost:9000`. If the session you made for that user times out, you can just change the `workerId`, `hitId`, and `assignmentId` in the URL to start an account for a new turker. If you want another session with the same user, just change the `hitId` and `assignmentId`.
+
+## Steps for Submitting PRs
+1. The last thing to do before creating a PR is to pull the most recent changes from on the develop branch into your own branch using `git pull origin develop`. Then test your changes one last time using this updated code, push that merge commit to your branch on Github, then create the PR.
+1. When you [submit a pull-request](https://help.github.com/articles/creating-a-pull-request/), it will be reviewed before we merge it with the `develop` branch (and consequently to `master` branch). Write descriptive titles and follow the provided template. 
 
 **Things to keep in mind:**
 1. Keep the PR small - only related to the issue in hand. Don't try to solve too many issues in one PR.
