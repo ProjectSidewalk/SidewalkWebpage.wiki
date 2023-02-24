@@ -36,6 +36,8 @@ If so, then you will need to add in temporary translations into Spanish, Dutch, 
 * If you are adding text in a `.scala.html` file, add a line to each of the `conf/messages.en/es/nl/zh` files with the translations, and reference those in the HTML file using `@Messages("your.translation.id")`.
 * If you are adding text in a JavaScript file, add the translations to the appropriate files in `public/locales` and reference them in the JavaScript using `i18next.t('your-translation-id')`.
 
+If you are _removing_ text that is being translated, then you should first check if the translated text is being used anywhere else on the website. If it is not, then you should remove those translations in every language.
+
 ### Are you making changes to the Validate page?
 If so, you will want to test on mobile as well; our mobile site shows only the Validate and sign in/up pages Here is how to test out the mobile website:
 1. Start by testing using Google Chrome's dev tools. You can see some quick instructions for how to open those [here](https://blog.j-labs.pl/2019/08/Testing-and-simulating-mobile-devices-in-Chrome-DevTools#:~:text=Open%20a%20site%20that%20you,mobile%20device%20icon%20shown%20below.).
