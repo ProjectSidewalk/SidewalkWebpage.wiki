@@ -65,5 +65,6 @@ If so, you should test the site for those different types of users! Instructions
 1. When you [submit a pull-request](https://help.github.com/articles/creating-a-pull-request/), it will be reviewed before we merge it with the `develop` branch (and consequently to `master` branch). Write descriptive titles and follow the provided template. 
 
 **Things to keep in mind:**
+1. Make sure that your code adheres to our [style guide](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Style-Guide) before requesting a PR review!
 1. Keep the PR small - only related to the issue in hand. Don't try to solve too many issues in one PR.
 1. Before submitting PRs for UI related issues, provide a before and after screenshot in the _issue thread_ first. The team will provide their comments and we will come to a conclusion there. Then submit the PR. The PR thread should be reserved for all comments related to the implementation and things that come during testing.
