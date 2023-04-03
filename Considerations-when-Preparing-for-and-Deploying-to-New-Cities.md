@@ -1,6 +1,8 @@
-From the beginning, Project Sidewalk's overarching vision has been to develop tools & techniques that semi-automatically map and assess all of the sidewalks in the world—using an intermixing of computer vision, machine learning, and crowdsourcing. As part of this vision, we are looking for new deployment cities outside of the US.
+Project Sidewalk is an open source project run by Professor Jon E. Froehlich, research scientist Michael "Mikey" Saugstad, and PhD and undergraduate students at the University of Washington.
 
-Based on our experiences deploying into cities in the US, the Netherlands, and Mexico, here are our primary considerations:
+From the beginning, our overarching vision has been to develop tools & techniques that semi-automatically map and assess all of the sidewalks in the world—using an intermixing of computer vision, machine learning, and crowdsourcing. As part of this vision, we are looking for new deployment cities outside of the US.
+
+Based on our experiences deploying into cities in the US, the Netherlands, Mexico, Zurich, and beyond, here are our primary considerations:
 - **Strong, active partners.** Most importantly, the presence of strong local advocates such as citizens, non-profit organizations, or government officials who can help us recruit and sustain communities of volunteers to help (_e.g._, to help run mapathons, to engage local schools and youth organizations, etc.). We want to *partner* with you to make this work. Ideally, we would also work with people with mobility disabilities in our deployment cities to help inform how to deploy and improve our tools and help impact change. As some examples:
   - In [Newberg, Oregon](http://newberg.projectsidewalk.org/) we worked directly with local community accessibility advocates and the city government
   - In [San Pedro Mexico](http://spgg.projectsidewalk.org/), we worked with a Mexico-based NGO called Liga Peatonal and the local government
