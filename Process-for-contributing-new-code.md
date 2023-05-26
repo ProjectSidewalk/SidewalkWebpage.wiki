@@ -32,11 +32,23 @@ E.g. if you are implementing a fix for this issue: https://github.com/ProjectSid
 ## Notes on Writing and Testing Code
 
 ### Does your code add or change any text that users see on the site?
-If so, then you will need to add in temporary translations into Spanish, Dutch, and Mandarin. You can use Google Translate for this. Mikey will compile a list of all the temporary translations that we make using Google Translate and will occasionally send that list to our partners that provide official translations. Below is _how_ to add new translations:
+If so, then you will need to add in temporary translations into Spanish, Dutch, and Mandarin (traditional, not simplified). You can use Google Translate for this. Mikey will compile a list of all the temporary translations that we make using Google Translate and will occasionally send that list to our partners that provide official translations. Below is _how_ to add new translations:
 * If you are adding text in a `.scala.html` file, add a line to each of the `conf/messages.en/es/nl/zh` files with the translations, and reference those in the HTML file using `@Messages("your.translation.id")`.
 * If you are adding text in a JavaScript file, add the translations to the appropriate files in `public/locales` and reference them in the JavaScript using `i18next.t('your-translation-id')`.
 
 If you are _removing_ text that is being translated, then you should first check if the translated text is being used anywhere else on the website. If it is not, then you should remove those translations in every language.
+
+And finally, we are also supporting a couple regional English dialects, namely US (en-US) and New Zealand (en-NZ). By default, you should just add your text to the generic "en" files. But for any words/phrases that are unique to the US or NZ, you should _also_ add a translation to the en-US and/or en-NZ files. Below are the list of changes.
+* For en-US
+    * For any mentions of distance, the generic "en" files should use meters/m/kilometers/km, and the en-US versions should use feet/ft/miles/mi. Your code should take this into account as well, and you should be able to find examples of this throughout our code.
+* For en-NZ, the changes should be simple
+    * curb ramp -> drop kerb
+    * sidewalk -> footpath
+    * crosswalk -> pedestrian crossing
+    * neighborhood -> neighbourhood
+    * meter/meters/kilometer/kilometers -> metre/metres/kilometre/kilometres
+    * organization -> organisation
+    * trash/recycling can -> trash/recycling bin
 
 ### Are you making changes to the Validate page?
 If so, you will want to test on mobile as well; our mobile site shows only the Validate and sign in/up pages Here is how to test out the mobile website:
