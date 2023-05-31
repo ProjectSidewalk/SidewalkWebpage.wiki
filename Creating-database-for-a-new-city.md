@@ -79,11 +79,6 @@ Use the Processing->Toolbox->Multipart to Singleparts tool.
 - Install the "Locate points along lines" plugin
 - Use the plugin with roads as the input layer, a large interval (1 is good), checking "keep attributes" and "Add endpoints"
 
-#### Create a new unique index for the nodes in the same way as for the streets (called `node_id`)
-
-#### Add the latitude and longitude to the endpoints of the streets
-Go to Vector -> Geometry Tools -> Add Geometry Attributes (they will be added as attributes called 'xcoord' and 'ycoord')
-
 #### Create a blank database:
 Make sure you have psql version 12.5. Our servers use CentOS which uses that version psql. We may not be able to restore database dumps created using a vastly different version of psql.
 ```
@@ -95,7 +90,6 @@ You can find schema.sql in the db directory of the repo.
 #### Put the data in the database
 - Connect your database to QGIS by going to Layer -> Add Layer -> Add PostGISLayers...
 - Go to Database -> DB Manager -> DB Manager -> PostGIS -> your database
-- Click on Import Layer/File, choose the layer with your nodes, put it in the "sidewalk" schema, call it `qgis_node`, fill in the primary key with `node_id`, make sure to check "Do not promote to multi-part".
 - Click on Import Layer/File, choose the layer with your roads, put it in the "sidewalk" schema, call it `qgis_road`, fill in the primary key with `road_id`, make sure to check "Do not promote to multi-part".
 - Click on Import Layer/File, choose the layer with your polygons, put it in the "sidewalk" schema, call it `qgis_region`, fill in the primary key `region_id`, but **DO NOT** check "Do not promote to multi-part".
 
@@ -103,21 +97,12 @@ You can find schema.sql in the db directory of the repo.
 
 Now we take the data that we put into the database and reformat it and put it into the correct tables so that we can actually run Project Sidewalk using this database. This is all in the form of SQL queries.
 
-* Fill in the `street_edge` table using the `qgis_road` and `qgis_node` tables (note that `highway` might be `type` depending on data source).
+* Fill in the `street_edge` table using the `qgis_road` table (note that `highway` might be called `type` depending on data source).
     ```
-    INSERT INTO sidewalk.street_edge (street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
-        SELECT min_max_road.road_id, min_max_road.geom,
-               n1.xcoord, n1.ycoord, n2.xcoord, n2.ycoord,
-               min_max_road.highway, FALSE, now()
-        FROM (
-            SELECT qgis_road.road_id, qgis_road.geom, qgis_road.highway,
-                   MAX(node_id) AS max_node_id, MIN(node_id) AS min_node_id
-            FROM sidewalk.qgis_road
-            INNER JOIN sidewalk.qgis_node ON qgis_road.road_id = qgis_node.road_id
-            GROUP BY qgis_road.road_id
-        ) "min_max_road"
-        INNER JOIN sidewalk.qgis_node n1 ON min_max_road.max_node_id = n1.node_id
-        INNER JOIN sidewalk.qgis_node n2 ON min_max_road.min_node_id = n2.node_id;
+    INSERT INTO sidewalk.street_edge (street_edge_id, geom, way_type, deleted, timestamp, x1, y1, x2, y2)
+        SELECT road_id, geom, highway, FALSE, now(),
+               ST_X(ST_StartPoint(geom)), ST_Y(ST_StartPoint(geom)), ST_X(ST_EndPoint(geom)), ST_Y(ST_EndPoint(geom))
+        FROM sidewalk.qgis_road;
     ```
 * Fill in the `osm_way_street_edge` table to link streets to their original OSM ways.
     ```
