@@ -75,7 +75,7 @@ Use the Processing->Toolbox->Multipart to Singleparts tool.
 - Go to the properties for the streets layer -> Fields -> Field Calculator
 - Give the output field the name `road_id`, choose row number to output and click Ok.
 
-#### Get the endpoints of the newly split streets
+#### TODO try to do this with postgres next time -- Get the endpoints of the newly split streets
 - Install the "Locate points along lines" plugin
 - Use the plugin with roads as the input layer, a large interval (1 is good), checking "keep attributes" and "Add endpoints"
 
