@@ -41,6 +41,7 @@ This is a guide that explains how to add streets that are missing from our datab
 1. Put the data into the test/prod databases.
     1. Start by making a CSV of the new data added to each of the tables using the queries below. I usually just run the query using Valentina Studio and then click the "Export Result" button. But there are ways to create a CSV from the command line as well. Fill in the `<old-max-street-edge-id>` as you have throughout.
         ```
+        SELECT region_id, data_source, name, geom, deleted FROM region WHERE region_id > <old-max-region-id>;
         SELECT street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp FROM street_edge WHERE street_edge_id > <old-max-street-edge-id>;
         SELECT street_edge_priority_id, street_edge_id, priority FROM street_edge_priority WHERE street_edge_id > <old-max-street-edge-id>;
         SELECT street_edge_region_id, street_edge_id, region_id FROM street_edge_region WHERE street_edge_id > <old-max-street-edge-id>;
@@ -49,6 +50,7 @@ This is a guide that explains how to add streets that are missing from our datab
     1. `scp` the CSVs over to the server where you have access to the database.
     1. Start by signing in to the test database for the relevant city and run the queries below. Fill in the `/path/to/file.csv` appropriately. If your CSVs do not have a header row, remove `HEADER` from the queries.
         ```
+        \copy region(region_id, data_source, name, geom, deleted) FROM '/path/to/file.csv' DELIMITER ',' CSV HEADER;
         \copy street_edge(street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp) FROM '/path/to/file.csv' DELIMITER ',' CSV HEADER;
         \copy street_edge_priority(street_edge_priority_id, street_edge_id, priority) FROM '/path/to/file.csv' DELIMITER ',' CSV HEADER;
         \copy street_edge_region(street_edge_region_id, street_edge_id, region_id) FROM '/path/to/file.csv' DELIMITER ',' CSV HEADER;
