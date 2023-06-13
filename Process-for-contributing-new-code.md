@@ -52,7 +52,7 @@ And finally, we are also supporting a couple regional English dialects, namely U
 
 ### Are you making changes to the Validate page?
 If so, you will want to test on mobile as well; our mobile site shows only the Validate and sign in/up pages Here is how to test out the mobile website:
-1. Start by testing using Google Chrome's dev tools. You can see some quick instructions for how to open those [here](https://blog.j-labs.pl/2019/08/Testing-and-simulating-mobile-devices-in-Chrome-DevTools#:~:text=Open%20a%20site%20that%20you,mobile%20device%20icon%20shown%20below.).
+1. Start by testing using Google Chrome's dev tools. You can see some quick instructions for how to open those [here](https://developer.chrome.com/docs/devtools/device-mode/).
 1. If things look good in Chrome's dev tools, you should then test on your own mobile device if possible (the emulator is far from perfect). To test on your mobile device, find you IP address using `ipconfig` or `ifconfig` in your terminal. Then go to `<ip_address>:9000` on your mobile device instead of `localhost:9000`. Some caveats:
     - Your computer and phone need to be on the same wifi network for this to work
     - This often doesn't work at coffee shops and the like. Presumably they have some security measures in place to prevent this.
