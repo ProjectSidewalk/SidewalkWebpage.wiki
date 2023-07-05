@@ -74,7 +74,8 @@ If so, you should test the site for those different types of users! Instructions
 
 ## Steps for Submitting PRs
 1. The last thing to do before creating a PR is to pull the most recent changes from on the develop branch into your own branch using `git pull origin develop`. Then test your changes one last time using this updated code, push that merge commit to your branch on Github, then create the PR.
-1. When you [submit a pull-request](https://help.github.com/articles/creating-a-pull-request/), it will be reviewed before we merge it with the `develop` branch (and consequently to `master` branch). Write descriptive titles and follow the provided template. 
+1. Submit a pull request [here](https://github.com/ProjectSidewalk/SidewalkWebpage/compare). The left-hand side should be `develop`, since that is the branch we want to merge _into_, and on the right-hand side you should select the branch your changes are on. Write descriptive titles and follow the provided template.
+1. Your PR will be reviewed (most likely by Mikey) before we merge it into the `develop` branch (and eventually the `master` branch). After your PR is reviewed, make the necessary changes and then post a final comment on the PR to let us know that you've finished fixing everything so that we can review it again!
 
 **Things to keep in mind:**
 1. Make sure that your code adheres to our [style guide](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Style-Guide) before requesting a PR review!
