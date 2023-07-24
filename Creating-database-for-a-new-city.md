@@ -57,6 +57,13 @@ Just make sure to check every time you highlight some streets to verify that non
 - Add the line `"highway" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'pedestrian', 'living_street')`
 - NOTE if you downloaded data in another format, the attribute might be called "type" instead of "highway".
 
+### Check that we aren't missing important streets
+- In QGIS, add a Google Maps layer by right-clicking on XYZ Tiles -> New Connection. Name it "Google Maps". The URL is `https://mt0.google.com/vt/lyrs=m&x={x}&y={y}&z={z}`. Set Max. Zoom Level to 19.
+- Make sure that the streets are overlaid on Google Maps, and look around for streets that are not in our road network that look like they are streets according to Google.
+- As you find such streets, take a look at those streets in GSV. If the streets are clearly alleyways that we wouldn't want users to audit, you can move on to another street.
+- Try to sample around the city and look for streets that seem like they would be large enough that they should be included. It's also helpful to look for areas where the streets that are included or not look sort of random.
+- TODO what exactly should we do in this situation? It might depend on the scope of the problem and size of the city. We might just manually include streets that we realize should be there. Maybe we go back and fix those streets in OSM and do the data import again later. Or maybe we just include all the "service road" or "alley" streets in cities where the data looks particularly messed up.
+
 #### Split lines along intersections
 - Processing -> Toolbox -> QGIS geoalgorithms -> Vector overlay tools -> Split lines with lines (use roads for input and split layers)
 
