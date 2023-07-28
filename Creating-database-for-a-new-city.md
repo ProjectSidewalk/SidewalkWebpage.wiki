@@ -90,10 +90,6 @@ Use the Processing->Toolbox->Multipart to Singleparts tool.
 - Go to the properties for the streets layer -> Fields -> Field Calculator
 - Give the output field the name `road_id`, choose row number to output and click Ok.
 
-#### TODO try to do this with postgres next time -- Get the endpoints of the newly split streets
-- Install the "Locate points along lines" plugin
-- Use the plugin with roads as the input layer, a large interval (1 is good), checking "keep attributes" and "Add endpoints"
-
 #### Create a blank database:
 Make sure you have psql version 12.5. Our servers use CentOS which uses that version psql. We may not be able to restore database dumps created using a vastly different version of psql.
 ```
@@ -197,7 +193,7 @@ We often start off working on just a subset of streets around transit stations, 
 * A temporary fix to deal with some issues with the evolutions files:
     * Edit conf/evolutions/default/68.sql, adding the line `SELECT setval('mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from "mission_type"));` after the "!Ups" line.
     * Edit conf/evolutions/default/72.sql, adding the line `SELECT setval('tag_tag_id_seq', (SELECT MAX(tag_id) from "tag"));` after the "!Ups" line.
-    * Visit the landing page using an incognito window (but don't go to the audit page yet). If the page successfully loads, then the fix worked. Revert the two previous changes you made to the evolutions files since we don't need them anymore.
+    * Visit the landing page using an incognito window (but don't go to the audit page yet). If the page successfully loads, then the fix worked. Revert the two previous changes you made to the evolutions files (and change those entries in the `play_evolutions` table at the same time) since we don't need them anymore.
 * Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database (again, don't visit anything but the landing page yet).
 * Delete the `qgis_*` table from the databases.
 
