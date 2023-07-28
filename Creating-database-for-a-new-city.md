@@ -193,7 +193,13 @@ We often start off working on just a subset of streets around transit stations, 
 * A temporary fix to deal with some issues with the evolutions files:
     * Edit conf/evolutions/default/68.sql, adding the line `SELECT setval('mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from "mission_type"));` after the "!Ups" line.
     * Edit conf/evolutions/default/72.sql, adding the line `SELECT setval('tag_tag_id_seq', (SELECT MAX(tag_id) from "tag"));` after the "!Ups" line.
-    * Visit the landing page using an incognito window (but don't go to the audit page yet). If the page successfully loads, then the fix worked. Revert the two previous changes you made to the evolutions files (and change those entries in the `play_evolutions` table at the same time) since we don't need them anymore.
+    * Visit the landing page using an incognito window (but don't go to the audit page yet). If you get an evolutions error, there's more to fix w/ the database. If you have a `None.get` error, then the above fix worked! Revert the two previous changes you made to the evolutions files (and change those entries in the `play_evolutions` table at the same time) since we don't need them anymore.
+    * Now you need to insert some configs into the database. I'm including some defaults for some of the configs below, you can fix them before running the query or you can just edit the entry in the table later. I did not include defaults for some, which should be updated before running the query. You can what entries look like for other cities in `196.sql`.
+        ```
+        INSERT INTO sidewalk.config ( open_status, city_center_lat, city_center_lng, southwest_boundary_lat, southwest_boundary_lng, northeast_boundary_lat, northeast_boundary_lng, default_map_zoom, tutorial_street_edge_id, update_offset_hours, excluded_tags, api_attribute_center_lat, api_attribute_center_lng, api_attribute_zoom, api_attribute_lat1, api_attribute_lng1, api_attribute_lat2, api_attribute_lng2, api_street_center_lat, api_street_center_lng, api_street_zoom, api_street_lat1, api_street_lng1, api_street_lat2, api_street_lng2, api_region_center_lat, api_region_center_lng, api_region_zoom, api_region_lat1, api_region_lng1, api_region_lat2, api_region_lng2) 
+        VALUES ( open_status, 47.6, -122.3, 47.4, -122.6, 47.8, -122.0, 11, tutorial_street_edge_id, update_offset_hours, excluded_tags, 47.6, -122.3, 15, 47.6, -122.3, 47.6, -122.2, 47.6, -122.2, 16, 47.6, -122.3, 47.6, -122.2, 47.6, -122.2, 13, 47.6, -122.3, 47.6, -122.2 );
+        ```
+    * Visit the landing page using an incognito window again. The page should fully load this time!
 * Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database (again, don't visit anything but the landing page yet).
 * Delete the `qgis_*` table from the databases.
 
