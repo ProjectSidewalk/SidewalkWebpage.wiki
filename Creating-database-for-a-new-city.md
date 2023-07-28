@@ -54,7 +54,15 @@ Just make sure to check every time you highlight some streets to verify that non
 
 #### Filter the streets
 - In QGIS, right click on the polylines layer and click on "Filter"
-- Add the line `"highway" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'pedestrian', 'living_street')`
+- Add this line 
+    ```
+    "highway" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'pedestrian', 'living_street')
+    ```
+- If you also want to include alleys, you filter would look like this
+    ```
+    "highway" IN ('trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'pedestrian', 'living_street')
+        OR ("highway" = 'service' AND other_tags LIKE '%"service"=>"alley"%')
+    ```
 - NOTE if you downloaded data in another format, the attribute might be called "type" instead of "highway".
 
 ### Check that we aren't missing important streets
