@@ -5,8 +5,8 @@ Welcome to Project Sidewalk!
 ## Partners
 Are you interested in deploying Project Sidewalk into your city? Please begin by reading [Considerations when Preparing for and Deploying to New Cities](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Considerations-when-Preparing-for-and-Deploying-to-New-Cities)
 
-## Training Materials
-* [Project Sidewalk Training Deck](https://docs.google.com/presentation/d/1HR9Msy5DKSzUJUN_32xBFEp_SKufBgVZTVFaF1Rz57o/edit#slide=id.g22641bb5f1d_1_0), An overview of Project Sidewalk with interactive activities (~15 mins)
+## Mapathon Training Materials
+* [Project Sidewalk Training Deck](https://docs.google.com/presentation/d/1HR9Msy5DKSzUJUN_32xBFEp_SKufBgVZTVFaF1Rz57o/edit#slide=id.g22641bb5f1d_1_0). An overview of Project Sidewalk with interactive activities (~15 mins)
 * [Project Sidewalk DOs and DONTs](https://docs.google.com/presentation/d/1uO5jECSbULaC_nfX3Z5_WCIlrOv8dxATp0naabFLFog/edit#slide=id.g20ef8ad0f90_3_0). A collection of common mistakes and tips
 
 ## Developers
