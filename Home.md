@@ -3,7 +3,7 @@
 Welcome to Project Sidewalk! 
 
 ## Partners
-Are you interested in deploying Project Sidewalk into your city? Please begin by reading [Considerations when Preparing for and Deploying to New Cities](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Considerations-when-Preparing-for-and-Deploying-to-New-Cities)
+Are you interested in deploying Project Sidewalk into your city? Please begin by reading [Considerations when Preparing for and Deploying to New Cities](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Considerations-when-Preparing-for-and-Deploying-to-New-Cities). You can see a [live dashboard of Project Sidewalk deployments here](https://observablehq.com/@jonfroehlich/live-project-sidewalk-stats).
 
 ## Mapathon Training Materials
 * [Project Sidewalk Training Deck](https://docs.google.com/presentation/d/1HR9Msy5DKSzUJUN_32xBFEp_SKufBgVZTVFaF1Rz57o/edit#slide=id.g22641bb5f1d_1_0). An overview of Project Sidewalk with interactive activities (~15 mins)
