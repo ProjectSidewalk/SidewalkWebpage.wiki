@@ -10,6 +10,8 @@ Are you interested in deploying Project Sidewalk into your city? Please begin by
 * [Project Sidewalk DOs and DONTs](https://docs.google.com/presentation/d/1uO5jECSbULaC_nfX3Z5_WCIlrOv8dxATp0naabFLFog/edit#slide=id.g20ef8ad0f90_3_0). A collection of common mistakes and tips
 * [Example Presentation of Project Sidewalk Data Analysis and Findings](https://docs.google.com/presentation/d/1hy0D2_NUf59z3SCMEsongXN5WUd0gEC0JAnUp836b00/). An example presentation of how Project Sidewalk data can be used to analyze sidewalk accessibility barriers and features in a city (in this case, Oradell, New Jersey).
 
+Project Sidewalk is deployed all over the world. Each sidewalk and city is different and there are different standards and design guidelines for safety and accessibility. Thus, we encourage you to create your own custom training materials, as necessary. For example, here are the [training materials created by the City of Amsterdam](https://docs.google.com/presentation/d/1OScoUKN2djjXluDQ1jGECAeZIVB4-NL2Uf2YNwE-ENk/edit#slide=id.gf2a8e4f050_0_0) for our Project Sidewalk deployment there.
+
 ## Developers
 To contribute code, follow these steps:
 
