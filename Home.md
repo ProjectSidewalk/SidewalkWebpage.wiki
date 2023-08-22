@@ -1,6 +1,6 @@
 <img src="https://github.com/ProjectSidewalk/SidewalkWebpage/assets/1621749/0e838038-14fe-48cf-a849-1025e688ae68" width="200">
 
-Welcome to Project Sidewalk! 
+Welcome to Project Sidewalk! Project Sidewalk is an open source project aimed at mapping and assessing every sidewalk in the world using remote crowdsourcing, artificial intelligence, and online satellite & streetscape imagery. 
 
 ## Partners
 Are you interested in deploying Project Sidewalk into your city? Please begin by reading [Considerations when Preparing for and Deploying to New Cities](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Considerations-when-Preparing-for-and-Deploying-to-New-Cities). You can see a [live dashboard of Project Sidewalk deployments here](https://observablehq.com/@jonfroehlich/live-project-sidewalk-stats).
@@ -21,6 +21,11 @@ Project Sidewalk is deployed all over the world. Each sidewalk and city is diffe
 * [Example Project Sidewalk Mapathon Deck](https://docs.google.com/presentation/d/1Knd-SsgTpISlycfVcJZ0_YvI8IATeoCVLlZqi68GYGo/edit#slide=id.p1). This is an example Project Sidewalk mapathon deck with motivation, example deployments, and an overview of the tool
 * [Example Presentation of Project Sidewalk Data Analysis and Findings](https://docs.google.com/presentation/d/1hy0D2_NUf59z3SCMEsongXN5WUd0gEC0JAnUp836b00/). An example presentation of how Project Sidewalk data can be used to analyze sidewalk accessibility barriers and features in a city (in this case, Oradell, New Jersey).
 * [Pre and post activities](https://drive.google.com/file/d/1EVHXybv7Mel8Ao1dVnu2z_sI7FKem2tR/view?usp=sharing). Some example activities that are useful to drive discussion and evaluate pre- and post-learning.
+
+## Project History
+The initial idea and experiments were funded in 2012 by a Google Faculty Research Award and NSF Award [#1302338](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1302338), which was led by Professor Jon E. Froehlich and his PhD student [Kotaro Hara](https://kotarohara.com/). The first Project Sidewalk deployment took place in ~2017 in Washington DC (see [CHI'19 Best Paper](https://makeabilitylab.cs.washington.edu/media/publications/Saha_ProjectSidewalkAWebBasedCrowdsourcingToolForCollectingSidewalkAccessibilityDataAtScale_CHI2019.pdf)), which was co-led by PhD student [Manaswi Saha](https://manaswisaha.github.io/) and research scientist Mikey Saugstad. Since then, Project Sidewalk has been deployed in over 15 cities across seven countries, including the US, Mexico, Ecuador, Netherlands, Switzerland, and New Zealand—with contributions 70+ high school, undergrad, and graduate students and countless organizations, including World Enabled, Easterseals, Liga Peatonal. 
+
+Project Sidewalk and related research is currently supported by NSF Award [#2125087](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2125087) in collaboration with Professor Yochai Eisenberg and colleagues at the University of Illinois Chicago and NSF Award [#2236277](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2236277) in collaboration with Professor Brent Chaimberlain and colleagues at Utah State University.
 
 ## Developers
 To contribute code, follow these steps:
