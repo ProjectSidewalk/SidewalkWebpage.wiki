@@ -14,13 +14,13 @@ For a successful deployment, we have found it best to work closely with strong, 
 - In [Taipei, Taiwan](http://taipei.projectsidewalk.org/), we worked with a local pedestrian rights group called People Nudge
 
 ## Mapathon Training Materials
+Project Sidewalk is deployed all over the world. Each sidewalk and city is different and there are different standards and design guidelines for safety and accessibility. Thus, we encourage you to create your own custom training materials, as necessary. You can use our materials as a base and customize them how you like. For example, here are the [training materials created by the City of Amsterdam](https://docs.google.com/presentation/d/1OScoUKN2djjXluDQ1jGECAeZIVB4-NL2Uf2YNwE-ENk/edit#slide=id.gf2a8e4f050_0_0). 
+
 * [Project Sidewalk Training Deck](https://docs.google.com/presentation/d/1HR9Msy5DKSzUJUN_32xBFEp_SKufBgVZTVFaF1Rz57o/edit#slide=id.g22641bb5f1d_1_0). An overview of Project Sidewalk with interactive activities (~15 mins)
 * [Project Sidewalk DOs and DONTs](https://docs.google.com/presentation/d/1uO5jECSbULaC_nfX3Z5_WCIlrOv8dxATp0naabFLFog/edit#slide=id.g20ef8ad0f90_3_0). A collection of common mistakes and tips
 * [Example Project Sidewalk Mapathon Deck](https://docs.google.com/presentation/d/1Knd-SsgTpISlycfVcJZ0_YvI8IATeoCVLlZqi68GYGo/edit#slide=id.p1). This is an example Project Sidewalk mapathon deck with motivation, example deployments, and an overview of the tool
 * [Example Presentation of Project Sidewalk Data Analysis and Findings](https://docs.google.com/presentation/d/1hy0D2_NUf59z3SCMEsongXN5WUd0gEC0JAnUp836b00/). An example presentation of how Project Sidewalk data can be used to analyze sidewalk accessibility barriers and features in a city (in this case, Oradell, New Jersey).
 * [Pre and post activities](https://drive.google.com/file/d/1EVHXybv7Mel8Ao1dVnu2z_sI7FKem2tR/view?usp=sharing). Some example activities that are useful to drive discussion and evaluate pre- and post-learning.
-
-Project Sidewalk is deployed all over the world. Each sidewalk and city is different and there are different standards and design guidelines for safety and accessibility. Thus, we encourage you to create your own custom training materials, as necessary. For example, here are the [training materials created by the City of Amsterdam](https://docs.google.com/presentation/d/1OScoUKN2djjXluDQ1jGECAeZIVB4-NL2Uf2YNwE-ENk/edit#slide=id.gf2a8e4f050_0_0). You can use our materials as a base and customize them how you like.
 
 ## Developers
 To contribute code, follow these steps:
