@@ -6,11 +6,12 @@ Welcome to Project Sidewalk!
 Are you interested in deploying Project Sidewalk into your city? Please begin by reading [Considerations when Preparing for and Deploying to New Cities](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Considerations-when-Preparing-for-and-Deploying-to-New-Cities). You can see a [live dashboard of Project Sidewalk deployments here](https://observablehq.com/@jonfroehlich/live-project-sidewalk-stats).
 
 ## Example Deployments
-For a successful deployment, we have found it best to work closely with strong, engaged local partner, which could include a walkability or disability advocacy group and/or the local government. Please see our [primary deployment considerations here](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Considerations-when-Preparing-for-and-Deploying-to-New-Cities).
-- In [Newberg, Oregon](http://newberg.projectsidewalk.org/) we worked directly with local community accessibility advocates and the city government
+For a successful deployment, we have found it best to work closely with strong, engaged local partner, which could include a walkability or disability advocacy group and/or the local government. Please see our [primary deployment considerations](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Considerations-when-Preparing-for-and-Deploying-to-New-Cities). Here are some example deployments:
+- In [Newberg, Oregon](http://newberg.projectsidewalk.org/) we worked directly with local disability advocates and the city government
 - In [San Pedro Mexico](http://spgg.projectsidewalk.org/), we worked with a Mexico-based NGO called Liga Peatonal and the local government
 - In [Amsterdam](http://amsterdam.projectsidewalk.org/), we worked with the local government and the disability rights organization [World Enabled](https://worldenabled.org/)
-- In [Oradell, New Jersey](http://oradell.projectsidewalk.org/) we worked with local Girl Scout troops, the local MS society, and the local hospital
+- In [Oradell, New Jersey](http://oradell.projectsidewalk.org/), we worked with local Girl Scout troops, the local MS society, and the local hospital
+- In [Taipei, Taiwan](http://taipei.projectsidewalk.org/), we worked with a local pedestrian rights group called People Nudge
 
 ## Mapathon Training Materials
 * [Project Sidewalk Training Deck](https://docs.google.com/presentation/d/1HR9Msy5DKSzUJUN_32xBFEp_SKufBgVZTVFaF1Rz57o/edit#slide=id.g22641bb5f1d_1_0). An overview of Project Sidewalk with interactive activities (~15 mins)
