@@ -2,7 +2,7 @@ Here are some common problems we've encountered while setting up the dev environ
 
 You can always ask questions in Slack #interns. We are here to help!
 
-## First, here's a table with database names and such that you'll need for your dev env
+## First, here's a table that you'll reference when setting up your dev env
 | City ID | Database Name | Database User |
 | ------- | ------------- | ------------- |
 | seattle-wa | sidewalk-seattle | sidewalk_seattle |
