@@ -1,6 +1,31 @@
 Here are some common problems we've encountered while setting up the dev environment along with potential solutions. We've ordered this list roughly based on when you might observe the problem in the setup process.
 
-You can always ask questions in Slack #core. We are here to help!
+You can always ask questions in Slack #interns. We are here to help!
+
+## First, here's a table with database names and such that you'll need for your dev env
+| City ID | Database Name | Database User |
+| ------- | ------------- | ------------- |
+| seattle-wa | sidewalk-seattle | sidewalk_seattle |
+| columbus-oh | sidewalk-columbus | sidewalk_columbus |
+| cdmx | sidewalk-cdmx | sidewalk_cdmx |
+| spgg | sidewalk-spgg | sidewalk_spgg |
+| pittsburgh-pa | sidewalk-pittsburgh | sidewalk_pittsburg |
+| newberg-or | sidewalk-newberg | sidewalk_newberg |
+| washington-dc | sidewalk | sidewalk |
+| chicago-il | sidewalk-chicago | sidewalk_chicago |
+| amsterdam | sidewalk-amseterdam | sidewalk_amsterdam |
+| la-piedad | sidewalk-la-piedad | sidewalk_la_piedad |
+| oradell-nj | sidewalk-oradell | sidewalk_oradell |
+| validation-study | sidewalk_validation | sidewalk_validation |
+| zurich | sidewalk-zurich | sidewalk_zurich |
+| taipei | sidewalk-taipei | sidewalk_taipei |
+| new-taipei-tw | sidewalk-new-taipei | sidewalk_new_taipei |
+| keelung-tw | sidewalk-keelung | sidewalk_keelung |
+| auckland | sidewalk-auckland | sidewalk_auckland |
+| cuenca | sidewalk-cuenca | sidewalk_cuenca |
+| crowdstudy | sidewalk-crowdstudy | sidewalk_crowdstudy |
+| burnaby | sidewalk-burnaby | sidewalk_burnaby |
+| teaneck-nj | sidewalk-teaneck | sidewalk_teaneck |
 
 ## could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
