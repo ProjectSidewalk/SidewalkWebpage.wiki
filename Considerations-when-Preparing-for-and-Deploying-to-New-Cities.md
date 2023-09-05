@@ -16,6 +16,6 @@ Based on our experiences deploying into cities in the US, the Netherlands, Mexic
 - **Native language.** Project Sidewalk was designed in English but our partners have helped us natively translate our interface into Spanish (Mexico), Dutch, and Chinese. If you would like to deploy Project Sidewalk in your city with a different language, we will need your help with language translations.
 - **Ideally, financial support.** This is a discussion we should have over email or video conferencing but ideally there would be some tangible resources (either via personnel time or money) that you could supply
 
-Because deploying into a new city is not (yet) completely automated, we estimate that it takes @misaugstad (our lead dev and research scientist) about ~2-4 days per city to setup and configure the city. 
+In addition, because Project Sidewalk relies on neighborhood geographies for routing missions, we will need neighborhood boundary data in ArcGIS shapefile format or GeoJSON. See this conversation about Teaneck, NJ neighborhoods on GitHub ([link](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/3254)).
 
-For further background on the types of questions and discussions we have about deployment cities, see this thread inquiring about deployment to Los Alamos, NM ([#1379](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/1379)) and Pittsburgh, PA ([#1626](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/1626)).
+Because deploying into a new city is not (yet) completely automated, we estimate that it takes @misaugstad (our lead dev and research scientist) about ~2-4 days per city to setup and configure the city. 
