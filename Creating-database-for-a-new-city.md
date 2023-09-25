@@ -200,6 +200,7 @@ We often start off working on just a subset of streets around transit stations, 
         VALUES ( open_status, 47.6, -122.3, 47.4, -122.6, 47.8, -122.0, 11, tutorial_street_edge_id, update_offset_hours, excluded_tags, 47.6, -122.3, 15, 47.6, -122.3, 47.6, -122.2, 47.6, -122.2, 16, 47.6, -122.3, 47.6, -122.2, 47.6, -122.2, 13, 47.6, -122.3, 47.6, -122.2 );
         ```
     * Edit `conf/evolutions/default/73.sql`, changing it to `INSERT INTO gsv_data VALUES ( 'tutorial', 13312, 6656, 512, 512, '2014-05', '', FALSE, now(), 1 );`. Load the webpage, revert the change in your SQL file, revert the corresponding entry in the `play_evolutions` table, then reload the page one more time. This all had to do with us making assumptions about the ordering of columns in previous evolutions files.
+    * Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter the city name into Google Translate to see if a specific entry should be added to the files for any other languages.
     * There are just a couple more configs to add in the `conf/cityparams.conf` file. Mostly just things like the URL, etc. Instructions for the Google Analytics ID are below, and can be skipped for now.
     * Visit the landing page using an incognito window again. The page should fully load this time!
 * Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database (again, don't visit anything but the landing page yet).
