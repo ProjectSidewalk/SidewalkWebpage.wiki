@@ -9,7 +9,7 @@ You can always ask questions in Slack #interns. We are here to help!
 | columbus-oh | sidewalk-columbus | sidewalk_columbus |
 | cdmx | sidewalk-cdmx | sidewalk_cdmx |
 | spgg | sidewalk-spgg | sidewalk_spgg |
-| pittsburgh-pa | sidewalk-pittsburgh | sidewalk_pittsburg |
+| pittsburgh-pa | sidewalk-pittsburgh | sidewalk_pittsburgh |
 | newberg-or | sidewalk-newberg | sidewalk_newberg |
 | washington-dc | sidewalk | sidewalk |
 | chicago-il | sidewalk-chicago | sidewalk_chicago |
@@ -26,6 +26,7 @@ You can always ask questions in Slack #interns. We are here to help!
 | crowdstudy | sidewalk-crowdstudy | sidewalk_crowdstudy |
 | burnaby | sidewalk-burnaby | sidewalk_burnaby |
 | teaneck-nj | sidewalk-teaneck | sidewalk_teaneck |
+| walla-walla-wa | sidewalk-walla-walla | sidewalk_walla_walla
 
 ## could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
