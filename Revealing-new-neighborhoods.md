@@ -22,10 +22,10 @@ This is a guide for when we start a city with only a subset of it's neighborhood
 
 1. Add these new streets to the `street_edge_priority` table. Just run the query below, nothing extra needs to be filled in.
     ```
-    INSERT INTO sidewalk.street_edge_priority (street_edge_id, priority)
+    INSERT INTO street_edge_priority (street_edge_id, priority)
         SELECT street_edge.street_edge_id, 1
-        FROM sidewalk.street_edge
-        LEFT JOIN sidewalk.street_edge_priority ON street_edge.street_edge_id = street_edge_priority.street_edge_id
+        FROM street_edge
+        LEFT JOIN street_edge_priority ON street_edge.street_edge_id = street_edge_priority.street_edge_id
         WHERE deleted = FALSE
             AND priority IS NULL;
     ```
