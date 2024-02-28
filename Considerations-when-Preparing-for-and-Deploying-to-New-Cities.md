@@ -1,4 +1,6 @@
-Project Sidewalk is an open source project run by Professor Jon E. Froehlich, research scientist Michael "Mikey" Saugstad, and PhD and undergraduate students at the University of Washington.
+<img src="https://github.com/ProjectSidewalk/SidewalkWebpage/assets/1621749/0e838038-14fe-48cf-a849-1025e688ae68" width="200">
+
+[Project Sidewalk](https://projectsidewalk.org/) is an open source project run by Professor Jon E. Froehlich, research scientist Michael "Mikey" Saugstad, and PhD and undergraduate students at the University of Washington.
 
 From the beginning, our overarching vision has been to develop tools & techniques that semi-automatically map and assess all of the sidewalks in the world—using an intermixing of computer vision, machine learning, and crowdsourcing. As part of this vision, we are looking for new deployment cities outside of the US.
 
