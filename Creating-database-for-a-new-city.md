@@ -90,73 +90,81 @@ Use the Processing->Toolbox->Multipart to Singleparts tool.
 - Go to the properties for the streets layer -> Fields -> Field Calculator
 - Give the output field the name `road_id`, choose row number to output and click Ok.
 
-#### Create a blank database:
-Make sure you have psql version 12.5. Our servers use CentOS which uses that version psql. We may not be able to restore database dumps created using a vastly different version of psql.
+#### Create a blank schema in your db:
+Make sure you have psql version 16.2. Our schema was created using that version psql. We may not be able to restore database dumps created using a vastly different version of psql.
+
+From the root SidewalkWebpage directory, run the following (where `new_city_name` is underscore_separated):
 ```
-createdb -T template0 <new-db-name>
-psql -d <new-db-name> -a -f schema.sql
+make import-dump db=sidewalk_init
+make ssh target=db
+psql -U postgres -d sidewalk
+ALTER SCHEMA sidewalk_init RENAME TO sidewalk_<new-city-name>;
+CREATE USER sidewalk_<new-city-name>;
+GRANT sidewalk TO sidewalk_<new-city-name>;
+ALTER SCHEMA sidewalk_<new-city-name> OWNER TO sidewalk_<new-city-name>;
 ```
-You can find schema.sql in the db directory of the repo.
 
 #### Put the data in the database
-- Connect your database to QGIS by going to Layer -> Add Layer -> Add PostGISLayers...
-- Go to Database -> DB Manager -> DB Manager -> PostGIS -> your database
-- Click on Import Layer/File, choose the layer with your roads, put it in the "sidewalk" schema, call it `qgis_road`, fill in the primary key with `road_id`, make sure to check "Do not promote to multi-part".
-- Click on Import Layer/File, choose the layer with your polygons, put it in the "sidewalk" schema, call it `qgis_region`, fill in the primary key `region_id`, but **DO NOT** check "Do not promote to multi-part".
+- Connect your database to QGIS by going to Layer -> Add Layer -> Add PostGISLayers... Use "sidewalk" as the user and pw.
+- Go to Database -> DB Manager -> DB Manager -> PostGIS -> sidewalk -> `sidewalk_<new-city-name>`
+- Click on Import Layer/File, choose the layer with your roads, put it in the `sidewalk_<new-city-name>` schema, call it `qgis_road`, fill in the primary key with `road_id`, make sure to check "Do not promote to multi-part".
+- Click on Import Layer/File, choose the layer with your polygons, put it in the `sidewalk_<new-city-name>` schema, call it `qgis_region`, fill in the primary key `region_id`, but **DO NOT** check "Do not promote to multi-part".
 
 ## Getting the database tables filled correctly
 
-Now we take the data that we put into the database and reformat it and put it into the correct tables so that we can actually run Project Sidewalk using this database. This is all in the form of SQL queries.
+Now we take the data that we put into the database and reformat it and put it into the correct tables so that we can actually run Project Sidewalk using this database. This is all in the form of SQL queries. The best way to run these is to run the queries as the new `sidewalk_<new-city-name>` user, because that user will run queries on the correct schema by default. This way you don't need to manually specify the schema name every time a table is referenced.
 
 * Fill in the `street_edge` table using the `qgis_road` table (note that `highway` might be called `type` depending on data source).
     ```
-    INSERT INTO sidewalk.street_edge (street_edge_id, geom, way_type, deleted, timestamp, x1, y1, x2, y2)
+    INSERT INTO street_edge (street_edge_id, geom, way_type, deleted, timestamp, x1, y1, x2, y2)
         SELECT road_id, geom, highway, FALSE, now(),
                ST_X(ST_StartPoint(geom)), ST_Y(ST_StartPoint(geom)), ST_X(ST_EndPoint(geom)), ST_Y(ST_EndPoint(geom))
-        FROM sidewalk.qgis_road;
+        FROM qgis_road;
     ```
 * Fill in the `osm_way_street_edge` table to link streets to their original OSM ways.
     ```
-    INSERT INTO sidewalk.osm_way_street_edge (osm_way_id, street_edge_id)
-        SELECT CAST(osm_id AS INT), road_id FROM sidewalk.qgis_road;
+    INSERT INTO osm_way_street_edge (osm_way_id, street_edge_id)
+        SELECT CAST(osm_id AS INT), road_id FROM qgis_road;
     ```
 * Add the tutorial street edge from DC into the database. We are just giving it a new street edge id that should be added to the `cityparams.conf` file.
     ```
-    INSERT INTO sidewalk.street_edge(street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
+    INSERT INTO street_edge(street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
         SELECT MAX(street_edge_id) + 1, '0102000020E6100000040000007C9E3F6D544453C00A2E56D460784340ECF7C43A554453C02B685A6265784340F29A5775564453C0C4D2C08F6A784340F73DEAAF574453C0B0CBF09F6E784340', -77.067653, 38.940455, -77.067852, 38.940876, 'tertiary', FALSE, '2015-11-17 04:20:19.46+00'
-        FROM sidewalk.street_edge;
+        FROM street_edge;
     ```
-* Initialize the `street_edge_priority` table
+* Fill in the `region` table using the `qgis_region` table. _NOTE_ fill in the `data_source` column in a way that seems appropriate. The `name` column should hold the name of the neighborhood; you can always fix that manually later.
     ```
-    INSERT INTO sidewalk.street_edge_priority (street_edge_id, priority)
-        SELECT street_edge_id, 1
-        FROM sidewalk.street_edge
-        WHERE deleted = FALSE;
-    ```
-* Fill in the `region` table using the `qgis_region` table. _NOTE_ fill in the `data_source` column in a way that seems appropriate. The `description` column should hold the name of the neighborhood; you can always fix that manually later. We also need to fill in the `region_property` table here, because our schema is out of date. Once we update the seed schema, we should be able to remove the `region_type_id` column and the inserts to the `region_type` table altogether.
-    ```
-    INSERT INTO sidewalk.region (region_id, region_type_id, data_source, description, geom, deleted)
-        SELECT region_id, 2, 'a URL or email address or something', region_name, geom, FALSE
-        FROM sidewalk.qgis_region;
-    ```
-    ```
-    INSERT INTO sidewalk.region_property (region_id, key, value)
-        SELECT region_id, 'Neighborhood Name', description
-        FROM sidewalk.region;
+    INSERT INTO region (region_id, data_source, name, geom, deleted)
+        SELECT region_id, '', region_name, geom, FALSE
+        FROM qgis_region;
     ```
 * Fill in the `street_edge_region` table.
     * First fill in the streets for the new city
         ```
-        INSERT INTO sidewalk.street_edge_region (street_edge_id, region_id)
+        INSERT INTO street_edge_region (street_edge_id, region_id)
             SELECT road_id, region_id
-            FROM sidewalk.qgis_road;
+            FROM qgis_road;
         ```
     * Then fill in the tutorial street with an arbitrary `region_id`. This is a hack that probably needs to be updated somehow.
         ```
-        INSERT INTO sidewalk.street_edge_region (street_edge_id, region_id)
+        INSERT INTO street_edge_region (street_edge_id, region_id)
             SELECT MAX(street_edge_id), 1
-            FROM sidewalk.street_edge;
+            FROM street_edge;
         ```
+* Initialize the `street_edge_priority` table. If starting your city with only a subset of the neighborhoods, you should mark the ones that are closed as `deleted = TRUE` in the `region` table, then run this. Again, make sure that the tutorial street is in an opened neighborhood!
+    ```
+    UPDATE street_edge
+    SET deleted = TRUE
+    FROM street_edge_region
+    INNER JOIN region ON street_edge_region.region_id = region.region_id
+    WHERE street_edge.street_edge_id = street_edge_region.street_edge_id
+        AND region.deleted = TRUE;
+
+    INSERT INTO street_edge_priority (street_edge_id, priority)
+        SELECT street_edge_id, 1
+        FROM street_edge
+        WHERE deleted = FALSE;
+    ```
 
 ## Optional: Filter for streets in boundary separate from neighborhoods
 We often start off working on just a subset of streets around transit stations, for example. In this case, we'll be given a different set of region boundaries for it, and we want to only reveal those streets. 
@@ -181,29 +189,17 @@ We often start off working on just a subset of streets around transit stations, 
     ```
 
 ## Run the site for the first time!
-* Fix the primary key sequences for tables that had data in the schema by running these queries:
-    ```
-    SELECT setval('sidewalk.label_type_label_type_id_seq', (SELECT MAX(label_type_id) from sidewalk.label_type));
-    SELECT setval('sidewalk.mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from sidewalk.mission_type));
-    SELECT setval('sidewalk.role_role_id_seq', (SELECT MAX(role_id) from sidewalk.role));
-    SELECT setval('sidewalk.survey_category_option_survey_category_option_id_seq', (SELECT MAX(survey_category_option_id) from sidewalk.survey_category_option));
-    SELECT setval('sidewalk.survey_question_survey_question_id_seq', (SELECT MAX(survey_question_id) from sidewalk.survey_question));
-    SELECT setval('sidewalk.tag_tag_id_seq', (SELECT MAX(tag_id) from sidewalk.tag));
-    ```
-* A temporary fix to deal with some issues with the evolutions files:
-    * Edit conf/evolutions/default/68.sql, adding the line `SELECT setval('mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from "mission_type"));` after the "!Ups" line.
-    * Edit conf/evolutions/default/72.sql, adding the line `SELECT setval('tag_tag_id_seq', (SELECT MAX(tag_id) from "tag"));` after the "!Ups" line.
-    * Visit the landing page using an incognito window (but don't go to the audit page yet). If you get an evolutions error, there's more to fix w/ the database. If you have a `None.get` error, then the above fix worked! Revert the two previous changes you made to the evolutions files (and change those entries in the `play_evolutions` table at the same time) since we don't need them anymore.
-    * Now you need to insert some configs into the database. I'm including some defaults for some of the configs below, you can fix them before running the query or you can just edit the entry in the table later. I did not include defaults for some, which should be updated before running the query. You can what entries look like for other cities in `196.sql`.
-        ```
-        INSERT INTO sidewalk.config ( open_status, city_center_lat, city_center_lng, southwest_boundary_lat, southwest_boundary_lng, northeast_boundary_lat, northeast_boundary_lng, default_map_zoom, tutorial_street_edge_id, update_offset_hours, excluded_tags, api_attribute_center_lat, api_attribute_center_lng, api_attribute_zoom, api_attribute_lat1, api_attribute_lng1, api_attribute_lat2, api_attribute_lng2, api_street_center_lat, api_street_center_lng, api_street_zoom, api_street_lat1, api_street_lng1, api_street_lat2, api_street_lng2, api_region_center_lat, api_region_center_lng, api_region_zoom, api_region_lat1, api_region_lng1, api_region_lat2, api_region_lng2) 
-        VALUES ( open_status, 47.6, -122.3, 47.4, -122.6, 47.8, -122.0, 11, tutorial_street_edge_id, update_offset_hours, excluded_tags, 47.6, -122.3, 15, 47.6, -122.3, 47.6, -122.2, 47.6, -122.2, 16, 47.6, -122.3, 47.6, -122.2, 47.6, -122.2, 13, 47.6, -122.3, 47.6, -122.2 );
-        ```
-    * Edit `conf/evolutions/default/73.sql`, changing it to `INSERT INTO gsv_data VALUES ( 'tutorial', 13312, 6656, 512, 512, '2014-05', '', FALSE, now(), 1 );`. Load the webpage, revert the change in your SQL file, revert the corresponding entry in the `play_evolutions` table, then reload the page one more time. This all had to do with us making assumptions about the ordering of columns in previous evolutions files.
-    * Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter the city name into Google Translate to see if a specific entry should be added to the files for any other languages.
-    * There are just a couple more configs to add in the `conf/cityparams.conf` file. Mostly just things like the URL, etc. Instructions for the Google Analytics ID are below, and can be skipped for now.
-    * Visit the landing page using an incognito window again. The page should fully load this time!
-* Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database (again, don't visit anything but the landing page yet).
+* In the `docker-compose.yml`, set the `DATABASE_USER` to `sidewalk_<new-city-name>` and the `SIDEWALK_CITY_ID` to the valid ID for any other city for now. Run `make dev` and `npm start`. The landing page should load successfully, but don't visit other pages yet.
+* Now you need to update some configs into the database. The entries that should be updated to see most of the functionality for the website are the following:
+    * open_status: either fully or partially
+    * city_center_lat/lng
+    * southwest/northeast_boundary_lat/lng: I typically do +/-5 degrees from the center
+    * tutorial_street_edge_id
+    * excluded_tags: I would typically copy from the most similar city
+* Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter the city name into Google Translate to see if a specific entry should be added to the files for any other languages.
+* There are just a few configs to add in the `conf/cityparams.conf` file. Mostly just things like the URL, etc. Instructions for the Google Analytics ID are below, and can be skipped for now.
+* Update the `SIDEWALK_CITY_ID` in the `docker-compose.yml` to use the new one that you created in the `cityparams.conf`. Rerun `make dev` and `npm start`. Visit the landing page using an incognito window again. Everything should still be working, and your landing page map should actually show the city you're working with!
+* Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database (again, don't visit anything but the landing page yet unless you've already removed streets with no imagery).
 * Delete the `qgis_*` table from the databases.
 
 
@@ -231,7 +227,7 @@ We often start off working on just a subset of streets around transit stations, 
 * Force the `region_completion` table to update by running the query `TRUNCATE TABLE region_completion;`
 * Note that the total street distance (which is used to calculate percentage of the city that is complete on the landing page) does not update automatically when the streets are marked as `deleted`. If you are doing this on your dev environment, you can just restart the web server to invalidate the cache. If this is being done on a live server, you can use the 'Clear Play cache' button on the admin page.
 
-## If you want to start with a subset of neighborhoods (needs testing)
+## If you want to start with a subset of neighborhoods
 * Figure out the region_ids of the regions you want to start with. For the example queries, I'll use regions 1, 2, and 3.
 * Make sure that tutorial street is in one of the regions that is _not_ deleted by modifying it's entry in the `street_edge_region` table.
 * Mark the other regions as deleted (`UPDATE region SET deleted = TRUE WHERE region_id NOT IN (1, 2, 3);`).
@@ -252,18 +248,14 @@ We often start off working on just a subset of streets around transit stations, 
     ```
 * Truncate the `region_completion` table (`TRUNCATE TABLE region_completion;`).
 
-## Changes to config/cityparams.conf file and other configuration changes
-* For the lat/lng bounds, I typically use Google Maps to get the lat-lng for the center of the city. Then I play around with the bound parameters a bit, refreshing to look at a map on the website until I find that I can pan an amount that feels similar to how much you can pan on the servers for other cities.
-* You'll need to create a new Google Analytics ID for this city. Log in to [Google Analytics](https://analytics.google.com/), click on "Admin" in the bottom left, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file. You'll need to make a separate property for the prod and test server. When you create a property, you'll then create a data stream; the data stream is what will give you your Google Analytics ID.
+## Final changes to config/cityparams.conf file and other configuration changes
+* You'll need to create a new Google Analytics ID for this city (if you're working on our team). Log in to [Google Analytics](https://analytics.google.com/), click on "Admin" in the bottom left, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file. You'll need to make a separate property for the prod and test server. When you create a property, you'll then create a data stream; the data stream is what will give you your Google Analytics ID.
 * You'll need to log in to the [Google Cloud Console](https://console.cloud.google.com/), click on APIs & Services -> Credentials. Click on the main API key, and add the future URLs for the test and prod servers to the list of websites that can be used with the API key.
-* You'll then want to fill in any params in the `cityparams.conf` file that have no value for your city.
-    * `update-offset-hours` can be set to any integer, we just use it to spread out work on the server.
-    * `excluded-tags` can be an empty list for now, but you'll want to go through the tags and remove any that aren't relevant to your municipality before deployment. If you're unsure, you can copy the config for a city with similar infrastructure.
-    * `landing-page-url` should eventually be filled in, but you can start with an empty string to test out the page locally.
-    * `mapathon-event-link` is not required.
-    * `old-google-analystics-id` is not required.
 * Once you've made the changes above, you can visit the audit page and test to make sure the entire site works.
 * Try to audit the tutorial street by going to /audit/street/\<tutorial-street-id\>. This is just to avoid end users having the DC tutorial street pop up for them.
+* Finally you'll then want to fill in any remaining params in the `config` table.
+    * `update-offset-hours` can be set to any integer, we just use it to spread out work on the server.
+    * All of the API page params will need to be filled in at some point. If you have time now, you can do some auditing in an area, manually run clustering, then center all the APIs over the data you just collected so that there is something to show. If in a hurry, at a to-do item to fix these later, once others have collected more data.
 
 
 ## Get a server set up with this database
@@ -271,19 +263,16 @@ This is internal documentation for setting up the server at UW. We do not have e
 
 Start by creating a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
 
-Then email Jason (jhowe@cs.washington.edu) asking to set up a new server for this city. Here is a template email:
+Then message Matt or Jason asking to set up a new server for this city. Here is a template email:
 Hey Jason,
 
 I believe we are ready to roll out a Seattle test server! Here are the specs I remember needing...
 
-* The URL should be sidewalk-sea-test.cs.washington.edu
-* We would like a redirect from sidewalk-seattle-test.cs.washington.edu to the above
-* We want it running the develop branch of https://github.com/ProjectSidewalk/SidewalkWebpage (including the same auto-deploy webhook as sidewalk-newberg-test (on any push to develop)
+* The URLs should be sidewalk-sea-test.cs.washington.edu and sidewalk-sea.cs.washington.edu.
+* We would like a redirect from sidewalk-seattle-test.cs.washington.edu / sidewalk-seattle.cs.washington.edu to the above.
 * I have attached a database dump to use.
-* The environment variable "SIDEWALK_CITY_ID" should be set to "seattle-wa"
-* The environment variable "ENV_TYPE" should be set to "test"
-* Make sure I have access to the database on barb
-* Would like the same permissions on the database as for the others (which was full r/w permission).
+* The environment variable "SIDEWALK_CITY_ID" should be set to "seattle-wa".
+* The environment variable "ENV_TYPE" should be set to "test".
 
 
 ## Setting up pano scraper (optional)
