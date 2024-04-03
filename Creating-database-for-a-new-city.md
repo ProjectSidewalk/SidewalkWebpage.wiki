@@ -261,7 +261,7 @@ We often start off working on just a subset of streets around transit stations, 
 ## Get a server set up with this database
 This is internal documentation for setting up the server at UW. We do not have experience setting up a dedicated server elsewhere, so we won't be able to assist with this step, unfortunately!
 
-Start by creating a dump of the database: `pg_dump -Fc <new-database-name> > <new-dump-name>`
+Start by creating a dump of the database: `pg_dump -Fc -U sidewalk -d sidewalk -n '<new-schema-name>' > <new-dump-name>`
 
 Then message Matt or Jason asking to set up a new server for this city. Here is a template email:
 Hey Jason,
