@@ -26,7 +26,8 @@ You can always ask questions in Slack #interns. We are here to help!
 | crowdstudy | sidewalk-crowdstudy | sidewalk_crowdstudy |
 | burnaby | sidewalk-burnaby | sidewalk_burnaby |
 | teaneck-nj | sidewalk-teaneck | sidewalk_teaneck |
-| walla-walla-wa | sidewalk-walla-walla | sidewalk_walla_walla
+| walla-walla-wa | sidewalk-walla-walla | sidewalk_walla_walla |
+| st-louis-mo | NA | sidewalk_st_louis |
 
 ## could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
