@@ -32,7 +32,7 @@ E.g. if you are implementing a fix for this issue: https://github.com/ProjectSid
 ## Notes on Writing and Testing Code
 
 ### Does your code add or change any text that users see on the site?
-If so, then you will need to add in temporary translations into Spanish, Dutch, and Mandarin (traditional, not simplified). You can use Google Translate for this. Mikey will compile a list of all the temporary translations that we make using Google Translate and will occasionally send that list to our partners that provide official translations. Below is _how_ to add new translations:
+If so, then you will need to add in temporary translations into Spanish, Dutch, German, and Mandarin (traditional, not simplified). You can use Google Translate for this. Mikey will compile a list of all the temporary translations that we make using Google Translate and will occasionally send that list to our partners that provide official translations. Below is _how_ to add new translations:
 * If you are adding text in a `.scala.html` file, add a line to each of the `conf/messages.en/es/nl/zh` files with the translations, and reference those in the HTML file using `@Messages("your.translation.id")`.
 * If you are adding text in a JavaScript file, add the translations to the appropriate files in `public/locales` and reference them in the JavaScript using `i18next.t('your-translation-id')`.
 
