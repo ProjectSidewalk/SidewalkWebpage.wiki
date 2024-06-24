@@ -5,7 +5,8 @@ This is a guide for when we start a city with only a subset of it's neighborhood
     SELECT street_edge.street_edge_id, region_id, x1, y1, x2, y2, geom
     FROM street_edge
     INNER JOIN street_edge_region ON street_edge.street_edge_id = street_edge_region.street_edge_id
-    WHERE region_id IN ();
+    WHERE street_edge.deleted = TRUE
+        AND region_id IN ();
     ```
 
 1. Run `make dev` and then `python2 check_streets_for_imagery.py` in that container (you don't need to do it in this container, but all the Python libraries are already installed there so this is easiest if you have the dev environment set up already). This could take awhile, but progress is shown in the terminal and is saved periodically. If it stops moving forward, just restart it. It outputs `streets_with_no_imagery.csv` in the same directory.
@@ -16,6 +17,7 @@ This is a guide for when we start a city with only a subset of it's neighborhood
     SET deleted = FALSE
     FROM street_edge_region
     WHERE street_edge.street_edge_id = street_edge_region.street_edge_id
+        AND street_edge.deleted = TRUE
         AND region_id IN ()
         AND street_edge.street_edge_id NOT IN ();
     ```
