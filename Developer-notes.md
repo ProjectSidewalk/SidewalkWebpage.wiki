@@ -6,7 +6,7 @@
 1. Moving the position of the label icon. The icon position is set using heading/pitch, so we can find the current heading/pitch and then set our own:
     ```
     sg.cardContainer.getModal().pano.labelMarker.marker.getPosition(); // Show current heading/pitch.
-    sg.cardContainer.getModal().pano.labelMarker.marker.setPosition({heading: newHeading, pitch: newPitch});
+    sg.cardContainer.getModal().pano.labelMarker.marker.setPosition({ heading: newH, pitch: newP });
     ```
 
 ## Major changes impacting data analysis
