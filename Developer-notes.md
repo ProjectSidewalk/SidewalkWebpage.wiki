@@ -1,6 +1,17 @@
-## Welcome to the Developer Notes!
+## How to mess with Gallery for perfect screenshots
+1. Removing the label icon from the expanded view:
+    ```
+    sg.cardContainer.getModal().pano.labelMarker.marker.setVisible(false);
+    ```
+1. Moving the position of the label icon. The icon position is set using heading/pitch, so we can find the current heading/pitch and then set our own:
+    ```
+    sg.cardContainer.getModal().pano.labelMarker.marker.getPosition();                                       // Show current heading/pitch.
+    sg.cardContainer.getModal().pano.labelMarker.marker.setPosition({heading: newHeading, pitch: newPitch}); // Set new heading/pitch.
+    ```
 
-This page will be used to keep track of any extraneous conditions that exists in any of the releases that would affect the analysis of the data collected.
+## Major changes impacting data analysis
+
+Below will be used to keep track of any extraneous conditions that exists in any of the releases that would affect the analysis of the data collected.
 
 ### v7.8.5
 Prior to this version, the `task_start` column in the `audit_task` table was incorrectly set to the start time for the session, not for that individual task. This has been fixed going forward. Entries in the `audit_task` table prior to v7.8.5 have been updated to be very close to the correct start time by using the timestamp associated with the `TaskStart` event in the `audit_task_interaction` table. However, only about 90% of the `audit_task` entries have the corresponding `TaskStart` event, so the remaining 10% are still incorrect. This same fix has been made for the DC database, although no new data is being collected there.
