@@ -4,14 +4,14 @@
 
 ### [Home](Home)
 ### [Deploying in New Cities](Considerations-when-Preparing-for-and-Deploying-to-New-Cities)
-### [Community Service Hours](Community-Service-Hours)
-### [Contributing Code](Process-for-contributing-new-code)
-### [Style Guide](Style-Guide)
+### <sub><sup>[Community Service Hours](Community-Service-Hours)<sub><sup>
+### <sub><sup>[Contributing Code](Process-for-contributing-new-code)<sub><sup>
+### <sub><sup>[Style Guide](Style-Guide)<sub><sup>
 ### [Docker Setup & Troubleshooting](Docker-Troubleshooting)
 ### [Developing With IntelliJ IDEA](Developing-with-IntelliJ-IDEA)
-### [API Documentation](API-Documentation)
-### [Adding a New Language](Adding-a-New-Language)
-### [Creating a New Database](Creating-database-for-a-new-city)
+### <sub>[API Documentation](API-Documentation)</sub>
+### <sub>[Adding a New Language](Adding-a-New-Language)<sub>
+### <sub>[Creating a New Database](Creating-database-for-a-new-city)<sub>
 ### [Adding New Road Geometries](Adding-New-Road-Geometries-to-a-Database)
 ### [Deploying to the Server](Deploying-code-to-the-server)
 ### [Description of Logged Events](Descriptions-of-Logged-Events)
