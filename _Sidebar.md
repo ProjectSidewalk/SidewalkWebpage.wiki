@@ -5,17 +5,34 @@
 ### [Home](Home)
 ### [Deploying in New Cities](Considerations-when-Preparing-for-and-Deploying-to-New-Cities)
 ### [Community Service Hours](Community-Service-Hours)
-### [Contributing Code](Process-for-contributing-new-code)
-### [Style Guide](Style-Guide)
-### [Docker Setup & Troubleshooting](Docker-Troubleshooting)
-### [Developing With IntelliJ IDEA](Developing-with-IntelliJ-IDEA)
-### [API Documentation](API-Documentation)
-### [Adding a New Language](Adding-a-New-Language)
-### [Creating a New Database](Creating-database-for-a-new-city)
-### [Adding New Road Geometries](Adding-New-Road-Geometries-to-a-Database)
-### [Deploying to the Server](Deploying-code-to-the-server)
-### [Description of Logged Events](Descriptions-of-Logged-Events)
-### [Editing the Tutorial](Editing-the-Tutorial)
-### [Developer Notes](Developer-notes)
 ### [Making Your Own Data Visualizations](Making-your-own-visualization-of-Project-Sidewalk-data)
-### [How to Create a GIF](How-to-create-a-gif)
+### [API Documentation](API-Documentation)
+<details>
+<summary>
+    <h3>Developer Resources</h3>
+</summary>
+
+[Contributing Code](Process-for-contributing-new-code)
+
+[Style Guide](Style-Guide)
+
+[Docker Setup & Troubleshooting](Docker-Troubleshooting)
+
+[Developing With IntelliJ IDEA](Developing-with-IntelliJ-IDEA)
+
+[Adding a New Language](Adding-a-New-Language)
+
+[Creating a New Database](Creating-database-for-a-new-city)
+
+[Adding New Road Geometries](Adding-New-Road-Geometries-to-a-Database)
+
+[Deploying to the Server](Deploying-code-to-the-server)
+
+[Description of Logged Events](Descriptions-of-Logged-Events)
+
+[Editing the Tutorial](Editing-the-Tutorial)
+
+[How to Create a GIF](How-to-create-a-gif)
+
+[Developer Notes](Developer-notes)
+</details>
