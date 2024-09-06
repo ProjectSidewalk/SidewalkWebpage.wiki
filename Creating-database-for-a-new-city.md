@@ -101,6 +101,7 @@ psql -U postgres -d sidewalk
 ALTER SCHEMA sidewalk_init RENAME TO sidewalk_<new-city-name>;
 CREATE USER sidewalk_<new-city-name>;
 GRANT sidewalk TO sidewalk_<new-city-name>;
+ALTER SCHEMA sidewalk_<new-city-name> OWNER TO sidewalk;
 ```
 
 #### Put the data in the database
