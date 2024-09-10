@@ -196,7 +196,7 @@ We often start off working on just a subset of streets around transit stations, 
     * southwest/northeast_boundary_lat/lng: I typically do +/-5 degrees from the center
     * tutorial_street_edge_id
     * excluded_tags: I would typically copy from the most similar city
-* Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter the city name into Google Translate to see if a specific entry should be added to the files for any other languages.
+* Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter each name into Google Translate to see if a specific entry should be added to the files for any other languages.
 * There are just a few configs to add in the `conf/cityparams.conf` file. Mostly just things like the URL, etc. Instructions for the Google Analytics ID are below, and can be skipped for now.
 * Update the `SIDEWALK_CITY_ID` in the `docker-compose.yml` to use the new one that you created in the `cityparams.conf`. Rerun `make dev` and `npm start`. Visit the landing page using an incognito window again. Everything should still be working, and your landing page map should actually show the city you're working with!
 * Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database (again, don't visit anything but the landing page yet unless you've already removed streets with no imagery).
