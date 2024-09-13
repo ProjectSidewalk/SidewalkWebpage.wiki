@@ -24,6 +24,8 @@
 
 [Creating a New Database](Creating-database-for-a-new-city)
 
+[Revealing New Neighborhoods](Revealing-new-neighborhoods)
+
 [Adding New Road Geometries](Adding-New-Road-Geometries-to-a-Database)
 
 [Deploying to the Server](Deploying-code-to-the-server)
