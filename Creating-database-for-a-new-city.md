@@ -49,6 +49,23 @@ Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 - If you want to split the polygon into more parts, you can continue to do so! Just follow the same process again to split one of those smaller polygons into two even smaller ones.
 </details>
 
+#### Cleaning up neighborhood geometries
+NOTE: This section is new and is a result of some experimenting that I've been doing. It requires a lot of refinement. My goal while creating databases for the next few cities is to refine an algorithmic process for this. I'm really just listing a few tools that can be helpful below.
+
+The problem: The neighborhood boundary data that we download often has small errors in it. Neighborhoods may overlap with each other slightly, or they may have small gaps between them, etc. Something like a small gap between two neighborhoods can be an issue if a road geometry happens to run through that gap; if it runs parallel to the gap, a large portion of the street could be excluded from our database.
+
+Some tools that can help to check for errors in the neighborhoods:
+1. "Check Validity" tool. Try with both the GEOS and QGIS options, each of them can catch different errors in my experience. Might want to use in conjunction with the "Fix geometries" tool.
+1. "Topology checker" tool. I used this one more than anything else. I think that this is from a plugin that you have to specifically add, but it's easy to do from the plugin menu. I usually added checks for "must not overlap", "must not have gaps", "must not have duplicates", and "must not have invalid geometries".
+1. "Check Geometries" tool. Probably want to check all the "geometry" options. Assuming some of the "topology" options could be useful too.
+
+Some tools to try out, where the order to use them in _may_ be close to correct:
+1. "Remove duplicate vertices" tool. You can leave the tolerance very small (~0.000001); setting any higher can create more gaps.
+1. "Snap geometries to layer" tool. This should help to remove some gaps. Keep the tolerance pretty small, but try running at a few different levels to see what gives the best result. I think that the "prefer algining nodes, insert extra vertices where required" setting makes sense, but I haven't tested much with other options.
+1. "Fix geometries" tool. I'd probably use this if another tool is complaining about invalid geometries.
+1. "v.clean" tool with the "snap" option _should_ theoretically help to remove gaps. In my first test city, LA, I never got it to work. May have been specific to other errors in the dataset though.
+1. "v.clean" tool with the "rmdupl" option. This one can help to get rid of overlaps between neighborhoods. I thought that when I did this the first time that it just did exactly what I wanted, but the second time I used it, it actually made one or more new polygons out of the overlapping areas instead of dealing with them in a more automated way. The easiest way to deal with these cases is to delete all of the tiny sliver polygons, then use the vertex tool to remove a bunch of vertices around the area, and hopefully the polygons will line up correctly again. There are also tools I didn't try that could help to remove sliver polygons. Needs more testing.
+
 #### Create a new unique index for the regions
 - Go to the properties for the region layer -> Fields -> Field Calculator
 - Give the output field the name `region_id`, choose row number to output and click Ok.
