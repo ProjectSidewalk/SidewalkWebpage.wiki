@@ -3,11 +3,21 @@ This is intended to be a nearly comprehensive guide for how to download a new ci
 ## Prepare the road network using QGIS
 
 #### Downloading road network data
-We typically use https://extract.bbbike.org/ to download the data from OpenStreetMap. Just make a bounding box that encompasses the entire city (but try to make it as small as possible while still getting the whole city). You can see the boundaries of a city using lots of different tools, including Google Maps. I generally use OSM XML 7z, though the file can be quite large for bigger cities. An ESRI Shapefile is more compact, but I usually find weird errors in Shapefiles from bbbike. Right after importing the street data into QGIS, I usually export it again as a Shapefile locally to improve performance. Note that on the [bbbike status page](https://download.bbbike.org/osm/extract/) you can get a link back to your map so that you can download it in a different format (really useful if you carefully sculpted around city boundaries).
+There are a few options for downloading road network data from OSM. Below are a few I've found, in increasing order of complexity. However the easier ones have upper limits to how much data can be downloaded at once, so if you're downloading data for a very large area you may need to use a more complicated option.
 
-If the city is too large to use bbbike, another option that accepts a wider range would be the [HOT Export Tool](https://export.hotosm.org/en/v3/). You can make a many-sided polygon to cover the area you're looking for. Or you can import a geojson file containing a polygon that you want to query for.
-
-The HOT Export Tool also has a limit, so you might have to learn how to use the [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API) for a very large area.
+1. https://extract.bbbike.org/ is the easiest option. Just make a bounding box that encompasses the entire city (but try to make it as small as possible while still getting the whole city). You can see the boundaries of a city using lots of different tools, including Google Maps. I generally use OSM XML 7z format, though the file can be quite large for bigger cities. An ESRI Shapefile is more compact, but I usually find weird errors in Shapefiles from bbbike. Right after importing the street data into QGIS, I usually export it again as a Shapefile locally to improve performancein QGIS. Note that on the [bbbike status page](https://download.bbbike.org/osm/extract/) you can get a link back to your map so that you can download it in a different format (really useful if you carefully sculpted around city boundaries).
+1. If the city is too large to use bbbike, another option that accepts a wider range would be the [HOT Export Tool](https://export.hotosm.org/en/v3/). You can make a many-sided polygon to cover the area you're looking for. Or you can import a geojson file containing a polygon that you want to query for.
+1. If your area is too large for either of those options, you can download data for the entire planet, or ideally for the region of the world you care about. You'll then need to filter the data using a command line tool, instructions below.
+    1. You can download the data for North America [here](https://download.geofabrik.de/north-america.html). Should be easy enough to find where to download data for other regions. I'd suggest the .pbf format because I believe that the file size is relatively small, and instructions below assume that format.
+    1. Install the Osmosis command line utility [here](https://wiki.openstreetmap.org/wiki/Osmosis#How_to_install).
+    1. Run the following command below to use the utility to filter for the data that you care about. You'll need to figure out bounding box lat/lngs for your city; the lat/lngs below are for LA. We also filter for the streets we care about here, check the [street filtering](Creating-database-for-a-new-city#filter-the-streets) section of this page for more information on that.
+        ```
+        osmosis \
+          --read-pbf <your-file>.pbf \
+          --tag-filter accept-ways highway=trunk,primary,secondary,tertiary,residential,unclassified,pedestrian,living_street \
+          --bounding-box top=34.3389 left=-118.67174 bottom=33.698 right=-118.15395 \
+          --write-pbf <output-file>.pbf
+        ```
 
 #### Downloading data on city limits / neighborhoods
 - First try and find the data available for download on the city's website. This was super easy for DC, as they have a big open data initiative, but other places (especially smaller places like Newberg, OR) may not have that data readily available for download online. If you can't find it online, it is best to contact the city to ask for this information, because I can't imagine how they wouldn't have those files somewhere.
