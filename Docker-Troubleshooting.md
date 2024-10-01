@@ -220,3 +220,5 @@ If you are using WSL with Windows, trying running `wsl --shutdown` in the comman
 ## ERROR: Docker-Compose Command Failed On Mac
 
 If you encounter an error with the `Docker-Compose` command on Mac, you may need to recreate the symlink.
+
+### Solution:
