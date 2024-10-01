@@ -229,3 +229,5 @@ If you encounter an error with the `Docker-Compose` command on Mac, you may need
 
 `sudo ln -s /Applications/Docker.app/Contents/Resources/cli-plugins/docker-compose /usr/local/bin/docker-compose`
 
+Note: This is a temporary solution.
+
