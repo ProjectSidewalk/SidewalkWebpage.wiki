@@ -216,3 +216,5 @@ Mikey suggests removing that docker container: `> docker container rm <container
 
 ## Errors After Computer Was Shut Off With SidewalkWebpage running.
 If you are using WSL with Windows, trying running `wsl --shutdown` in the command prompt. Docker should ask if you want to restart WSL. Click restart. Otherwise, just restart Docker manually and connect again to the WSL Distribution.
+
+##ERROR: Docker-Compose Command Failed On Mac
