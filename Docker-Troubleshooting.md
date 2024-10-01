@@ -218,3 +218,5 @@ Mikey suggests removing that docker container: `> docker container rm <container
 If you are using WSL with Windows, trying running `wsl --shutdown` in the command prompt. Docker should ask if you want to restart WSL. Click restart. Otherwise, just restart Docker manually and connect again to the WSL Distribution.
 
 ## ERROR: Docker-Compose Command Failed On Mac
+
+If you encounter an error with the `Docker-Compose` command on Mac, you may need to recreate the symlink.
