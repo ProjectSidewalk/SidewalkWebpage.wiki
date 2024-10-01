@@ -225,5 +225,7 @@ If you encounter an error with the `Docker-Compose` command on Mac, you may need
 2. Recreate the symlink using the following commands found in the documentation:
 
 `sudo rm /usr/local/bin/docker-compose`
+
+
 `sudo ln -s /Applications/Docker.app/Contents/Resources/cli-plugins/docker-compose /usr/local/bin/docker-compose`
 
