@@ -221,7 +221,7 @@ If you are using WSL with Windows, trying running `wsl --shutdown` in the comman
 
 If you encounter an error with the `Docker-Compose` command on Mac, you may need to recreate the symlink.
 
-1. Review the [documentation] (https://docs.docker.com/compose/install/) in the installation scenarios to create a new symlink.
+1. Review the documentation - (https://docs.docker.com/compose/install/) - in the installation scenarios to create a new symlink.
 2. Recreate the symlink using the following commands found in the documentation:
 
 `sudo rm /usr/local/bin/docker-compose`
