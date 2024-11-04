@@ -61,9 +61,9 @@ If so, you will want to test on mobile as well; our mobile site shows only the V
 ### Do you need to login as an admin user?
 If so, you can create an admin account in your local dev environment relatively easily by changing the "role" for an account in the database to "Administrator". Steps below:
 1. Create an account on your local environment if you haven't already.
-1. Open your database in a database manager like Valentina Studio (instructions on that [here](https://github.com/ProjectSidewalk/SidewalkWebpage#database-tools)). Or you can work fully command line by running `make ssh target=db` in the root project directory, followed by `psql -U sidewalk -d <your-database-name>`.
-1. Find your `user_id` in the database. You can do this visually by looking at entries in the `sidewalk_user` table, or by running the query `SELECT user_id FROM sidewalk_user WHERE username = '<your-username>';`.
-1. Update your role in the `user_role` table from 1 (Registered) to 4 (Administrator). Again, you can do this visually by looking through the `user_role` table and updating the entry, or by running the query `UPDATE user_role SET role_id = 4 WHERE user_id = '<your-user-id>';`.
+1. Open your database in a database manager like Valentina Studio (instructions on that [here](https://github.com/ProjectSidewalk/SidewalkWebpage#database-tools)). Or you can work fully command line by running `make ssh target=db` in the root project directory, followed by `psql -d sidewalk -U <database_user>` (same user as in your `docker-compose.yml`).
+1. Find your `user_id` in the database. You can do this visually by looking at entries in the `sidewalk_user` table in the `sidewalk_login` schema, or by running the query `SELECT user_id FROM sidewalk_login.sidewalk_user WHERE username = '<your-username>';`.
+1. Update your role in the `sidewalk_login.user_role` table from 1 (Registered) to 4 (Administrator). Again, you can do this visually by looking through the `user_role` table and updating the entry, or by running the query `UPDATE sidewalk_login.user_role SET role_id = 4 WHERE user_id = '<your-user-id>';`.
 
 ### Do expect the code you wrote to look/work differently for different types of users?
 If so, you should test the site for those different types of users! Instructions on how log in as each type of user below:
