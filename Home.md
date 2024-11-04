@@ -8,6 +8,7 @@ Are you interested in deploying Project Sidewalk into your city? Please begin by
 ## Example Deployments
 For a successful deployment, we have found it best to work closely with strong, engaged local partner(s)—for example, walkability or disability advocacy groups and/or the local government. Please see our [primary deployment considerations here](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Considerations-when-Preparing-for-and-Deploying-to-New-Cities). Some example deployments and partners include:
 - In [Newberg, Oregon](http://newberg.projectsidewalk.org/), we worked directly with local disability advocates and the city government
+- In [Burnaby, British Columbia, Canada](https://burnaby.projectsidewalk.org/), we work with Gerontology Professor Atiya Mahmood at Simon Fraser University along with the city of Burnaby.
 - In [San Pedro Mexico](http://spgg.projectsidewalk.org/), we worked with a Mexico-based NGO called [Liga Peatonal](https://ligapeatonal.org/) and the local government
 - In [Amsterdam](http://amsterdam.projectsidewalk.org/), we worked with the local government and the disability rights organization [World Enabled](https://worldenabled.org/)
 - In [Oradell, New Jersey](http://oradell.projectsidewalk.org/), we worked with local Girl Scout troops, the local MS society, and the local hospital and medical school ([Hackensack University Medical Center](https://www.hackensackmeridianhealth.org/en/locations/hackensack-university-medical-center)).
