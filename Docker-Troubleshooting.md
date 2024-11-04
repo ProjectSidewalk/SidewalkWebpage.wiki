@@ -3,31 +3,33 @@ Here are some common problems we've encountered while setting up the dev environ
 You can always ask questions in Slack #interns. We are here to help!
 
 ## First, here's a table that you'll reference when setting up your dev env
-| City ID | Database Name | Database User |
-| ------- | ------------- | ------------- |
-| seattle-wa | sidewalk-seattle | sidewalk_seattle |
-| columbus-oh | sidewalk-columbus | sidewalk_columbus |
-| cdmx | sidewalk-cdmx | sidewalk_cdmx |
-| spgg | sidewalk-spgg | sidewalk_spgg |
-| pittsburgh-pa | sidewalk-pittsburgh | sidewalk_pittsburgh |
-| newberg-or | sidewalk-newberg | sidewalk_newberg |
-| washington-dc | sidewalk | sidewalk |
-| chicago-il | sidewalk-chicago | sidewalk_chicago |
-| amsterdam | sidewalk-amseterdam | sidewalk_amsterdam |
-| la-piedad | sidewalk-la-piedad | sidewalk_la_piedad |
-| oradell-nj | sidewalk-oradell | sidewalk_oradell |
-| validation-study | sidewalk_validation | sidewalk_validation |
-| zurich | sidewalk-zurich | sidewalk_zurich |
-| taipei | sidewalk-taipei | sidewalk_taipei |
-| new-taipei-tw | sidewalk-new-taipei | sidewalk_new_taipei |
-| keelung-tw | sidewalk-keelung | sidewalk_keelung |
-| auckland | sidewalk-auckland | sidewalk_auckland |
-| cuenca | sidewalk-cuenca | sidewalk_cuenca |
-| crowdstudy | sidewalk-crowdstudy | sidewalk_crowdstudy |
-| burnaby | sidewalk-burnaby | sidewalk_burnaby |
-| teaneck-nj | sidewalk-teaneck | sidewalk_teaneck |
-| walla-walla-wa | sidewalk-walla-walla | sidewalk_walla_walla |
-| st-louis-mo | NA | sidewalk_st_louis |
+| City ID | Database User |
+| ------- | ------------- |
+| seattle-wa | sidewalk_seattle |
+| columbus-oh | sidewalk_columbus |
+| cdmx | sidewalk_cdmx |
+| spgg | sidewalk_spgg |
+| pittsburgh-pa | sidewalk_pittsburgh |
+| newberg-or | sidewalk_newberg |
+| washington-dc | sidewalk |
+| chicago-il | sidewalk_chicago |
+| amsterdam | sidewalk_amsterdam |
+| la-piedad | sidewalk_la_piedad |
+| oradell-nj | sidewalk_oradell |
+| validation-study | sidewalk_validation |
+| zurich | sidewalk_zurich |
+| taipei | sidewalk_taipei |
+| new-taipei-tw | sidewalk_new_taipei |
+| keelung-tw | sidewalk_keelung |
+| auckland | sidewalk_auckland |
+| cuenca | sidewalk_cuenca |
+| crowdstudy | sidewalk_crowdstudy |
+| burnaby | sidewalk_burnaby |
+| teaneck-nj | sidewalk_teaneck |
+| walla-walla-wa | sidewalk_walla_walla |
+| st-louis-mo | sidewalk_st_louis |
+| la-ca | sidewalk_la |
+| mendota-il | sidewalk_mendota |
 
 ## could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
