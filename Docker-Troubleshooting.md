@@ -57,11 +57,11 @@ sh: 1: grunt: not found
 ```
 This is a known problem ([#1517](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/1517)). You can fix it by running `npm install grunt` from inside the Docker shell.
 
-## Running "make import-dump db=sidewalk" fails:
-If you run `make import-dump db=sidewalk-seattle` (or similar) and you see errors like this:
+## Running "make import-dump" fails:
+If you run `make import-dump db=sidewalk_seattle` (or similar) and you see errors like this:
 ```
-could not execut query: ERROR role "sidewalk_seattle" does not exist
-could not execut query: ERROR role "saugstad" does not exist
+could not execute query: ERROR role "sidewalk_seattle" does not exist
+could not execute query: ERROR role "saugstad" does not exist
 ```
 
 or like this:
@@ -74,7 +74,7 @@ pg_restore: [archiver (db)] could not execute query: ERROR:  role "sidewalk_spgg
 then run the following line of code for each role that does not exist:
     
 ```
-docker exec -it projectsidewalk-db psql -c "CREATE ROLE sidewalk_seattle SUPERUSER LOGIN ENCRYPTED PASSWORD 'sidewalk';" -U postgres -d sidewalk-seattle
+docker exec -it projectsidewalk-db psql -c "CREATE ROLE <missing-role> SUPERUSER LOGIN ENCRYPTED PASSWORD 'sidewalk';" -U postgres -d sidewalk
 ```
 
 For example, to add the role `saugstad`, you would type:
@@ -82,48 +82,12 @@ For example, to add the role `saugstad`, you would type:
 docker exec -it projectsidewalk-db psql -c "CREATE ROLE saugstad SUPERUSER LOGIN ENCRYPTED PASSWORD 'sidewalk';" -U postgres -d sidewalk
 ```
 
-## Loading webpage results in "Database 'default' is in an inconsistent state"
-If you try to load the webpage and it says `Database 'default' is in an inconsistent state` and the error specifically mentions the following line:
-```
-INSERT INTO mission_type (mission_type) VALUES ('labelmapValidation');
-```
-then you should edit the `conf/evolutions/default/68.sql` file, add the following line after the `!Ups` line:
-
-```
-SELECT setval('mission_type_mission_type_id_seq', (SELECT MAX(mission_type_id) from mission_type));
-```
-    
-then edit the `conf/evolutions/default/72.sql` file, adding the following line after the `!Ups` line:
-
-```
-SELECT setval('tag_tag_id_seq', (SELECT MAX(tag_id) from "tag"));
-```
-
-and click "Mark it resolved". The webpage should then load normally. Once it loads, remove the lines you just added and refresh. The website should still work normally after you remove the line.
-
-If it is still showing a similar error, I'd try to run the command above that corresponds to the error message, and I'd run that command manually on the database. You should be able to run it like this (_outside_ the docker shell):
-```
-docker exec -it projectsidewalk-db psql -c "<command>" -U postgres -d sidewalk
-```
-
-After running that command, try clicking "mark as resolved". If it still doesn't work, I'd run the command again, and click "mark as resolved" again. Hopefully the error message at least changes, which would mean that you're making progress. You may have to try a few times with different commands, but doing this should usually resolve this error :)
-
-HOWEVER if the error message references
-```
-INSERT INTO gsv_data VALUES ( 'tutorial', 13312, 6656, 512, 512, '2014-05', 1, '', FALSE, now() );
-```
-
-Then you should edit `conf/evolutions/73.sql`, changing it to
-```
-INSERT INTO gsv_data VALUES ( 'tutorial', 13312, 6656, 512, 512, '2014-05', '', FALSE, now(), 1 );
-```
-
-But you'll just have to leave the file like this from now on! But do not commit it ever :)
-
 ## sh: 1: /opt/import-dump.sh: not found
-If you see an error like:
+If you see an error like one of these:
 
 ```
+sh: 1: /opt/init.sh: not found
+sh: 1: /opt/import-users.sh: not found
 sh: 1: /opt/import-dump.sh: not found
 ```
 
@@ -131,11 +95,13 @@ This is a known problem ([#1527](https://github.com/ProjectSidewalk/SidewalkWebp
 
 ```
 sed -i "s/\r//g" db/init.sh
+sed -i "s/\r//g" db/import-users.sh
 sed -i "s/\r//g" db/import-dump.sh
 ```
 If you are on Mac then you will want to run this instead:
 ```
 ex -bsc '%!awk "{sub(/\r/,\"\")}1"' -cx db/init.sh
+ex -bsc '%!awk "{sub(/\r/,\"\")}1"' -cx db/import-users.sh
 ex -bsc '%!awk "{sub(/\r/,\"\")}1"' -cx db/import-dump.sh
 ```
 You will then want to run `docker exec -it projectsidewalk-db sh -c "/opt/init.sh"` manually before running your `make import-dump` command again.
@@ -143,10 +109,11 @@ You will then want to run `docker exec -it projectsidewalk-db sh -c "/opt/init.s
  For Windows:
  If you continue to get this error, run the following lines outside the Docker shell:
  ```
- (Get-Content -Raw "db\import-dump.sh").Endswith("`r`n")
  (Get-Content -Raw "db\init.sh").Endswith("`r`n")
+ (Get-Content -Raw "db\import-users.sh").Endswith("`r`n")
+ (Get-Content -Raw "db\import-dump.sh").Endswith("`r`n")
  ```
- Which should both return `False`. 
+ Which should all return `False`. 
  If they return `False` and you still receive the error, run the following lines:
  ```
  docker ps -a
@@ -160,15 +127,17 @@ You will then want to run `docker exec -it projectsidewalk-db sh -c "/opt/init.s
 
  If they return 'True' and you still receive the error, then the previous `sed` commands did not convert your line endings from Windows style to Unix style, so you should run:
  ```
- (Get-Content -Raw "db\import-dump.sh").Replace("`r`n","`n") | Set-Content "db\import-dump.sh" -Force -NoNewLine
  (Get-Content -Raw "db\init.sh").Replace("`r`n","`n") | Set-Content "db\init.sh" -Force -NoNewLine
+ (Get-Content -Raw "db\import-dump.sh").Replace("`r`n","`n") | Set-Content "db\import-users.sh" -Force -NoNewLine
+ (Get-Content -Raw "db\import-dump.sh").Replace("`r`n","`n") | Set-Content "db\import-dump.sh" -Force -NoNewLine
  ```
  Which should fix the line endings in the case that the `sed` commands did not. Now run:
  ```
- (Get-Content -Raw "db\import-dump.sh").Endswith("`r`n")
  (Get-Content -Raw "db\init.sh").Endswith("`r`n")
+ (Get-Content -Raw "db\import-users.sh").Endswith("`r`n")
+ (Get-Content -Raw "db\import-dump.sh").Endswith("`r`n")
  ```
- And make sure these are both False and continue as described above. 
+ And make sure these are all False and continue as described above. 
 
 ## FileNotFoundException: google_maps_api_key.txt (No Such file or directory)
 If you execute `npm start` but run into this error:
@@ -214,7 +183,7 @@ ERROR: Cannot create container for service web: Conflict. The container name "/p
 make: *** [docker-run] Error 1
 ```
 
-Mikey suggests removing that docker container: `> docker container rm <container_id>`. So, in the above error case, we would run `> docker container rm /projectsidewalk-web`. This worked for me (Jon).
+What probably happened is that your computer was not shut down correctly, so the `web` container was not closed correctly. To fix, you can just remove that docker container: `docker container rm /projectsidewalk-web`.
 
 ## Errors After Computer Was Shut Off With SidewalkWebpage running.
 If you are using WSL with Windows, trying running `wsl --shutdown` in the command prompt. Docker should ask if you want to restart WSL. Click restart. Otherwise, just restart Docker manually and connect again to the WSL Distribution.
@@ -225,11 +194,9 @@ If you encounter an error with the `Docker-Compose` command on Mac, you may need
 
 1. Review the documentation - (https://docs.docker.com/compose/install/) - in the installation scenarios to create a new symlink.
 2. Recreate the symlink using the following commands found in the documentation:
-
-`sudo rm /usr/local/bin/docker-compose`
-
-
-`sudo ln -s /Applications/Docker.app/Contents/Resources/cli-plugins/docker-compose /usr/local/bin/docker-compose`
-
-Note: This is a temporary solution.
+    ```
+    sudo rm /usr/local/bin/docker-compose`
+    sudo ln -s /Applications/Docker.app/Contents/Resources/cli-plugins/docker-compose /usr/local/bin/docker-compose`
+    ```
+    Note: This is a temporary solution.
 
