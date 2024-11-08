@@ -120,6 +120,8 @@ Use the Processing->Toolbox->Multipart to Singleparts tool.
 #### Create a blank schema in your db:
 Make sure you have psql version 16.2. Our schema was created using that version psql. We may not be able to restore database dumps created using a vastly different version of psql.
 
+Note: if this is not someone internal who's making the db, then makes sure to initialize the `sidewalk_login` schema by running `pg_restore -U sidewalk -Fc -d sidewalk /opt/sidewalk_init_users-dump` in the db container.
+
 From the root SidewalkWebpage directory, run the following (where `new_city_name` is underscore_separated):
 ```
 make import-dump db=sidewalk_init
@@ -216,7 +218,8 @@ We often start off working on just a subset of streets around transit stations, 
     ```
 
 ## Run the site for the first time!
-* In the `docker-compose.yml`, set the `DATABASE_USER` to `sidewalk_<new-city-name>` and the `SIDEWALK_CITY_ID` to the valid ID for any other city for now. Run `make dev` and `npm start`. The landing page should load successfully, but don't visit other pages yet.
+* If you're Mikey, load the dev env for a different city and sign in to your Project Sidewalk account.
+* In the `docker-compose.yml`, set the `DATABASE_USER` to `sidewalk_<new-city-name>` and the `SIDEWALK_CITY_ID` to the valid ID for any **other** city for now. Run `make dev` and `npm start`. The landing page should load successfully, but don't visit other pages yet.
 * Now you need to update some configs into the database. The entries that should be updated to see most of the functionality for the website are the following:
     * open_status: either fully or partially
     * city_center_lat/lng
@@ -225,8 +228,7 @@ We often start off working on just a subset of streets around transit stations, 
     * excluded_tags: I would typically copy from the most similar city. Then make sure that you check the Explore page and look at the list for every label type to make sure that no tags are being included incorrectly.
 * Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter each name into Google Translate to see if a specific entry should be added to the files for any other languages.
 * There are just a few configs to add in the `conf/cityparams.conf` file. Mostly just things like the URL, etc. Instructions for the Google Analytics ID are below, and can be skipped for now.
-* Update the `SIDEWALK_CITY_ID` in the `docker-compose.yml` to use the new one that you created in the `cityparams.conf`. Rerun `make dev` and `npm start`. Visit the landing page using an incognito window again. Everything should still be working, and your landing page map should actually show the city you're working with!
-* Create logins for both Mikey and Jon. Set those accounts to both be "Owner" in the database (again, don't visit anything but the landing page yet unless you've already removed streets with no imagery).
+* Update the `SIDEWALK_CITY_ID` in the `docker-compose.yml` to use the new one that you created in the `cityparams.conf`. Rerun `make dev` and `npm start`. Visit the landing page using the same browser where you're signed in in your dev environment. Everything should still be working, and your landing page map should actually show the city you're working with!
 * Delete the `qgis_*` table from the databases.
 
 
@@ -235,7 +237,8 @@ We often start off working on just a subset of streets around transit stations, 
     ```
     SELECT street_edge.street_edge_id, region_id, x1, y1, x2, y2, geom
     FROM street_edge
-    INNER JOIN street_edge_region ON street_edge.street_edge_id = street_edge_region.street_edge_id;
+    INNER JOIN street_edge_region ON street_edge.street_edge_id = street_edge_region.street_edge_id
+    WHERE street_edge.deleted = FALSE;
     ```
 * Run the `check_streets_for_imagery.py` file (`python2 check_streets_for_imagery.py`). Depending on the city, this could take a very long time. You can leave it to run in the background. But it will occasionally fail to connect with the Google Maps servers and quit. Just restart the script and it will start from where it left off. When it is completely finished, you will have a CSV named `streets_with_no_imagery.csv`.
 * Mark the `deleted` column as `TRUE` in the `street_edge` table for all of the IDs listed in `streets_with_no_imagery.csv`.
