@@ -291,7 +291,15 @@ We often start off working on just a subset of streets around transit stations, 
 ## Get a server set up with this database
 This is internal documentation for setting up the server at UW. We do not have experience setting up a dedicated server elsewhere, so we won't be able to assist with this step, unfortunately!
 
-Start by creating a dump of the database: `pg_dump -Fc -U sidewalk -d sidewalk -n '<new-schema-name>' > <new-dump-name>`
+Start by creating a dump of the database:
+```
+pg_dump -Fc -U sidewalk -d sidewalk -n '<new-schema-name>' > <new-dump-name>
+```
+
+Then upload the dump to the makelab1 server:
+```
+scp /path/to/dump saugstad@makelab1@cs.washington.edu:/www/sidewalk/new-city-dumps/
+```
 
 Then message Matt or Jason asking to set up a new server for this city. Here is a template email:
 Hey Jason,
@@ -300,7 +308,6 @@ I believe we are ready to roll out a Seattle test server! Here are the specs I r
 
 * The URLs should be sidewalk-sea-test.cs.washington.edu and sidewalk-sea.cs.washington.edu.
 * We would like a redirect from sidewalk-seattle-test.cs.washington.edu / sidewalk-seattle.cs.washington.edu to the above.
-* I have attached a database dump to use.
 * The environment variable "SIDEWALK_CITY_ID" should be set to "seattle-wa".
 * The environment variable "ENV_TYPE" should be set to "test".
 
