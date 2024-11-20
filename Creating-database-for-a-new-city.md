@@ -56,8 +56,8 @@ The problem: The neighborhood boundary data that we download often has small err
 
 Some tools that can help to check for errors in the neighborhoods:
 1. "Check Validity" tool. Try with both the GEOS and QGIS options, each of them can catch different errors in my experience. Might want to use in conjunction with the "Fix geometries" tool.
-1. "Topology checker" tool. I used this one more than anything else. I think that this is from a plugin that you have to specifically add, but it's easy to do from the plugin menu. I usually added checks for "must not overlap", "must not have gaps", "must not have duplicates", and "must not have invalid geometries".
-1. "Check Geometries" tool. Probably want to check all the "geometry" options. Assuming some of the "topology" options could be useful too.
+1. "Topology checker" plugin. Install the plugin and then go to Vector -> Topology Checker. I used this one more than anything else. I think that this is from a plugin that you have to specifically add, but it's easy to do from the plugin menu. I usually added checks for "must not overlap", "must not have gaps", "must not have duplicates", and "must not have invalid geometries".
+1. "Check Geometries" plugin. Install the plugin and then go to Vector -> Check Geometries. Probably want to check all the "geometry" options. Assuming some of the "topology" options could be useful too.
 
 Some tools to try out, where the order to use them in _may_ be close to correct:
 1. "Remove duplicate vertices" tool. You can leave the tolerance very small (~0.000001); setting any higher can create more gaps.
@@ -100,22 +100,18 @@ Just make sure to check every time you highlight some streets to verify that non
 - TODO what exactly should we do in this situation? It might depend on the scope of the problem and size of the city. We might just manually include streets that we realize should be there. Maybe we go back and fix those streets in OSM and do the data import again later. Or maybe we just include all the "service road" or "alley" streets in cities where the data looks particularly messed up.
 
 #### Split lines along intersections
-- Processing -> Toolbox -> QGIS geoalgorithms -> Vector overlay tools -> Split lines with lines (use roads for input and split layers)
+- Processing -> Toolbox -> Vector overlay tools -> Split with lines (use roads for input _and_ split layers)
 
 #### Filter within city limits and apply `region_id` to streets
 - Go to Vector -> Geoprocessing tools -> Intersection
 - Input layer should be the newly split roads, overlay layer the neighborhood polygons
 
 #### Make sure you have single-linestrings not multi-linestrings
-Use the Processing->Toolbox->Multipart to Singleparts tool.
-
-#### **TODO** (not currently doing this) Split lines based on their length; no longer than 250ft?
-- Get an estimate for how long 250 ft is in degrees (possibly using [this site](http://www.csgnetwork.com/degreelenllavcalc.html)).
-- Processing -> Toolbox -> v.split.length
+Use the Processing -> Toolbox -> Vector geometry -> Multipart to Singleparts
 
 #### Create a new unique index for the streets
 - Go to the properties for the streets layer -> Fields -> Field Calculator
-- Give the output field the name `road_id`, choose row number to output and click Ok.
+- Give the output field the name `road_id`, set output type to integer, set the expression to `@row_number`, and click Ok.
 
 #### Create a blank schema in your db:
 Make sure you have psql version 16.2. Our schema was created using that version psql. We may not be able to restore database dumps created using a vastly different version of psql.
@@ -225,7 +221,7 @@ We often start off working on just a subset of streets around transit stations, 
     * city_center_lat/lng
     * southwest/northeast_boundary_lat/lng: I typically do +/-5 degrees from the center
     * tutorial_street_edge_id
-    * excluded_tags: I would typically copy from the most similar city. Then make sure that you check the Explore page and look at the list for every label type to make sure that no tags are being included incorrectly.
+    * excluded_tags: I would typically copy from the most similar city (I think that the sidewalk_init dump was created from Pittsburgh). Then make sure that you check the Explore page and look at the list for every label type to make sure that no tags are being included incorrectly.
 * Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter each name into Google Translate to see if a specific entry should be added to the files for any other languages.
 * There are just a few configs to add in the `conf/cityparams.conf` file. Mostly just things like the URL, etc. Instructions for the Google Analytics ID are below, and can be skipped for now.
 * Update the `SIDEWALK_CITY_ID` in the `docker-compose.yml` to use the new one that you created in the `cityparams.conf`. Rerun `make dev` and `npm start`. Visit the landing page using the same browser where you're signed in in your dev environment. Everything should still be working, and your landing page map should actually show the city you're working with!
@@ -298,18 +294,19 @@ pg_dump -Fc -U sidewalk -d sidewalk -n '<new-schema-name>' > <new-dump-name>
 
 Then upload the dump to the makelab1 server:
 ```
-scp /path/to/dump saugstad@makelab1@cs.washington.edu:/www/sidewalk/new-city-dumps/
+scp /path/to/dump saugstad@makelab1.cs.washington.edu:/www/sidewalk/new-city-dumps/
 ```
 
-Then message Matt or Jason asking to set up a new server for this city. Here is a template email:
-Hey Jason,
+Then email CS support so that Matt or Jason can set up a new server for this city. Here is a template email:
 
-I believe we are ready to roll out a Seattle test server! Here are the specs I remember needing...
-
-* The URLs should be sidewalk-sea-test.cs.washington.edu and sidewalk-sea.cs.washington.edu.
-* We would like a redirect from sidewalk-seattle-test.cs.washington.edu / sidewalk-seattle.cs.washington.edu to the above.
-* The environment variable "SIDEWALK_CITY_ID" should be set to "seattle-wa".
-* The environment variable "ENV_TYPE" should be set to "test".
+>Hi all,
+>
+>We are ready to roll out a new test server in Seattle! Here are the specs:
+>
+>* URLs: sidewalk-sea-test.cs.washington.edu and sidewalk-sea.cs.washington.edu
+>* We would like a redirect from sidewalk-seattle-test.cs.washington.edu / sidewalk-seattle.cs.washington.edu to the above.
+>* SIDEWALK_CITY_ID: seattle-wa
+>* DATABASE_USER: sidewalk_seattle
 
 
 ## Setting up pano scraper (optional)
