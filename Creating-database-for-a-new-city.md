@@ -174,23 +174,14 @@ We often start off working on just a subset of streets around transit stations, 
     SELECT street_edge.street_edge_id, region_id, x1, y1, x2, y2, geom
     FROM street_edge
     INNER JOIN street_edge_region ON street_edge.street_edge_id = street_edge_region.street_edge_id
-    WHERE street_edge.deleted = FALSE;
+    WHERE street_edge.deleted = FALSE
+        AND street_edge.street_edge_id <> (SELECT tutorial_street_edge_id FROM config);
     ```
-* Run the `check_streets_for_imagery.py` file (`python2 check_streets_for_imagery.py`). Depending on the city, this could take a very long time. You can leave it to run in the background. But it will occasionally fail to connect with the Google Maps servers and quit. Just restart the script and it will start from where it left off. When it is completely finished, you will have a CSV named `streets_with_no_imagery.csv`.
-* Mark the `deleted` column as `TRUE` in the `street_edge` table for all of the IDs listed in `streets_with_no_imagery.csv`.
+* Run the `check_streets_for_imagery.py` file (`python2 check_streets_for_imagery.py`). Depending on the city, this could take a very long time. You can leave it to run in the background. But it will occasionally fail to connect with the Google Maps servers and quit. Just restart the script and it will start from where it left off. When it is completely finished, you will have a CSV named `db/scripts/streets_with_no_imagery.csv`.
+* Run the following script to mark the streets with no imagery as deleted, remove their entries from the `street_edge_priority` table, and wipe the `region_completion` table so that it will repopulate with the correct distances.
     ```
-    UPDATE street_edge
-    SET deleted = TRUE
-    WHERE street_edge_id IN ();
+    make hide-streets-without-imagery
     ```
-* Delete the entries in the `street_edge_priority` table for all deleted streets:
-    ```
-    DELETE FROM street_edge_priority
-    USING street_edge
-    WHERE street_edge_priority.street_edge_id = street_edge.street_edge_id
-        AND deleted = TRUE;
-    ```
-* Force the `region_completion` table to update by running the query `TRUNCATE TABLE region_completion;`
 * Note that the total street distance (which is used to calculate percentage of the city that is complete on the landing page) does not update automatically when the streets are marked as `deleted`. If you are doing this on your dev environment, you can just restart the web server to invalidate the cache. If this is being done on a live server, you can use the 'Clear Play cache' button on the admin page.
 
 ## If you want to start with a subset of neighborhoods
