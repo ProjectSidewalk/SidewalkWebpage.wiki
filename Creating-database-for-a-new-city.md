@@ -119,14 +119,9 @@ Make sure you have psql version 16.2. Our schema was created using that version 
 Note: if this is not someone internal who's making the db, then makes sure to initialize the `sidewalk_login` schema by running `pg_restore -U sidewalk -Fc -d sidewalk /opt/sidewalk_init_users-dump` in the db container.
 
 From the root SidewalkWebpage directory, run the following (where `new_city_name` is underscore_separated):
+
 ```
-make import-dump db=sidewalk_init
-make ssh target=db
-psql -U postgres -d sidewalk
-ALTER SCHEMA sidewalk_init RENAME TO sidewalk_<new-city-name>;
-CREATE USER sidewalk_<new-city-name>;
-GRANT sidewalk TO sidewalk_<new-city-name>;
-ALTER SCHEMA sidewalk_<new-city-name> OWNER TO sidewalk;
+make create-new-schema name=sidewalk_<new_city_name>
 ```
 
 #### Put the data in the database
@@ -136,60 +131,10 @@ ALTER SCHEMA sidewalk_<new-city-name> OWNER TO sidewalk;
 - Click on Import Layer/File, choose the layer with your polygons, put it in the `sidewalk_<new-city-name>` schema, call it `qgis_region`, fill in the primary key `region_id`, but **DO NOT** check "Do not promote to multi-part".
 
 ## Getting the database tables filled correctly
-
-Now we take the data that we put into the database and reformat it and put it into the correct tables so that we can actually run Project Sidewalk using this database. This is all in the form of SQL queries. The best way to run these is to run the queries as the new `sidewalk_<new-city-name>` user, because that user will run queries on the correct schema by default. This way you don't need to manually specify the schema name every time a table is referenced.
-
-* Fill in the `street_edge` table using the `qgis_road` table (note that `highway` might be called `type` depending on data source).
-    ```
-    INSERT INTO street_edge (street_edge_id, geom, way_type, deleted, timestamp, x1, y1, x2, y2)
-        SELECT road_id, geom, highway, FALSE, now(),
-               ST_X(ST_StartPoint(geom)), ST_Y(ST_StartPoint(geom)), ST_X(ST_EndPoint(geom)), ST_Y(ST_EndPoint(geom))
-        FROM qgis_road;
-    ```
-* Fill in the `osm_way_street_edge` table to link streets to their original OSM ways.
-    ```
-    INSERT INTO osm_way_street_edge (osm_way_id, street_edge_id)
-        SELECT CAST(osm_id AS INT), road_id FROM qgis_road;
-    ```
-* Add the tutorial street edge from DC into the database. We are just giving it a new street edge id that should be added to the `cityparams.conf` file.
-    ```
-    INSERT INTO street_edge(street_edge_id, geom, x1, y1, x2, y2, way_type, deleted, timestamp)
-        SELECT MAX(street_edge_id) + 1, '0102000020E6100000040000007C9E3F6D544453C00A2E56D460784340ECF7C43A554453C02B685A6265784340F29A5775564453C0C4D2C08F6A784340F73DEAAF574453C0B0CBF09F6E784340', -77.067653, 38.940455, -77.067852, 38.940876, 'tertiary', FALSE, '2015-11-17 04:20:19.46+00'
-        FROM street_edge;
-    ```
-* Fill in the `region` table using the `qgis_region` table. _NOTE_ fill in the `data_source` column in a way that seems appropriate. The `name` column should hold the name of the neighborhood; you can always fix that manually later.
-    ```
-    INSERT INTO region (region_id, data_source, name, geom, deleted)
-        SELECT region_id, '', region_name, geom, FALSE
-        FROM qgis_region;
-    ```
-* Fill in the `street_edge_region` table.
-    * First fill in the streets for the new city
-        ```
-        INSERT INTO street_edge_region (street_edge_id, region_id)
-            SELECT road_id, region_id
-            FROM qgis_road;
-        ```
-    * Then fill in the tutorial street with an arbitrary `region_id`. This is a hack that probably needs to be updated somehow.
-        ```
-        INSERT INTO street_edge_region (street_edge_id, region_id)
-            SELECT MAX(street_edge_id), 1
-            FROM street_edge;
-        ```
-* Initialize the `street_edge_priority` table. If starting your city with only a subset of the neighborhoods, you should mark the ones that are closed as `deleted = TRUE` in the `region` table, then run this. Again, make sure that the tutorial street is in an opened neighborhood!
-    ```
-    UPDATE street_edge
-    SET deleted = TRUE
-    FROM street_edge_region
-    INNER JOIN region ON street_edge_region.region_id = region.region_id
-    WHERE street_edge.street_edge_id = street_edge_region.street_edge_id
-        AND region.deleted = TRUE;
-
-    INSERT INTO street_edge_priority (street_edge_id, priority)
-        SELECT street_edge_id, 1
-        FROM street_edge
-        WHERE deleted = FALSE;
-    ```
+I've written a handy script to do this! Simply run `make fill-new-schema`. It will prompt you for a few parameters. Some notes on those below:
+* Region data source: try to use a URL or an email address if someone manually created them
+* Region name column: if you don't have region names ready, you could use the `region_id` column for now and update manually later
+* Regions to include/exclude: I'll be adding scripts to do these after the fact in the future and will link to them from here
 
 ## Optional: Filter for streets in boundary separate from neighborhoods
 We often start off working on just a subset of streets around transit stations, for example. In this case, we'll be given a different set of region boundaries for it, and we want to only reveal those streets. 
@@ -215,18 +160,13 @@ We often start off working on just a subset of streets around transit stations, 
 
 ## Run the site for the first time!
 * If you're Mikey, load the dev env for a different city and sign in to your Project Sidewalk account.
-* In the `docker-compose.yml`, set the `DATABASE_USER` to `sidewalk_<new-city-name>` and the `SIDEWALK_CITY_ID` to the valid ID for any **other** city for now. Run `make dev` and `npm start`. The landing page should load successfully, but don't visit other pages yet.
-* Now you need to update some configs into the database. The entries that should be updated to see most of the functionality for the website are the following:
-    * open_status: either fully or partially
-    * city_center_lat/lng
-    * southwest/northeast_boundary_lat/lng: I typically do +/-5 degrees from the center
-    * tutorial_street_edge_id
-    * excluded_tags: I would typically copy from the most similar city (I think that the sidewalk_init dump was created from Pittsburgh). Then make sure that you check the Explore page and look at the list for every label type to make sure that no tags are being included incorrectly.
+* Check a few configs in the database. Below are the entries that should be updated to see most of the functionality for the website:
+    * double check the following, which should have been set reasonably from the `fill-new-schema` script: open_status (fully or partially), city_center_lat/lng, and southwest/northeast_boundary_lat/lng
+    * excluded_tags: Copy from the most similar city (we're using Pittsburgh's set by default). Unfortunately, you'll need to take into account any changes to the tags since the dump was created, which you can do by checking which evolution file we're at and seeing what new ones have been added). Later on, you'll want to check the Explore page and look at the list for every label type to make sure that no tags are being included incorrectly.
 * Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter each name into Google Translate to see if a specific entry should be added to the files for any other languages.
 * There are just a few configs to add in the `conf/cityparams.conf` file. Mostly just things like the URL, etc. Instructions for the Google Analytics ID are below, and can be skipped for now.
-* Update the `SIDEWALK_CITY_ID` in the `docker-compose.yml` to use the new one that you created in the `cityparams.conf`. Rerun `make dev` and `npm start`. Visit the landing page using the same browser where you're signed in in your dev environment. Everything should still be working, and your landing page map should actually show the city you're working with!
-* Delete the `qgis_*` table from the databases.
-
+* In the `docker-compose.yml`, set the `DATABASE_USER` to `sidewalk_<new-city-name>` and the `SIDEWALK_CITY_ID` to the new one that you created in the `cityparams.conf`. Run `make dev` and `npm start`.
+* Visit the landing page using the same browser where you're signed in in your dev environment, but don't visit the Explore page quite yet! Verify that the map is panned to the correct city, and that the neighborhood names and such look correct. Now is the time to mess with the `default_map_zoom` in the `config` table to get the maps looking just right.
 
 ## Removing streets with no imagery
 * Create a CSV from the following query, naming it `street_edge_endpoints.csv`. Note that if you are starting with only a subset of the neighborhoods, you probably want to filter for just those regions in this query.
