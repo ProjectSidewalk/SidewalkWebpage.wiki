@@ -239,6 +239,8 @@ Then email CS support so that Matt or Jason can set up a new server for this cit
 >* SIDEWALK_CITY_ID: seattle-wa
 >* DATABASE_USER: sidewalk_seattle
 
+And finally, **push the config changes to the develop branch**!
+
 
 ## Setting up pano scraper (optional)
 This is section is only necessary if the goal of setting up this database is to create a dataset for training computer vision models. You can skip if your goal is just to collect accessibility data through Project Sidewalk. Much of these instructions will need to be adapted for your own situation either way.
