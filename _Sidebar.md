@@ -12,6 +12,8 @@
     <h3>Developer Resources</h3>
 </summary>
 
+[Dev Environment Setup](Dev-Environment-Setup)
+
 [Contributing Code](Process-for-contributing-new-code)
 
 [Style Guide](Style-Guide)
