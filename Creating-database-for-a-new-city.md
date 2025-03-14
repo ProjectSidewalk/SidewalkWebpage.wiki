@@ -66,6 +66,8 @@ Some tools to try out, where the order to use them in _may_ be close to correct:
 1. "v.clean" tool with the "snap" option _should_ theoretically help to remove gaps. In my first test city, LA, I never got it to work. May have been specific to other errors in the dataset though.
 1. "v.clean" tool with the "rmdupl" option. This one can help to get rid of overlaps between neighborhoods. I thought that when I did this the first time that it just did exactly what I wanted, but the second time I used it, it actually made one or more new polygons out of the overlapping areas instead of dealing with them in a more automated way. The easiest way to deal with these cases is to delete all of the tiny sliver polygons, then use the vertex tool to remove a bunch of vertices around the area, and hopefully the polygons will line up correctly again. There are also tools I didn't try that could help to remove sliver polygons. Needs more testing.
 
+#### TODO Add small buffer around neighborhoods to ensure that streets along city boundary are fully included.
+
 #### Create a new unique index for the regions
 - Go to the properties for the region layer -> Fields -> Field Calculator
 - Give the output field the name `region_id`, choose row number to output and click Ok.
