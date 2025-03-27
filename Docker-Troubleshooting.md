@@ -30,6 +30,17 @@ You can always ask questions in Slack #interns. We are here to help!
 | st-louis-mo | sidewalk_st_louis |
 | la-ca | sidewalk_la |
 | mendota-il | sidewalk_mendota |
+| knox-oh | sidewalk_knox |
+| kaohsiung-tw | sidewalk_kaohsiung |
+| taichung-tw | sidewalk_taichung |
+| cliffside-park-nj | sidewalk_cliffside_park |
+| blackhawk-hills-il | sidewalk_blackhawk_hills |
+| columbia-sc | sidewalk_columbia |
+| west-chester-pa | sidewalk_west_chester |
+| danville-il | sidewalk_danville |
+| detroit-mi | sidewalk_detroit |
+| hackensack-nj | sidewalk_hackensack |
+| clifton-nj | sidewalk_clifton |
 
 ## could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
