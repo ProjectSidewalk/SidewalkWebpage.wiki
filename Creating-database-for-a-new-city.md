@@ -66,8 +66,6 @@ Some tools to try out, where the order to use them in _may_ be close to correct:
 1. "v.clean" tool with the "snap" option _should_ theoretically help to remove gaps. In my first test city, LA, I never got it to work. May have been specific to other errors in the dataset though.
 1. "v.clean" tool with the "rmdupl" option. This one can help to get rid of overlaps between neighborhoods. I thought that when I did this the first time that it just did exactly what I wanted, but the second time I used it, it actually made one or more new polygons out of the overlapping areas instead of dealing with them in a more automated way. The easiest way to deal with these cases is to delete all of the tiny sliver polygons, then use the vertex tool to remove a bunch of vertices around the area, and hopefully the polygons will line up correctly again. There are also tools I didn't try that could help to remove sliver polygons. Needs more testing.
 
-#### TODO Add small buffer around neighborhoods to ensure that streets along city boundary are fully included.
-
 #### Create a new unique index for the regions
 - Go to the properties for the region layer -> Fields -> Field Calculator
 - Give the output field the name `region_id`, choose row number to output and click Ok.
@@ -103,6 +101,12 @@ Just make sure to check every time you highlight some streets to verify that non
 
 #### Split lines along intersections
 - Processing -> Toolbox -> Vector overlay tools -> Split with lines (use roads for input _and_ split layers)
+
+#### Make sure we don't lose parts of streets that run along city boundary
+City boundaries often run approximately along a road. Due to slight discrepancies between OSM and your neighborhood geometry data source, along with errors in converting between coordinate systems, this can mean that roads along the edge of a city can be partially inside the city and partially outside. Or they might be entirely outside the boundary by just a few meters. Either way, it's likely that whoever is auditing the streets in the city will want those roads included in the dataset! _NOTE: Although this can happen on the boundaries between neighborhoods as well, the downsides aren't as bad because we still have the data in our system. Plus that would be way more boundaries to fix when setting up a database. It might be worth doing if the city is small or you care a lot about the data quality on a granular level_.
+- Increase the pixel width of the streets, making it easier to see when they are outside the boundary.
+- Look carefully around the city boundary for streets running parallel to the edge. Anywhere where the street falls outside the boundary, use the `Vertex tool` to edit the neighborhood boundary to add a bit of a buffer to include the street fully.
+- One way to make finding the places where segments are missing might be to run the next step (using the `Intersection` tool), hiding the original street layer, then increasing the pixel width of the streets. You should be able to see gaps in the streets, which will tell you where to adjust the neighborhood boundaries. Once they're all fixed, you can run the following step again with the updated polygons.
 
 #### Filter within city limits and apply `region_id` to streets
 - Go to Vector -> Geoprocessing tools -> Intersection
