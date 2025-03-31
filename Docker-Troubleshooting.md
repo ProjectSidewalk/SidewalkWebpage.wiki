@@ -41,6 +41,7 @@ You can always ask questions in Slack #interns. We are here to help!
 | detroit-mi | sidewalk_detroit |
 | hackensack-nj | sidewalk_hackensack |
 | clifton-nj | sidewalk_clifton |
+| maywood-nj | sidewalk_maywood |
 
 ## could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
