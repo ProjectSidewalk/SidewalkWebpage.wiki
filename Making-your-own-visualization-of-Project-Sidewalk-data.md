@@ -17,19 +17,21 @@ To start, we'll show a simple example using the website [kepler.gl](https://kepl
 5. Click 'Add Data' on the left-hand side and upload the Project Sidewalk data you have. You should now see something like this:
 
     [[/images/first-kepler-map.png|screenshot showing a map with some circles on it representing Project Sidewalk labels]]
-6. Now let's make things look a bit nicer! Click on the layer you've added on the left hand side (mine is called 'attributes'). It should bring up menu with various things you can change about the look of the data. We can start by changing the radius from 10 to 3 so that they are more appropriately sized.
+6. Now let's make things look a bit nicer! Click on the layer you've added on the left hand side (mine is called 'attributes'). It should bring up a menu with various things you can change about the look of the data. We can start by changing the radius from 10 to 3 so that they are more appropriately sized.
 7. This last step is a bit annoying, but not terribly difficult. Let's make the colors match the colors of the appropriate label types in the Project Sidewalk data!
     1. On the left-hand size, click on 'Fill Color', and in the 'Color Based On' field, choose 'label_type'. Note that the default color palette does not match the Project Sidewalk color scheme!
     1. In the top-right corner of the map, click on the 'show legend' icon. This shows which label types are present in the data you've downloaded. Count how many label types there are, then click on the visual color palette on the left-hand side, and change the number of steps to be the number of label types.
     1. These don't actually match our colors, so turn on 'Custom Palette'.
     1. Now we can just match up the colors with the correct label type that you see in the legend (they are in alphabetical order)! Here are the hex codes for each label type (note that you might not need all of them):
-        * CurbRamp: #3FDE24
+        * Crosswalk: #FABF1C
+        * CurbRamp: #E92771
         * NoCurbRamp: #E92771
         * NoSidewalk: #9983EF
         * Obstacle: #23A1CA
         * Occlusion: #B3B3B3
         * Other: #B3B3B3 (again)
         * SurfaceProblem: #F18D04
+        * Signal: #63C0AA
 
 You should end up with a map that looks something like this!
 
