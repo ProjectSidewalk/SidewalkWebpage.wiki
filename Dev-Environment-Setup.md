@@ -80,7 +80,22 @@ On Windows, we recommend [Windows Powershell](https://docs.microsoft.com/en-us/p
     ```
 
 1. Run `make import-users` from the root project directory outside the Docker shell (from a new Ubuntu terminal). This may take 1-2 minutes.
-1. Run `make import-dump db=<database_user>` (needs to be the same value you set for `DATABASE_USER`). This may take a while depending on the size of the dump. Don't panic if this step fails :) and consult the [Docker Troubleshooting wiki](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Docker-Troubleshooting). Check the output carefully. If it looks like there are errors, do not skip to the next step, check the wiki and ask Mikey if you don't find solutions in there.
+1. Run `make import-dump db=<database_user>` (needs to be the same value you set for `DATABASE_USER`). This may take a while depending on the size of the dump. Don't panic if this step fails :) and consult the [Docker Troubleshooting wiki](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Docker-Troubleshooting). Check the output carefully. If it looks like there are errors, do not skip to the next step, check the wiki and ask Mikey if you don't find solutions in there. Successful output here might look like:
+
+    ```
+    jonf@jonfhome:~/git/SidewalkWebpage$ make import-dump db=sidewalk_teaneck
+    pg_terminate_backend 
+    ----------------------
+    (0 rows)
+   
+    NOTICE:  schema "sidewalk_teaneck" does not exist, skipping
+    DROP SCHEMA
+    NOTICE:  role "sidewalk_teaneck" does not exist, skipping
+    DROP ROLE
+    CREATE ROLE
+    GRANT ROLE
+    ALTER ROLE
+    ```
 1. Run `npm start` from inside the Docker shell (the terminal where you ran `make dev`). If this is your first time running the command, *everything* will need to be compiled. So, it may take 5+ minutes initially, but will be orders of magnitude faster in the future (~10 secs).
 
     The behavior of `npm start` is dictated by what `start` is supposed to do as defined in `package.json` file. As per the current code, running this command will run `grunt watch` & `sbt compile "~ run"` (the `~` here is triggered execution that allows for the server to run in watch mode). This should start the web server. Successful output of this command will look like:
