@@ -127,6 +127,7 @@ If you restart your computer (or shutdown your IDE + Docker), you'll need to do 
 1. Open your terminal (e.g., iTerm on Mac, WSL terminal in Windows, etc.) and navigate to `SidewalkWebpage`
 2. From the shell, type > `make dev`
 3. This will open up the Docker shell, from here type > `npm start`
+4. After the initial build, open `localhost:9000` 
 
 Example
 ```
@@ -139,7 +140,21 @@ root@59d685e8c491:/home# npm start
 
 > start
 > npm run grunt-concat && grunt watch & sbt -Dconfig.file=/home/conf/application.test.conf -Dsbt.coursier.home='.coursier' -Dsbt.global.base='.sbt' -Dsbt.boot.directory='.sbt/boot' -Dsbt.repository.config='.sbt/repositories' -J-Xmx1536m "~ run"
+
 ...
+
+[info] Version 3.0.7 running Java 17.0.15
+[info]
+[info] Play is run entirely by the community. Please consider contributing and/or donating:
+[info] https://www.playframework.com/sponsors
+[info]
+[info] sbt server started at local://.sbt/server/b0ca4868a974baaa62ef/sock
+[info] started sbt server
+
+--- (Running the application, auto-reloading is enabled) ---
+
+INFO  p.c.s.PekkoHttpServer - Listening for HTTP on /[0:0:0:0:0:0:0:0]:9000
+
 ```
 
 ### Setting up another city
