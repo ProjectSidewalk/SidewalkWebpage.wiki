@@ -55,7 +55,7 @@ A command-line alternative: From you Linux VM, you can find your Windows files f
 
 </details>
 
-### Running the application locally
+### Running the application locally (first time)
 Here are the instructions to run Project Sidewalk locally for the first time. If you've already run through this list and gotten Project Sidewalk to run locally on your machine, but you just want to run it again (*e.g.,* after a machine restart), then type `make dev` in the root SidewalkWebpage directory.
 
 Make sure Docker is running on your machine. You should see a Docker whale in your Mac or Windows tray. You can also configure Docker to run at startup (see Preferences).
@@ -120,6 +120,27 @@ On Windows, we recommend [Windows Powershell](https://docs.microsoft.com/en-us/p
     ```
 
 1. Head on over to your browser and navigate to `localhost:9000` (or try `127.0.0.1:9000`). This should display the Project Sidewalk webpage. It might take time to load initially.
+
+### Running the application locally (after first time)
+If you restart your computer (or shutdown your IDE + Docker), you'll need to do the following to run the application locally again:
+
+1. Open your terminal (e.g., iTerm on Mac, WSL terminal in Windows, etc.) and navigate to `SidewalkWebpage`
+2. From the shell, type > `make dev`
+3. This will open up the Docker shell, from here type > `npm start`
+
+Example
+```
+jonf@jonfhome:~/git/SidewalkWebpage$ make dev
+[+] Running 1/1
+ ✔ Container projectsidewalk-db  Started                                                                                                                                                                                                                 
+[+] Creating 1/1
+ ✔ Container projectsidewalk-db  Running                                                                                                                                                                                                                 0.0s 
+root@59d685e8c491:/home# npm start
+
+> start
+> npm run grunt-concat && grunt watch & sbt -Dconfig.file=/home/conf/application.test.conf -Dsbt.coursier.home='.coursier' -Dsbt.global.base='.sbt' -Dsbt.boot.directory='.sbt/boot' -Dsbt.repository.config='.sbt/repositories' -J-Xmx1536m "~ run"
+...
+```
 
 ### Setting up another city
 1. Acquire another database dump, put it in the `db/` directory, and rename it to "\<database_user\>-dump", using the appropriate database user from [this table](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Docker-Troubleshooting#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env).
