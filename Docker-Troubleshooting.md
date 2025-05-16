@@ -212,3 +212,14 @@ If you encounter an error with the `Docker-Compose` command on Mac, you may need
     ```
     Note: This is a temporary solution.
 
+## ERROR: Docker-Compose No Such File or Directory
+If you encounter `docker-compose: No such file or directory`, you need to update the Make file to use `docker compose` rather than `docker-compose` (the latter is deprecated). Newer versions of Docker Desktop use `docker compose` (without the hyphen) instead of `docker-compose`. To fix this, open up `Makefile` and change all `docker-compose` instances to `docker compose` 
+
+Full error: 
+
+```
+jonfroehlich:~$make dev
+make: docker-compose: No such file or directory
+make: *** [docker-up-db] Error 1
+```
+
