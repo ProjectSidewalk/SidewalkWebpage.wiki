@@ -26,7 +26,7 @@
 
 [Creating a New Database](Creating-database-for-a-new-city)
 
-[Revealing New Neighborhoods](Revealing-new-neighborhoods)
+[Revealing/Hiding Regions](Revealing-hiding-regions)
 
 [Adding New Road Geometries](Adding-New-Road-Geometries-to-a-Database)
 
