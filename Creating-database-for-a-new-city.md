@@ -50,7 +50,8 @@ Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 </details>
 
 #### Cleaning up neighborhood geometries
-NOTE: This section is new and is a result of some experimenting that I've been doing. It requires a lot of refinement. My goal while creating databases for the next few cities is to refine an algorithmic process for this. I'm really just listing a few tools that can be helpful below.
+<details>
+    <summary><p>NOTE: This section is new and is a result of some experimenting that I've been doing. It requires a lot of refinement. My goal while creating databases for the next few cities is to refine an algorithmic process for this. I'm really just listing a few tools that can be helpful below. This process can also be time consuming, so it's best to try and time box the process unless the quality of the boundaries is especially important.</p></summary>
 
 The problem: The neighborhood boundary data that we download often has small errors in it. Neighborhoods may overlap with each other slightly, or they may have small gaps between them, etc. Something like a small gap between two neighborhoods can be an issue if a road geometry happens to run through that gap; if it runs parallel to the gap, a large portion of the street could be excluded from our database.
 
@@ -65,6 +66,7 @@ Some tools to try out, where the order to use them in _may_ be close to correct:
 1. "Fix geometries" tool. I'd probably use this if another tool is complaining about invalid geometries.
 1. "v.clean" tool with the "snap" option _should_ theoretically help to remove gaps. In my first test city, LA, I never got it to work. May have been specific to other errors in the dataset though.
 1. "v.clean" tool with the "rmdupl" option. This one can help to get rid of overlaps between neighborhoods. I thought that when I did this the first time that it just did exactly what I wanted, but the second time I used it, it actually made one or more new polygons out of the overlapping areas instead of dealing with them in a more automated way. The easiest way to deal with these cases is to delete all of the tiny sliver polygons, then use the vertex tool to remove a bunch of vertices around the area, and hopefully the polygons will line up correctly again. There are also tools I didn't try that could help to remove sliver polygons. Needs more testing.
+</details>
 
 #### Create a new unique index for the regions
 - Go to the properties for the region layer -> Fields -> Field Calculator
@@ -92,7 +94,7 @@ Just make sure to check every time you highlight some streets to verify that non
     ```
 - NOTE if you downloaded data in another format, the attribute might be called "type" instead of "highway".
 
-### Check that we aren't missing important streets
+#### Check that we aren't missing important streets
 - In QGIS, add a Google Maps layer by right-clicking on XYZ Tiles -> New Connection. Name it "Google Maps". The URL is `https://mt0.google.com/vt/lyrs=m&x={x}&y={y}&z={z}`. Set Max. Zoom Level to 19.
 - Make sure that the streets are overlaid on Google Maps, and look around for streets that are not in our road network that look like they are streets according to Google.
 - As you find such streets, take a look at those streets in GSV. If the streets are clearly alleyways that we wouldn't want users to audit, you can move on to another street.
@@ -107,6 +109,7 @@ City boundaries often run approximately along a road. Due to slight discrepancie
 - Increase the pixel width of the streets, making it easier to see when they are outside the boundary.
 - Look carefully around the city boundary for streets running parallel to the edge. Anywhere where the street falls outside the boundary, use the `Vertex tool` to edit the neighborhood boundary to add a bit of a buffer to include the street fully.
 - One way to make finding the places where segments are missing might be to run the next step (using the `Intersection` tool), hiding the original street layer, then increasing the pixel width of the streets. You should be able to see gaps in the streets, which will tell you where to adjust the neighborhood boundaries. Once they're all fixed, you can run the following step again with the updated polygons.
+- NOTE: This is also a good time to remove streets along the boundary where only a tiny piece of it would be inside the city. This reduces the number of tiny segments assigned to users.
 
 #### Filter within city limits and apply `region_id` to streets
 - Go to Vector -> Geoprocessing tools -> Intersection
@@ -142,8 +145,19 @@ I've written a handy script to do this! Simply run `make fill-new-schema`. It wi
 * Region name column: if you don't have region names ready, you could use the `region_id` column for now and update manually later
 * Regions to include/exclude: I'll be adding scripts to do these after the fact in the future and will link to them from here
 
+## Run the site for the first time!
+* If you're Mikey, load the dev env for a different city and sign in to your Project Sidewalk account.
+* Check a few configs in the database. Below are the entries that should be updated to see most of the functionality for the website:
+    * double check the following, which should have been set reasonably from the `fill-new-schema` script: open_status (fully or partially), city_center_lat/lng, and southwest/northeast_boundary_lat/lng
+    * excluded_tags: Copy from the most similar city (we're using Pittsburgh's set by default). Unfortunately, you'll need to take into account any changes to the tags since the dump was created, which you can do by checking which evolution file we're at and seeing what new ones have been added). Later on, you'll want to check the Explore page and look at the list for every label type to make sure that no tags are being included incorrectly.
+* Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter each name into Google Translate to see if a specific entry should be added to the files for any other languages.
+* There are just a few configs to add in the `conf/cityparams.conf` file. Mostly just things like the URL, etc. Instructions for the Google Analytics ID are below, and can be skipped for now.
+* In the `docker-compose.yml`, set the `DATABASE_USER` to `sidewalk_<new-city-name>` and the `SIDEWALK_CITY_ID` to the new one that you created in the `cityparams.conf`. Run `make dev` and `npm start`.
+* Visit the landing page using the same browser where you're signed in in your dev environment, but don't visit the Explore page quite yet! Verify that the map is panned to the correct city, and that the neighborhood names and such look correct. Now is the time to mess with the `default_map_zoom` in the `config` table to get the maps looking just right.
+
 ## Optional: Filter for streets in boundary separate from neighborhoods
-We often start off working on just a subset of streets around transit stations, for example. In this case, we'll be given a different set of region boundaries for it, and we want to only reveal those streets. 
+<details>
+    <summary>We often start off working on just a subset of streets around transit stations, for example. In this case, we'll be given a different set of region boundaries for it, and we want to only reveal those streets.</summary>
 * Use the "extract by location" tool back in qgis. Extract features from your finished street layer, comparing to features from your given boundary. Check the "intersect" box.
 * Manually examine the streets that were included. Depending on what you're looking for, you might remove some streets that are mostly outside the boundary or all streets that are not fully in the boundary. Sometimes I'll use aerial imagery to help decide.
 * Add this layer of streets to your database as well. Call it `qgis_road_filtered`.
@@ -163,16 +177,7 @@ We often start off working on just a subset of streets around transit stations, 
     WHERE street_edge_priority.street_edge_id = street_edge.street_edge_id
         AND deleted = TRUE;
     ```
-
-## Run the site for the first time!
-* If you're Mikey, load the dev env for a different city and sign in to your Project Sidewalk account.
-* Check a few configs in the database. Below are the entries that should be updated to see most of the functionality for the website:
-    * double check the following, which should have been set reasonably from the `fill-new-schema` script: open_status (fully or partially), city_center_lat/lng, and southwest/northeast_boundary_lat/lng
-    * excluded_tags: Copy from the most similar city (we're using Pittsburgh's set by default). Unfortunately, you'll need to take into account any changes to the tags since the dump was created, which you can do by checking which evolution file we're at and seeing what new ones have been added). Later on, you'll want to check the Explore page and look at the list for every label type to make sure that no tags are being included incorrectly.
-* Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter each name into Google Translate to see if a specific entry should be added to the files for any other languages.
-* There are just a few configs to add in the `conf/cityparams.conf` file. Mostly just things like the URL, etc. Instructions for the Google Analytics ID are below, and can be skipped for now.
-* In the `docker-compose.yml`, set the `DATABASE_USER` to `sidewalk_<new-city-name>` and the `SIDEWALK_CITY_ID` to the new one that you created in the `cityparams.conf`. Run `make dev` and `npm start`.
-* Visit the landing page using the same browser where you're signed in in your dev environment, but don't visit the Explore page quite yet! Verify that the map is panned to the correct city, and that the neighborhood names and such look correct. Now is the time to mess with the `default_map_zoom` in the `config` table to get the maps looking just right.
+</details>
 
 ## Removing streets with no imagery
 * Create a CSV from the following query, naming it `street_edge_endpoints.csv`. Note that if you are starting with only a subset of the neighborhoods, you probably want to filter for just those regions in this query.
@@ -189,27 +194,6 @@ We often start off working on just a subset of streets around transit stations, 
     make hide-streets-without-imagery
     ```
 * Note that the total street distance (which is used to calculate percentage of the city that is complete on the landing page) does not update automatically when the streets are marked as `deleted`. If you are doing this on your dev environment, you can just restart the web server to invalidate the cache. If this is being done on a live server, you can use the 'Clear Play cache' button on the admin page.
-
-## If you want to start with a subset of neighborhoods
-* Figure out the region_ids of the regions you want to start with. For the example queries, I'll use regions 1, 2, and 3.
-* Make sure that tutorial street is in one of the regions that is _not_ deleted by modifying it's entry in the `street_edge_region` table.
-* Mark the other regions as deleted (`UPDATE region SET deleted = TRUE WHERE region_id NOT IN (1, 2, 3);`).
-* Mark the streets outside those regions as deleted:
-    ```
-    UPDATE street_edge
-    SET deleted = TRUE
-    FROM street_edge_region
-    WHERE street_edge.street_edge_id = street_edge_region.street_edge_id
-        AND street_edge_region.region_id NOT IN (1, 2, 3);
-    ```
-* Delete the entries in the `street_edge_priority` table for streets outside those regions:
-    ```
-    DELETE FROM street_edge_priority
-    USING street_edge
-    WHERE street_edge_priority.street_edge_id = street_edge.street_edge_id
-        AND street_edge.deleted = TRUE;
-    ```
-* Truncate the `region_completion` table (`TRUNCATE TABLE region_completion;`).
 
 ## Final changes to config/cityparams.conf file and other configuration changes
 * You'll need to create a new Google Analytics ID for this city (if you're working on our team). Log in to [Google Analytics](https://analytics.google.com/), click on "Admin" in the bottom left, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file. You'll need to make a separate property for the prod and test server. When you create a property, you'll then create a data stream; the data stream is what will give you your Google Analytics ID.
