@@ -3,7 +3,9 @@ This is a guide for revealing or hiding regions (neighborhoods) on a running Pro
 ### Revealing new regions
 <details>
 <summary></summary>
+
 1. First, we want to check for streets in the new regions that do not have GSV imagery. We have a script for that, but we need to get the street data first. Run the following query and save it in a file named `street_edge_endpoints.csv` and put it in the root directory of the Project Sidewalk repo in your local dev environment. Make sure to fill in the `region_id` filter with the IDs of the regions you want to add.
+
     ```
     SELECT street_edge.street_edge_id, region_id, x1, y1, x2, y2, geom
     FROM street_edge
