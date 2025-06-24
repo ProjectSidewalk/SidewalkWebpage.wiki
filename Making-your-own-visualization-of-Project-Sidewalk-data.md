@@ -30,8 +30,8 @@ To start, we'll show a simple example using the website [kepler.gl](https://kepl
         * Obstacle: #23A1CA
         * Occlusion: #B3B3B3
         * Other: #B3B3B3 (again)
-        * SurfaceProblem: #F18D04
-        * Signal: #63C0AA
+        * Signal: #F18D04
+        * SurfaceProblem: #63C0AA
 
 You should end up with a map that looks something like this!
 
