@@ -24,7 +24,7 @@ To start, we'll show a simple example using the website [kepler.gl](https://kepl
     1. These don't actually match our colors, so turn on 'Custom Palette'.
     1. Now we can just match up the colors with the correct label type that you see in the legend (they are in alphabetical order)! Here are the hex codes for each label type (note that you might not need all of them):
         * Crosswalk: #FABF1C
-        * CurbRamp: #E92771
+        * CurbRamp: #3FDE24
         * NoCurbRamp: #E92771
         * NoSidewalk: #9983EF
         * Obstacle: #23A1CA
