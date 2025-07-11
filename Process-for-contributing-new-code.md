@@ -31,6 +31,10 @@ E.g. if you are implementing a fix for this issue: https://github.com/ProjectSid
 
 ## Notes on Writing and Testing Code
 
+### Small things to keep in mind while coding
+* When trying to count the number of rows when using Scala's Slick library, you should use `.size.result` NOT `.length.result`. The former just does a `COUNT(*)`, while the latter loads all data into memory before counting.
+* If you're writing code that is very computationally intensive in Scala, you should use the `cpu-intensive` ExecutionContext rather than the default one. There are a few examples of this throughout the code. Note that you don't need to use this for queries on the db (but you my want to if you're processing the data in Scala after). And if you're using a `Materializer`, which I believe that streaming from the db does, it will use the `cpu-intensive` context by default, so there's nothing extra that you need to do there. You can ask Mikey if you have questions here.
+
 ### Does your code add or change any text that users see on the site?
 If so, then you will need to add in temporary translations into Spanish, Dutch, German, and Mandarin (traditional, not simplified). You can use Google Translate for this. Mikey will compile a list of all the temporary translations that we make using Google Translate and will occasionally send that list to our partners that provide official translations. Below is _how_ to add new translations:
 * If you are adding text in a `.scala.html` file, add a line to each of the `conf/messages.en/es/nl/zh` files with the translations, and reference those in the HTML file using `@Messages("your.translation.id")`.
@@ -73,7 +77,9 @@ If so, you should test the site for those different types of users! Instructions
 * Amazon Mechanical ("MTurk") Turk user ("Turker"): To login as a mechanical turk user, visit `localhost:9000/?referrer=mturk&hitId=h1&workerId=worker1&assignmentId=a1&minutes=60` instead of `localhost:9000`. If the session you made for that user times out, you can just change the `workerId`, `hitId`, and `assignmentId` in the URL to start an account for a new turker. If you want another session with the same user, just change the `hitId` and `assignmentId`.
 
 ## Steps for Submitting PRs
-1. The last thing to do before creating a PR is to pull the most recent changes from on the develop branch into your own branch using `git pull origin develop`. Then test your changes one last time using this updated code, push that merge commit to your branch on Github, then create the PR.
+1. The last thing to do before creating a PR is to pull the most recent changes from on the develop branch into your own branch using `git pull origin develop`. Then test your changes one last time using this updated code.
+1. Next, you should run the Scalafmt formatter on any Scala files that you edited. The keyboard shorcut in IntelliJ is `ctrl-alt-L`, and there's a similar one for VS Code. I believe that it can be set up to run the formatter whenenver you save the file as well if you like.
+1. Push the merge commit and your formatting commits to your branch on Github, then create the PR.
 1. Submit a pull request [here](https://github.com/ProjectSidewalk/SidewalkWebpage/compare). The left-hand side should be `develop`, since that is the branch we want to merge _into_, and on the right-hand side you should select the branch your changes are on. Write descriptive titles and follow the provided template.
 1. Your PR will be reviewed (most likely by Mikey) before we merge it into the `develop` branch (and eventually the `master` branch). After your PR is reviewed, make the necessary changes and then post a final comment on the PR to let us know that you've finished fixing everything so that we can review it again!
 
