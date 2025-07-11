@@ -18,7 +18,7 @@
 
 [Style Guide](Style-Guide)
 
-[Docker Setup & Troubleshooting](Docker-Troubleshooting)
+[Troubleshooting Dev Env](Troubleshooting-Dev-Environment)
 
 [Developing With IntelliJ IDEA](Developing-with-IntelliJ-IDEA)
 

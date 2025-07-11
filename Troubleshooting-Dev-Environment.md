@@ -1,6 +1,6 @@
 ### Setting up the development environment
 
-If you run into any problems during setup, check the [Docker troubleshooting wiki page](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Docker-Troubleshooting) and the [Github issues tagged as "Dev Environment"](https://github.com/ProjectSidewalk/SidewalkWebpage/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3A%22Dev+Environment%22+). If you don't find any answers there, then post in the "core" or "intern" channels on Slack! We prefer posting to channels vs. DMs to Mikey to enable all of us to help each other.
+If you run into any problems during setup, check the [Troubleshooting wiki page](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Troubleshooting-Dev-Environment) and the [Github issues tagged as "Dev Environment"](https://github.com/ProjectSidewalk/SidewalkWebpage/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3A%22Dev+Environment%22+). If you don't find any answers there, then post in the "core" or "intern" channels on Slack! We prefer posting to channels vs. DMs to Mikey to enable all of us to help each other.
 
 <details><summary>Linux (Ubuntu)</summary>
 
@@ -65,8 +65,8 @@ On Windows, we recommend [Windows Powershell](https://docs.microsoft.com/en-us/p
 1. Email Mikey (saugstad@cs.washington.edu) and ask for two database dumps and a `docker-compose.override.yml` file with the API keys. If you are not part of our team, you'll have to create API keys for [Google Maps](https://developers.google.com/maps/documentation/javascript/get-api-key) and [Mapbox](https://docs.mapbox.com/help/getting-started/access-tokens/) yourself.
 1. Add the `docker-compose.override.yml` file to the root SidewalkWebpage directory.
 1. If your computer has an Apple Silicon (e.g., M3, M4) chip, then you should uncomment the `platform` line in the `docker-compose.override.yml`.
-1. Modify the `SIDEWALK_CITY_ID` line in the `docker-compose.override.yml` to use the ID of the appropriate city, listed [here](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Docker-Troubleshooting#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env) (it's the city that matches your database dump, so check the name of the db dump file).
-1. Modify the `DATABASE_USER` line in the `docker-compose.override.yml`, replacing "sidewalk" with the username from the table [linked above](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Docker-Troubleshooting#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env).
+1. Modify the `SIDEWALK_CITY_ID` line in the `docker-compose.override.yml` to use the ID of the appropriate city, listed [here](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Troubleshooting-Dev-Environment#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env) (it's the city that matches your database dump, so check the name of the db dump file).
+1. Modify the `DATABASE_USER` line in the `docker-compose.override.yml`, replacing "sidewalk" with the username from the table [linked above](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Troubleshooting-Dev-Environment#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env).
 1. Rename the database dump file that you got from Mikey to `<database_user>-dump` (using the name from the prev step) and put it in the `db/` directory. For example, `sidewalk_teaneck-dump`
 1. Rename the users dump file that you got from Mikey to `sidewalk_users-dump` and put it in the `db/` directory as well. Note: this is the same name `sidewalk_users-dump` regardless of city.
 1. From the root SidewalkWebpage dir, run `make dev`. If you're using WSL, you may need to install `make` (`sudo apt install make`). `make dev` will take time (5-30 mins or more depending on your Internet connection) as the command downloads the docker images, spins up the containers, and opens a Docker shell into the webpage container in that same terminal. The containers (running Ubuntu Stretch) will have all the necessary packages and tools so no installation is necessary. This command also initializes the database, though we still need to import the data. Successful output of this command will look something like:
@@ -80,7 +80,7 @@ On Windows, we recommend [Windows Powershell](https://docs.microsoft.com/en-us/p
     ```
 
 1. Run `make import-users` from the root project directory outside the Docker shell (from a new Ubuntu terminal). This may take 1-2 minutes.
-1. Run `make import-dump db=<database_user>` (needs to be the same value you set for `DATABASE_USER`). This may take a while depending on the size of the dump. Don't panic if this step fails :) and consult the [Docker Troubleshooting wiki](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Docker-Troubleshooting). Check the output carefully. If it looks like there are errors, do not skip to the next step, check the wiki and ask Mikey if you don't find solutions in there. Successful output here might look like:
+1. Run `make import-dump db=<database_user>` (needs to be the same value you set for `DATABASE_USER`). This may take a while depending on the size of the dump. Don't panic if this step fails :) and consult the [Troubleshooting wiki](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Troubleshooting-Dev-Environment). Check the output carefully. If it looks like there are errors, do not skip to the next step, check the wiki and ask Mikey if you don't find solutions in there. Successful output here might look like:
 
     ```
     jonf@jonfhome:~/git/SidewalkWebpage$ make import-dump db=sidewalk_teaneck
@@ -158,11 +158,11 @@ INFO  p.c.s.PekkoHttpServer - Listening for HTTP on /[0:0:0:0:0:0:0:0]:9000
 ```
 
 ### Setting up another city
-1. Acquire another database dump, put it in the `db/` directory, and rename it to "\<database_user\>-dump", using the appropriate database user from [this table](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Docker-Troubleshooting#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env).
+1. Acquire another database dump, put it in the `db/` directory, and rename it to "\<database_user\>-dump", using the appropriate database user from [this table](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Troubleshooting-Dev-Environment#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env).
 1. If your new database dump was created at a later date than the ones you've already imported, you'll need to rerun `make import-users` with a new `sidewalk_users-dump` file. Ask Mikey if you're not sure! You can see the dates the dumps were created in their original filenames.
 1. Run `make import-dump db=<db_user>` (using the name from the step 1) from the root project directory outside the Docker shell.
 1. Update the `DATABASE_USER` variable in the `docker-compose.yml` to the same name.
-1. Modify the `SIDEWALK_CITY_ID` line in `docker-compose.yml` to use the appropriate ID from [this table](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Docker-Troubleshooting#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env).
+1. Modify the `SIDEWALK_CITY_ID` line in `docker-compose.yml` to use the appropriate ID from [this table](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Troubleshooting-Dev-Environment#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env).
 1. Rerun `make dev`.
 1. To switch back and forth between databases going forward, you will need to close the Docker shell (if you ran `make dev`, that just means running `exit` in that terminal), update the `DATABASE_USER` and `SIDEWALK_CITY_ID`, and rerun `make dev`.
 

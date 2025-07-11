@@ -203,7 +203,7 @@ I've written a handy script to do this! Simply run `make fill-new-schema`. It wi
 * Finally you'll then want to fill in any remaining params in the `config` table.
     * `update-offset-hours` can be set to any integer, we just use it to spread out work on the server.
     * All of the API page params will need to be filled in at some point. If you have time now, you can do some auditing in an area, manually run clustering, then center all the APIs over the data you just collected so that there is something to show. If in a hurry, add a to-do item to fix these later once others have collected more data.
-* Now is probably a good time to add the configs for the new city to the [Docker Setup & Troubleshooting](Docker-Troubleshooting) wiki page.
+* Now is probably a good time to add the configs for the new city to the [Troubleshooting](Troubleshooting-Dev-Environment) wiki page.
 
 
 ## Get a server set up with this database
