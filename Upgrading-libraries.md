@@ -63,39 +63,78 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
     - Changelog: https://github.com/geotools/geotools/releases
 
 ## JavaScript
-- js-cookie
-    - download: https://unpkg.com/js-cookie
-    - changelog: https://github.com/js-cookie/js-cookie/releases
-- async-lock (if we download a new one, prob need to remove the module.export line at the end)
-    - download: https://cdn.jsdelivr.net/npm/async-lock@1.4.1/lib/index.min.js
-    - version list: https://github.com/rogierschouten/async-lock/releases
-- betterknown
-    - download: https://unpkg.com/betterknown
-    - version list: https://www.npmjs.com/package/betterknown?activeTab=versions
-- turf.js
-    - download (change version number in URL): https://unpkg.com/@turf/turf@7.1.0/turf.min.js
-    - changelog: https://github.com/Turfjs/turf/releases
-- moment.js
-    - download main file: https://momentjs.com/
-    - download individual language files: https://github.com/moment/moment/tree/develop/locale
-    - changelog: https://github.com/moment/moment/blob/develop/CHANGELOG.md
-- i18next
-    - download: https://unpkg.com/i18next/dist/umd/i18next.min.js
-    - changelog: https://github.com/i18next/i18next/blob/master/CHANGELOG.md
-- i18nextXHRBackend
-    - download for minified file is linked on this page: https://github.com/i18next/i18next-http-backend
-    - changelog: https://github.com/i18next/i18next-http-backend/blob/master/CHANGELOG.md
-- mapbox-gl js & css
-    - download most recent using script tags here: https://docs.mapbox.com/mapbox-gl-js/guides/install/
-    - changelog: https://github.com/mapbox/mapbox-gl-js/blob/main/CHANGELOG.md
-- mapbox-gl-language
-    - download latest: https://unpkg.com/@mapbox/mapbox-gl-language
-    - changelog: https://github.com/mapbox/mapbox-gl-language/releases
-- mapbox-search-js
-    - download for minified file is linked on this page: https://docs.mapbox.com/mapbox-search-js/guides/install/
-    - changelog: https://docs.mapbox.com/mapbox-search-js/guides/changelog/
-- bootstrap-datepicker
-    - download: https://unpkg.com/bootstrap-datepicker@1.9.0/dist/js/bootstrap-datepicker.min.js
-    - download css: https://unpkg.com/bootstrap-datepicker@1.9.0/dist/css/bootstrap-datepicker.min.css
-    - changelog: https://github.com/uxsolutions/bootstrap-datepicker/blob/master/CHANGELOG.md
-    - There are also language-specific files that we haven't bothered with yet since it's only on admin pages right now.
+In almost all cases, we're downloading libraries and providing them directly ourselves, rather than using a CDN. We do this because providing them ourselves will generally be faster than using a CDN; it also give us a bit more control and clarity on what we're using.
+
+Below, I've added links to changelogs where we should be able to see whether a new version is available, along with a link to a download page (or an example link to download directly from a URL, where we'd need to tweak the URL with the correct version number). Aim to download minified files (.min.js) to improve download times.
+
+To upgrade the library, you should download the new version, and add the file to `public/javascripts/lib/`, rename it to include the version number for clarity, update the file name throughout the code to use the new version number, and finally delete the version.
+
+- async-lock: 1.4.1
+    - Note: if we download a new one, prob need to remove the module.export line at the end
+    - Download: https://cdn.jsdelivr.net/npm/async-lock@1.4.1/lib/index.min.js
+    - Version list: https://github.com/rogierschouten/async-lock/releases
+- backbone: 1.6.1
+    - Changelog: https://backbonejs.org/#changelog
+    - Download: https://github.com/jashkenas/backbone/blob/master/backbone-min.js
+    - Check version: `Backbone.VERSION`
+- betterknown: 1.0.5
+    - Download: https://unpkg.com/betterknown
+    - Version list: https://www.npmjs.com/package/betterknown?activeTab=versions
+    - Changelog: I've found no changelog anywhere
+- bootstrap: 3.3.5
+    - Note: Upgrading to a newer version of bootstrap would be a huge undertaking, so it's been put off for now. Though I'm sure that we could upgrade from 3.3.5 to 3.4.1!
+- bootstrap-datepicker: 1.9.0
+    - Download JS: https://unpkg.com/bootstrap-datepicker@1.9.0/dist/js/bootstrap-datepicker.min.js
+    - Download CSS: https://unpkg.com/bootstrap-datepicker@1.9.0/dist/css/bootstrap-datepicker.min.css
+    - Changelog: https://github.com/uxsolutions/bootstrap-datepicker/blob/master/CHANGELOG.md
+    - Note: There are also language-specific files that we haven't bothered with yet since it's only on admin pages right now.
+- bowser: 1.9.4
+    - Note: We're at least one major release behind here. Their Github page says "Version 2.0 has drastically changed the API", so I punted on making the upgrade. It would be a good idea to upgrade though, as we use this library to determine what type of browser the user is using; being many years out of date here likely causes problems!
+    - Releases: https://www.npmjs.com/package/bowser/v/1.9.4?activeTab=versions
+    - Changelog: https://github.com/bowser-js/bowser/releases
+- chart.js: 4.5.0
+    - Changelog: https://github.com/chartjs/Chart.js/releases
+    - Download: https://unpkg.com/chart.js
+    - Check version: `Chart.version`
+- countUp.js: 1.9.3
+    - I think that there might be a couple of libraries that have this name? I think that we only use it to animate the counting up of stats on the landing page. It's not heavily used, so I haven't put effort into upgrading it.
+- d3: 3.5.6
+    - Note: We are at least 4 major versions behind at this point... It's a big library that I haven't put the time into upgrading.
+    - Versions: https://www.npmjs.com/package/d3?activeTab=versions
+    - Changelog: https://github.com/d3/d3/releases
+- dataTable.bootstrap / jquery.dataTables
+    - TODO: We need to figure out what's going on with these libraries and their relationships to jquery and bootstrap.
+- i18next: 23.16.8
+    - Note: Upgrading to v24+ involves some breaking changes that I haven't tested out yet. The changelog linked below links to a migration guide that we can work through. In the meantime, it's worth updating the minor versions as they come out.
+    - Download: https://unpkg.com/i18next/dist/umd/i18next.min.js
+    - Changelog: https://github.com/i18next/i18next/blob/master/CHANGELOG.md
+- i18nextXHRBackend: 3.0.2
+    - Download for minified file is linked on this page: https://github.com/i18next/i18next-http-backend
+    - Changelog: https://github.com/i18next/i18next-http-backend/blob/master/CHANGELOG.md
+- jquery.magnific-popup
+    - Not sure what's going on with this library at all. Probably need to figure out our jquery situation first.
+- js-cookie: 3.0.5
+    - Download: https://unpkg.com/js-cookie
+    - Changelog: https://github.com/js-cookie/js-cookie/releases
+- kinetic: 4.4.3
+    - I think that we just use this for the hand animation in the Explore page's tutorial? According to [the Github](https://github.com/ericdrowell/KineticJS), it's no longer being maintained. Looks like we could upgrade it to 5.1.0 at some point and call it a day.
+- mapbox-gl js & css: 3.13.0
+    - Download most recent using script tags here: https://docs.mapbox.com/mapbox-gl-js/guides/install/
+    - Changelog: https://github.com/mapbox/mapbox-gl-js/blob/main/CHANGELOG.md
+    - Check version: `mapboxgl.version`
+- mapbox-gl-language: 1.0.1
+    - Download latest: https://unpkg.com/@mapbox/mapbox-gl-language
+    - Changelog: https://github.com/mapbox/mapbox-gl-language/releases
+- mapbox-search-js: 1.0.0
+    - Download for minified file is linked on this page: https://docs.mapbox.com/mapbox-search-js/guides/install/
+    - Changelog: https://docs.mapbox.com/mapbox-search-js/guides/changelog/
+- turf.js: 7.2.0
+    - Download (change version number in URL): https://unpkg.com/@turf/turf@7.1.0/turf.min.js
+    - Changelog: https://github.com/Turfjs/turf/releases
+- underscore: 1.10.2
+    - I _think_ that I tried upgrading versions, and it broke something. iirc, I determined that we use this library enough for it to be worthwhile to work through the upgrades. But I didn't document it at the time, so I could be wrong!
+    - Changelog: https://underscorejs.org/#changelog
+- moment.js: 2.30.1
+    - Download main file: https://momentjs.com/
+    - Download individual language files: https://github.com/moment/moment/tree/develop/locale
+    - Changelog: https://github.com/moment/moment/blob/develop/CHANGELOG.md
