@@ -12,6 +12,7 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
 - sbt: 1.11.3
     - Note: You may need to update the Play Framework at the same time as sbt for major updates.
     - Releases: https://github.com/sbt/sbt/releases
+    - How to update: Set the version in project/build.properties. The new version will be downloaded and used automatically when you next run `npm start`
 - Play Framework: 3.0.8
     - Check if there's a new release: https://www.playframework.com/changelog
     - How to update
