@@ -27,8 +27,9 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
     - Changelog: https://github.com/playframework/play-silhouette/releases
     - Knowing which version to use: https://github.com/playframework/play-silhouette?tab=readme-ov-file#version-compatibility-matrix
 - scala-guice: 6.0.0
-    - TODO
+    - Note: Versions 6.0.0 and 7.0.0 are identical, except that [the javax namespace is changed to jakarta](https://github.com/google/guice/wiki/Guice700#jee-jakarta-transition). It seems as though Play has not made this transition themselves yet (as of Play 3.0.8). So even if we change the namespace in all of our code, we end up with errors from core Play functionality. So we need to stick with version 6 until Play makes this change. So it's worth keeping an eye on the [Play Framework changelog](https://www.playframework.com/changelog) to see if this is updated in the future.
     - Releases: https://mvnrepository.com/artifact/net.codingwell/scala-guice
+    - Changelog: https://github.com/codingwell/scala-guice/blob/develop/CHANGELOG.md
 - ficus: 1.5.2
     - Releases: https://mvnrepository.com/artifact/com.iheart/ficus
 - postgresql (the driver in build.sbt): 42.7.7
