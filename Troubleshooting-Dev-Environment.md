@@ -126,6 +126,12 @@ make: *** [docker-up-db] Error 1
 
 # Other development troubleshooting
 
+### value transactionally is not a member of slick.dbio.DBIOAction[Seq[Int],slick.dbio.NoStream,slick.dbio.Effect.All]
+If you see something like this, the first thing to check is if you added the this import statement:
+```
+import models.utils.MyPostgresProfile.api._
+```
+
 ### type mismatch ... NoStream,Nothing ... NoStream/E2
 Sometimes you'll see an error like the one above while writing somewhat complex queries using the Slick library. I've often found that the error message is somewhat misleading, and there are two different things that have helped before:
 1. Wrapping all your queries in `.transactionally`
