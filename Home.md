@@ -1,6 +1,8 @@
 <img src="https://github.com/ProjectSidewalk/SidewalkWebpage/assets/1621749/0e838038-14fe-48cf-a849-1025e688ae68" width="200">
 
-Welcome to Project Sidewalk! Project Sidewalk is an open source project aimed at mapping and assessing every sidewalk in the world using remote crowdsourcing, artificial intelligence, and online satellite & streetscape imagery. 
+Welcome to the Project Sidewalk wiki! Here, we share guides, training examples, and considerations for bringing Project Sidewalk to your city!
+
+Project Sidewalk is an open source project aimed at mapping and assessing every sidewalk in the world using remote crowdsourcing, artificial intelligence, and online satellite & streetscape imagery. 
 
 We are now in **35+ cities across 8 countries** including the US, Canada, Mexico, Ecuador, Netherlands, Switzerland, and New Zealand (with more to come) and **natively translated into five languages**, including English, Spanish, German, Mandarin, and Dutch. Our online users have collected over **1.9 million data points**.
 
