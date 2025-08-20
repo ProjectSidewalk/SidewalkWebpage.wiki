@@ -201,8 +201,7 @@ I've written a handy script to do this! Simply run `make fill-new-schema`. It wi
 * Once you've made the changes above, you can visit the audit page and test to make sure the entire site works.
 * Try to audit the tutorial street by going to /audit/street/\<tutorial-street-id\>. This is just to avoid end users having the DC tutorial street pop up for them.
 * Finally you'll then want to fill in any remaining params in the `config` table.
-    * `update-offset-hours` can be set to any integer, we just use it to spread out work on the server.
-    * All of the API page params will need to be filled in at some point. If you have time now, you can do some auditing in an area, manually run clustering, then center all the APIs over the data you just collected so that there is something to show. If in a hurry, add a to-do item to fix these later once others have collected more data.
+    * `update-offset-hours` can be set to any integer, we just use it to spread out work on the server. I have a spreadsheet that I'm using to organize this [here](https://docs.google.com/spreadsheets/d/1l1S14m35sQADGKhF5lLUJIOPQ2zZkBHO3_-n0k0mj5w/edit?gid=610993286#gid=610993286).
 * Now is probably a good time to add the configs for the new city to the [Troubleshooting](Troubleshooting-Dev-Environment) wiki page.
 
 
