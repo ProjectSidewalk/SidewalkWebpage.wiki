@@ -49,6 +49,7 @@ You can always ask questions in Slack #interns. We are here to help!
 | niagara-falls-nj | sidewalk_niagara_falls |
 | chandigarh-india | sidewalk_chandigarh |
 | vancouver-wa | sidewalk_vancouver |
+| rancagua-chile | sidewalk_rancagua |
 
 ### could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
