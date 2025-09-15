@@ -9,12 +9,12 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
     - Note: For now, we're using Scala 2.13. There is [an open ticket](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/3936) for upgrading to Scala 3, as that's a major lift and we're not sure if all the libraries we use support it yet.
     - Releases: https://www.scala-lang.org/download/all.html
     - How to update: edit the `scalaVersion` line in the build.sbt
-- sbt: 1.11.3
+- sbt: 1.11.6
     - Note: You may need to update the Play Framework at the same time as sbt for major updates.
     - Releases: https://github.com/sbt/sbt/releases
     - How to update: Set the version in project/build.properties. The new version will be downloaded and used automatically when you next run `npm start`
-- Play Framework: 3.0.8
-    - Check if there's a new release: https://www.playframework.com/changelog
+- Play Framework: 3.0.9
+    - Check if there's a new release: https://github.com/playframework/playframework/releases
     - How to update
         1. Change the version number in plugins.sbt
         1. Change the version number in build.sbt for the plugins provided by play that have the same versioning scheme
@@ -118,21 +118,21 @@ To upgrade the library, you should download the new version, and add the file to
     - Changelog: https://github.com/js-cookie/js-cookie/releases
 - kinetic: 4.4.3
     - I think that we just use this for the hand animation in the Explore page's tutorial? According to [the Github](https://github.com/ericdrowell/KineticJS), it's no longer being maintained. Looks like we could upgrade it to 5.1.0 at some point and call it a day.
-- mapbox-gl js & css: 3.13.0
+- mapbox-gl js & css: 3.15.0
     - Download most recent using script tags here: https://docs.mapbox.com/mapbox-gl-js/guides/install/
     - Changelog: https://github.com/mapbox/mapbox-gl-js/blob/main/CHANGELOG.md
     - Check version: `mapboxgl.version`
 - mapbox-gl-language: 1.0.1
     - Download latest: https://unpkg.com/@mapbox/mapbox-gl-language
     - Changelog: https://github.com/mapbox/mapbox-gl-language/releases
-- mapbox-search-js: 1.0.0
+- mapbox-search-js: 1.3.0
     - Download for minified file is linked on this page: https://docs.mapbox.com/mapbox-search-js/guides/install/
     - Changelog: https://docs.mapbox.com/mapbox-search-js/guides/changelog/
 - turf.js: 7.2.0
     - Download (change version number in URL): https://unpkg.com/@turf/turf@7.1.0/turf.min.js
     - Changelog: https://github.com/Turfjs/turf/releases
 - underscore: 1.10.2
-    - I _think_ that I tried upgrading versions, and it broke something. iirc, I determined that we use this library enough for it to be worthwhile to work through the upgrades. But I didn't document it at the time, so I could be wrong!
+    - I _think_ that I tried upgrading versions, and it broke something. iirc, I determined that we don't use this library enough for it to be worthwhile to work through the upgrades. But I didn't document it at the time, so I could be wrong!
     - Changelog: https://underscorejs.org/#changelog
 - moment.js: 2.30.1
     - Download main file: https://momentjs.com/
