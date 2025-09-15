@@ -15,7 +15,7 @@ For a successful deployment, we have found it best to work closely with strong, 
 - In [Burnaby, British Columbia, Canada](https://burnaby.projectsidewalk.org/), we work with Gerontology Professor Atiya Mahmood at Simon Fraser University along with the city of Burnaby.
 - In [San Pedro Mexico](http://spgg.projectsidewalk.org/), we worked with a Mexico-based NGO called [Liga Peatonal](https://ligapeatonal.org/) and the local government
 - In [Amsterdam](http://amsterdam.projectsidewalk.org/), we worked with the local government and the disability rights organization [World Enabled](https://worldenabled.org/)
-- In [Oradell, New Jersey](http://oradell.projectsidewalk.org/), we worked with local Girl Scout troops, the local MS society, and the local hospital and medical school ([Hackensack University Medical Center](https://www.hackensackmeridianhealth.org/en/locations/hackensack-university-medical-center)).
+- In [Oradell, New Jersey](http://oradell.projectsidewalk.org/), we worked with local Girl Scout troops, the local MS society, and the local hospital and medical school ([Hackensack University Medical Center](https://www.hackensackmeridianhealth.org/en/locations/hackensack-university-medical-center)). Read more about how we [worked with the local Girl Scouts and community here](https://makeabilitylab.cs.washington.edu/media/publications/Li_INeverRealizedSidewalksWereABigDealACaseStudyOfACommunityDrivenSidewalkAuditUsingProjectSidewalk_CHI2024.pdf).
 - In [Taipei, Taiwan](http://taipei.projectsidewalk.org/), we worked with a local pedestrian rights group called People Nudge
 
 ## Mapathon Training Materials
