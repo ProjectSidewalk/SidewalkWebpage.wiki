@@ -4,7 +4,7 @@ Welcome to the Project Sidewalk wiki! Here, we share guides, training examples, 
 
 Project Sidewalk is an open source project aimed at mapping and assessing every sidewalk in the world using remote crowdsourcing, artificial intelligence, and online satellite & streetscape imagery. 
 
-We are now in **40 cities across 10 countries** including the US, Canada, Chile, India, Mexico, Ecuador, Netherlands, Switzerland, and New Zealand (with more to come) and **natively translated into five languages**, including English, Spanish, German, Mandarin, and Dutch. Our online users have collected over **1.9 million data points**.
+We are now in **40 cities across 10 countries** including the US, Canada, Chile, India, Mexico, Ecuador, Netherlands, Switzerland, and New Zealand (with more to come) and **natively translated into five languages**, including English, Spanish, German, Mandarin, and Dutch. Our online users have collected over **2.3 million data points**.
 
 ## Partners
 Are you interested in deploying Project Sidewalk into your city? Please begin by reading [Considerations when Preparing for and Deploying to New Cities](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Considerations-when-Preparing-for-and-Deploying-to-New-Cities). You can see a [live dashboard of Project Sidewalk deployments here](https://sidewalk-chicago.cs.washington.edu/cities).
