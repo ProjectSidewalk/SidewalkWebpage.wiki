@@ -22,17 +22,19 @@
 
 [Developing With IntelliJ IDEA](Developing-with-IntelliJ-IDEA)
 
+[Description of Logged Events](Descriptions-of-Logged-Events)
+
+[Revealing/Hiding Regions](Revealing-hiding-regions)
+
+[Upgrading libraries](Upgrading-libraries)
+
+[Adding New Road Geometries](Adding-New-Road-Geometries-to-a-Database)
+
 [Adding a New Language](Adding-a-New-Language)
 
 [Creating a New Database](Creating-database-for-a-new-city)
 
-[Revealing/Hiding Regions](Revealing-hiding-regions)
-
-[Adding New Road Geometries](Adding-New-Road-Geometries-to-a-Database)
-
 [Deploying to the Server](Deploying-code-to-the-server)
-
-[Description of Logged Events](Descriptions-of-Logged-Events)
 
 [Editing the Tutorial](Editing-the-Tutorial)
 
