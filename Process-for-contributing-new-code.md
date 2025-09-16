@@ -3,19 +3,16 @@ Here's an overview of the process we follow to contribute new code to the [sidew
 $ git checkout develop                                            // always make sure to branch off of develop
 $ git pull                                                        // make sure you have the most recent code from the repo
 $ git checkout -b <branch-name>                                   // see branch naming convention section below
-$ git push origin <branch-name>                                   // push your branch to Github for the first time
-$ git branch --set-upstream-to=origin/<branch-name> <branch-name> // connect local branch to the one on Github
+$ git push --set-upstream origin <branch-name>                    // push your branch to Github for the first time
 $                                                                 // write some code
 $ git status                                                      // see what you changed; ignore changes to docker-compose.yml and .ivy2/ files
 $ git diff <filename>                                             // use on each file you edit to ensure you don't commit something accidentally
 $ git add <filename>                                              // if the changes look good, git add "stages" the file for commit
 $ git commit -m "descriptive message"                             // commit the changes to the files you staged to your local branch
-$ git push origin <new-branch-name>                               // push your changes to Github!
+$ git push                                                        // push your changes to Github!
 ```
 
-One problem that it may be worth mentioning at the top here: When you're ready to commit changes to your code, do not commit everything at once with `git commit .` or `git commit -a`. Use `git status` to see which files have been edited, then use `git diff <path-to-file>` to make sure that the only changes there are changes you intended to make. Then you can use `git add <path-to-file>` to add that file for committing.
-
-This is particularly important because you do _not_ want to commit your local changes to the `docker-compose.yml`, since that will post our API keys publicly, which means that we will need to regenerate the API key and everyone on the team will need to update their keys. When you run `git status` you will also often see files in the `.ivy2/cache` directory that have edits. You never want to commit those files (and the edits are usually just timestamps automatically being changed). It isn't dangerous to edit them, it just clogs up the git history :)
+One problem that it may be worth mentioning at the top here: When you're ready to commit changes to your code, do not commit everything at once with `git commit .` or `git commit -a`. Use `git status` to see which files have been edited, then use `git diff <path-to-file>` on each file to make sure that the only changes there are changes you intended to make. Then you can use `git add <path-to-file>` to add that file for committing. This helps to avoid a common issue of committing code that you had just added for testing purposes.
 
 In addition, before creating a PR (as well as before you ask for another review after making changes to a PR), pull the most recent changes from the develop branch into your branch using `git pull origin develop`. You should then test again using this most recent code from the develop branch to make sure that your changes still work!
 
