@@ -128,6 +128,9 @@ To upgrade the library, you should download the new version, and add the file to
 - mapbox-search-js: 1.3.0
     - Download for minified file is linked on this page: https://docs.mapbox.com/mapbox-search-js/guides/install/
     - Changelog: https://docs.mapbox.com/mapbox-search-js/guides/changelog/
+- proj4js: 2.19.10
+    - Download: https://cdnjs.com/libraries/proj4js
+    - Changelog: https://github.com/proj4js/proj4js/releases
 - turf.js: 7.2.0
     - Download (change version number in URL): https://unpkg.com/@turf/turf@7.1.0/turf.min.js
     - Changelog: https://github.com/Turfjs/turf/releases
