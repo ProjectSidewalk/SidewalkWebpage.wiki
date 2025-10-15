@@ -5,11 +5,11 @@ When updating, please update the version numbers that we're using below. This ma
 ## Scala
 After making any changes, you'll want to rerun `npm start` to trigger the new versions to download.
 
-- Scala: 2.13.16
+- Scala: 2.13.17
     - Note: For now, we're using Scala 2.13. There is [an open ticket](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/3936) for upgrading to Scala 3, as that's a major lift and we're not sure if all the libraries we use support it yet.
     - Releases: https://www.scala-lang.org/download/all.html
     - How to update: edit the `scalaVersion` line in the build.sbt
-- sbt: 1.11.6
+- sbt: 1.11.7
     - Note: You may need to update the Play Framework at the same time as sbt for major updates.
     - Releases: https://github.com/sbt/sbt/releases
     - How to update: Set the version in project/build.properties. The new version will be downloaded and used automatically when you next run `npm start`
@@ -21,7 +21,7 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
 - play-mailer/play-mailer-guice: 10.1.0
     - Releases: https://mvnrepository.com/artifact/org.playframework/play-mailer
     - Knowing which version to use: https://github.com/playframework/play-mailer?tab=readme-ov-file#versioning
-- play-json: 3.0.5
+- play-json: 3.0.6
     - Releases: https://github.com/playframework/play-json/releases
 - play-silhouette (and associated plugins): 10.0.3
     - Releases: https://mvnrepository.com/artifact/org.playframework.silhouette/play-silhouette
@@ -33,7 +33,7 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
     - Changelog: https://github.com/codingwell/scala-guice/blob/develop/CHANGELOG.md
 - ficus: 1.5.2
     - Releases: https://mvnrepository.com/artifact/com.iheart/ficus
-- postgresql (the driver in build.sbt): 42.7.7
+- postgresql (the driver in build.sbt): 42.7.8
     - Releases: https://mvnrepository.com/artifact/org.postgresql/postgresql
     - Changelog: https://jdbc.postgresql.org/
 - play-slick/play-slick-evolutions: 6.2.0
@@ -92,7 +92,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Note: We're at least one major release behind here. Their Github page says "Version 2.0 has drastically changed the API", so I punted on making the upgrade. It would be a good idea to upgrade though, as we use this library to determine what type of browser the user is using; being many years out of date here likely causes problems!
     - Releases: https://www.npmjs.com/package/bowser/v/1.9.4?activeTab=versions
     - Changelog: https://github.com/bowser-js/bowser/releases
-- chart.js: 4.5.0
+- chart.js: 4.5.1
     - Changelog: https://github.com/chartjs/Chart.js/releases
     - Download: https://unpkg.com/chart.js
     - Check version: `Chart.version`
@@ -125,7 +125,7 @@ To upgrade the library, you should download the new version, and add the file to
 - mapbox-gl-language: 1.0.1
     - Download latest: https://unpkg.com/@mapbox/mapbox-gl-language
     - Changelog: https://github.com/mapbox/mapbox-gl-language/releases
-- mapbox-search-js: 1.3.0
+- mapbox-search-js: 1.4.0
     - Download for minified file is linked on this page: https://docs.mapbox.com/mapbox-search-js/guides/install/
     - Changelog: https://docs.mapbox.com/mapbox-search-js/guides/changelog/
 - proj4js: 2.19.10
