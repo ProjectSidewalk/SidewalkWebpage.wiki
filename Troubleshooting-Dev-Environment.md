@@ -50,6 +50,7 @@ You can always ask questions in Slack #interns. We are here to help!
 | chandigarh-india | sidewalk_chandigarh |
 | vancouver-wa | sidewalk_vancouver |
 | rancagua-chile | sidewalk_rancagua |
+| santiago-chile | sidewalk_santiago |
 
 ### could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
