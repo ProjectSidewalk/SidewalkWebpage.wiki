@@ -161,8 +161,8 @@ INFO  p.c.s.PekkoHttpServer - Listening for HTTP on /[0:0:0:0:0:0:0:0]:9000
 1. Acquire another database dump, put it in the `db/` directory, and rename it to "\<database_user\>-dump", using the appropriate database user from [this table](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Troubleshooting-Dev-Environment#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env).
 1. If your new database dump was created at a later date than the ones you've already imported, you'll need to rerun `make import-users` with a new `sidewalk_users-dump` file. Ask Mikey if you're not sure! You can see the dates the dumps were created in their original filenames.
 1. Run `make import-dump db=<db_user>` (using the name from the step 1) from the root project directory outside the Docker shell.
-1. Update the `DATABASE_USER` variable in the `docker-compose.yml` to the same name.
-1. Modify the `SIDEWALK_CITY_ID` line in `docker-compose.yml` to use the appropriate ID from [this table](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Troubleshooting-Dev-Environment#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env).
+1. Update the `DATABASE_USER` variable in the `docker-compose.override.yml` to the same name.
+1. Modify the `SIDEWALK_CITY_ID` line in `docker-compose.override.yml` to use the appropriate ID from [this table](https://github.com/ProjectSidewalk/SidewalkWebpage/wiki/Troubleshooting-Dev-Environment#first-heres-a-table-that-youll-reference-when-setting-up-your-dev-env).
 1. Rerun `make dev`.
 1. To switch back and forth between databases going forward, you will need to close the Docker shell (if you ran `make dev`, that just means running `exit` in that terminal), update the `DATABASE_USER` and `SIDEWALK_CITY_ID`, and rerun `make dev`.
 
