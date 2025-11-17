@@ -77,10 +77,10 @@ To upgrade the library, you should download the new version, and add the file to
     - Changelog: https://backbonejs.org/#changelog
     - Download: https://github.com/jashkenas/backbone/blob/master/backbone-min.js
     - Check version: `Backbone.VERSION`
-- betterknown: 1.0.5
+- betterknown: 1.1.1
     - Download: https://unpkg.com/betterknown
     - Version list: https://www.npmjs.com/package/betterknown?activeTab=versions
-    - Changelog: I've found no changelog anywhere
+    - Changelog: https://github.com/placemark/betterknown/releases
 - bootstrap: 3.3.5
     - Note: Upgrading to a newer version of bootstrap would be a huge undertaking, so it's been put off for now. Though I'm sure that we could upgrade from 3.3.5 to 3.4.1!
 - bootstrap-datepicker: 1.9.0
@@ -118,14 +118,14 @@ To upgrade the library, you should download the new version, and add the file to
     - Changelog: https://github.com/js-cookie/js-cookie/releases
 - kinetic: 4.4.3
     - I think that we just use this for the hand animation in the Explore page's tutorial? According to [the Github](https://github.com/ericdrowell/KineticJS), it's no longer being maintained. Looks like we could upgrade it to 5.1.0 at some point and call it a day.
-- mapbox-gl js & css: 3.15.0
+- mapbox-gl js & css: 3.16.0
     - Download most recent using script tags here: https://docs.mapbox.com/mapbox-gl-js/guides/install/
     - Changelog: https://github.com/mapbox/mapbox-gl-js/blob/main/CHANGELOG.md
     - Check version: `mapboxgl.version`
 - mapbox-gl-language: 1.0.1
     - Download latest: https://unpkg.com/@mapbox/mapbox-gl-language
     - Changelog: https://github.com/mapbox/mapbox-gl-language/releases
-- mapbox-search-js: 1.4.0
+- mapbox-search-js: 1.5.0
     - Download for minified file is linked on this page: https://docs.mapbox.com/mapbox-search-js/guides/install/
     - Changelog: https://docs.mapbox.com/mapbox-search-js/guides/changelog/
 - mapillary: 4.1.2
@@ -134,7 +134,7 @@ To upgrade the library, you should download the new version, and add the file to
 - proj4js: 2.19.10
     - Download: https://cdnjs.com/libraries/proj4js
     - Changelog: https://github.com/proj4js/proj4js/releases
-- turf.js: 7.2.0
+- turf.js: 7.3.0
     - Download (change version number in URL): https://unpkg.com/@turf/turf@7.1.0/turf.min.js
     - Changelog: https://github.com/Turfjs/turf/releases
 - underscore: 1.10.2
