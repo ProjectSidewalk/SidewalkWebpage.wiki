@@ -51,6 +51,8 @@ You can always ask questions in Slack #interns. We are here to help!
 | vancouver-wa | sidewalk_vancouver |
 | rancagua-chile | sidewalk_rancagua |
 | santiago-chile | sidewalk_santiago |
+| tucson-az | sidewalk_tucson |
+| paterson-nj | sidewalk_paterson |
 
 ### could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
