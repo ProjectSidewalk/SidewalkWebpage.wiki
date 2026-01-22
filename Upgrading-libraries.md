@@ -111,6 +111,9 @@ To upgrade the library, you should download the new version, and add the file to
 - i18nextXHRBackend: 3.0.2
     - Download for minified file is linked on this page: https://github.com/i18next/i18next-http-backend
     - Changelog: https://github.com/i18next/i18next-http-backend/blob/master/CHANGELOG.md
+- infra3dapi: 1.7.0
+    - Download https://cdn.jsdelivr.net/npm/@inovitas/infra3dapi@1.7.0/infra3dapi.js
+    - Changelog: https://developers.infra3d.com/javascript-api/reference/index.html#md:changelog
 - jquery.magnific-popup
     - Not sure what's going on with this library at all. Probably need to figure out our jquery situation first.
 - js-cookie: 3.0.5
