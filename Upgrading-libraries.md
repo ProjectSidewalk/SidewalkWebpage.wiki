@@ -134,16 +134,20 @@ To upgrade the library, you should download the new version, and add the file to
 - mapillary: 4.1.2
     - Download links here: https://mapillary.github.io/mapillary-js/docs/intro/try/#using-a-cdn
     - Changelog: https://github.com/mapillary/mapillary-js/releases
+- moment.js: 2.30.1
+    - Download main file: https://momentjs.com/
+    - Download individual language files: https://github.com/moment/moment/tree/develop/locale
+    - Changelog: https://github.com/moment/moment/blob/develop/CHANGELOG.md
 - proj4js: 2.19.10
     - Download: https://cdnjs.com/libraries/proj4js
     - Changelog: https://github.com/proj4js/proj4js/releases
+- selectize.js: 0.15.2
+    - Download: https://selectize.dev/docs/intro
+    - Changelog: https://github.com/selectize/selectize.js/releases
+    - NOTE: This library is no longer being maintained (last release in 2022). From [this thread](https://github.com/selectize/selectize.js/issues/2205), it's suggested that [tom-select](https://github.com/orchidjs/tom-select), a fork of selectize that is more modern and moves away from jQuery, might be the way to go. And it does seem to be maintained with recent commits as of this writing in early 2026.
 - turf.js: 7.3.0
     - Download (change version number in URL): https://unpkg.com/@turf/turf@7.1.0/turf.min.js
     - Changelog: https://github.com/Turfjs/turf/releases
 - underscore: 1.10.2
     - I _think_ that I tried upgrading versions, and it broke something. iirc, I determined that we don't use this library enough for it to be worthwhile to work through the upgrades. But I didn't document it at the time, so I could be wrong!
     - Changelog: https://underscorejs.org/#changelog
-- moment.js: 2.30.1
-    - Download main file: https://momentjs.com/
-    - Download individual language files: https://github.com/moment/moment/tree/develop/locale
-    - Changelog: https://github.com/moment/moment/blob/develop/CHANGELOG.md
