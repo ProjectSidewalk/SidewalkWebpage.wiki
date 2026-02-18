@@ -23,7 +23,7 @@ For a successful deployment, we have found it best to work closely with strong, 
 ## Mapathon Training Materials
 Project Sidewalk is deployed all over the world. Each sidewalk and city is different and there are different standards and design guidelines for safety and accessibility. Thus, we encourage you to create your own custom training materials, as necessary. You can use our materials as a base and customize them how you like. For example, here are the [training materials created by the City of Amsterdam](https://docs.google.com/presentation/d/1OScoUKN2djjXluDQ1jGECAeZIVB4-NL2Uf2YNwE-ENk/edit#slide=id.gf2a8e4f050_0_0). 
 
-Here are the traing materials we have used successfully in some US-based deployments:
+Here are some of the training materials we have used successfully in some US-based deployments:
 
 * [Project Sidewalk Training Deck](https://docs.google.com/presentation/d/1HR9Msy5DKSzUJUN_32xBFEp_SKufBgVZTVFaF1Rz57o/edit#slide=id.g22641bb5f1d_1_0). An overview of Project Sidewalk with interactive activities (~15 mins)
 * [Project Sidewalk Walla Walla, WA Training Deck](https://docs.google.com/presentation/d/190cM2xN6oIbDSjN7qMBHa8Au-ynaaXv02mRpxdb-DBc/edit#slide=id.p). The training materials for Walla Walla, WA.
