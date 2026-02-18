@@ -5,16 +5,16 @@ When updating, please update the version numbers that we're using below. This ma
 ## Scala
 After making any changes, you'll want to rerun `npm start` to trigger the new versions to download.
 
-- Scala: 2.13.17
+- Scala: 2.13.18
     - Note: For now, we're using Scala 2.13. There is [an open ticket](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/3936) for upgrading to Scala 3, as that's a major lift and we're not sure if all the libraries we use support it yet.
     - Releases: https://www.scala-lang.org/download/all.html
     - How to update: edit the `scalaVersion` line in the build.sbt
     - Changelog: https://github.com/scala/scala/releases
-- sbt: 1.11.7
+- sbt: 1.12.3
     - Note: You may need to update the Play Framework at the same time as sbt for major updates.
     - Releases: https://github.com/sbt/sbt/releases
     - How to update: Set the version in project/build.properties. The new version will be downloaded and used automatically when you next run `npm start`
-- Play Framework: 3.0.9
+- Play Framework: 3.0.10
     - Check if there's a new release: https://github.com/playframework/playframework/releases
     - How to update
         1. Change the version number in plugins.sbt
@@ -24,7 +24,7 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
     - Knowing which version to use: https://github.com/playframework/play-mailer?tab=readme-ov-file#versioning
 - play-json: 3.0.6
     - Releases: https://github.com/playframework/play-json/releases
-- play-silhouette (and associated plugins): 10.0.3
+- play-silhouette (and associated plugins): 10.0.4
     - Releases: https://mvnrepository.com/artifact/org.playframework.silhouette/play-silhouette
     - Changelog: https://github.com/playframework/play-silhouette/releases
     - Knowing which version to use: https://github.com/playframework/play-silhouette?tab=readme-ov-file#version-compatibility-matrix
@@ -34,7 +34,7 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
     - Changelog: https://github.com/codingwell/scala-guice/blob/develop/CHANGELOG.md
 - ficus: 1.5.2
     - Releases: https://mvnrepository.com/artifact/com.iheart/ficus
-- postgresql (the driver in build.sbt): 42.7.8
+- postgresql (the driver in build.sbt): 42.7.10
     - Releases: https://mvnrepository.com/artifact/org.postgresql/postgresql
     - Changelog: https://jdbc.postgresql.org/
 - play-slick/play-slick-evolutions: 6.2.0
@@ -78,7 +78,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Changelog: https://backbonejs.org/#changelog
     - Download: https://github.com/jashkenas/backbone/blob/master/backbone-min.js
     - Check version: `Backbone.VERSION`
-- betterknown: 1.1.1
+- betterknown: 1.2.0
     - Download: https://unpkg.com/betterknown
     - Version list: https://www.npmjs.com/package/betterknown?activeTab=versions
     - Changelog: https://github.com/placemark/betterknown/releases
@@ -113,6 +113,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Download for minified file is linked on this page: https://github.com/i18next/i18next-http-backend
     - Changelog: https://github.com/i18next/i18next-http-backend/blob/master/CHANGELOG.md
 - infra3dapi: 1.7.0
+    - Note: We're actually using a custom made one right now with fixes that we needed. But I expect that these fixes will be brought into the downloadable version soon. Test out panning in a circle to see if it gets jumpy or not.
     - Download https://cdn.jsdelivr.net/npm/@inovitas/infra3dapi@1.7.0/infra3dapi.js
     - Changelog: https://developers.infra3d.com/javascript-api/reference/index.html#md:changelog
 - jquery.magnific-popup
@@ -122,7 +123,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Changelog: https://github.com/js-cookie/js-cookie/releases
 - kinetic: 4.4.3
     - I think that we just use this for the hand animation in the Explore page's tutorial? According to [the Github](https://github.com/ericdrowell/KineticJS), it's no longer being maintained. Looks like we could upgrade it to 5.1.0 at some point and call it a day.
-- mapbox-gl js & css: 3.16.0
+- mapbox-gl js & css: 3.18.1
     - Download most recent using script tags here: https://docs.mapbox.com/mapbox-gl-js/guides/install/
     - Changelog: https://github.com/mapbox/mapbox-gl-js/blob/main/CHANGELOG.md
     - Check version: `mapboxgl.version`
@@ -146,7 +147,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Download: https://selectize.dev/docs/intro
     - Changelog: https://github.com/selectize/selectize.js/releases
     - NOTE: This library is no longer being maintained (last release in 2022). From [this thread](https://github.com/selectize/selectize.js/issues/2205), it's suggested that [tom-select](https://github.com/orchidjs/tom-select), a fork of selectize that is more modern and moves away from jQuery, might be the way to go. And it does seem to be maintained with recent commits as of this writing in early 2026.
-- turf.js: 7.3.0
+- turf.js: 7.3.4
     - Download (change version number in URL): https://unpkg.com/@turf/turf@7.1.0/turf.min.js
     - Changelog: https://github.com/Turfjs/turf/releases
 - underscore: 1.10.2
