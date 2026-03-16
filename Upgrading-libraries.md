@@ -147,6 +147,11 @@ To upgrade the library, you should download the new version, and add the file to
     - Download: https://selectize.dev/docs/intro
     - Changelog: https://github.com/selectize/selectize.js/releases
     - NOTE: This library is no longer being maintained (last release in 2022). From [this thread](https://github.com/selectize/selectize.js/issues/2205), it's suggested that [tom-select](https://github.com/orchidjs/tom-select), a fork of selectize that is more modern and moves away from jQuery, might be the way to go. And it does seem to be maintained with recent commits as of this writing in early 2026.
+- three.js: 0.160.1
+    - Download: https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js
+    - Changelog: https://github.com/mrdoob/three.js/releases
+    - Releases: https://www.npmjs.com/package/three?activeTab=versions
+    - NOTE: We're only using this for calculating camera pitch/roll for Mapillary imagery. Mapillary includes three.js, but it doesn't make it available via `window`. After version 0.160.1, they stopped providing the standalone three.js or three.min.js, and now they want you to use a bundler or other method of importing. Given this, it's not worth upgrading any time soon.
 - turf.js: 7.3.4
     - Download (change version number in URL): https://unpkg.com/@turf/turf@7.1.0/turf.min.js
     - Changelog: https://github.com/Turfjs/turf/releases
