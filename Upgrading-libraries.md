@@ -10,7 +10,7 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
     - Releases: https://www.scala-lang.org/download/all.html
     - How to update: edit the `scalaVersion` line in the build.sbt
     - Changelog: https://github.com/scala/scala/releases
-- sbt: 1.12.3
+- sbt: 1.12.6
     - Note: You may need to update the Play Framework at the same time as sbt for major updates.
     - Releases: https://github.com/sbt/sbt/releases
     - How to update: Set the version in project/build.properties. The new version will be downloaded and used automatically when you next run `npm start`
@@ -123,7 +123,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Changelog: https://github.com/js-cookie/js-cookie/releases
 - kinetic: 4.4.3
     - I think that we just use this for the hand animation in the Explore page's tutorial? According to [the Github](https://github.com/ericdrowell/KineticJS), it's no longer being maintained. Looks like we could upgrade it to 5.1.0 at some point and call it a day.
-- mapbox-gl js & css: 3.18.1
+- mapbox-gl js & css: 3.20.0
     - Download most recent using script tags here: https://docs.mapbox.com/mapbox-gl-js/guides/install/
     - Changelog: https://github.com/mapbox/mapbox-gl-js/blob/main/CHANGELOG.md
     - Check version: `mapboxgl.version`
