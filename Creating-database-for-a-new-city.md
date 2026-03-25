@@ -248,3 +248,4 @@ This is section is only necessary if the goal of setting up this database is to 
 * [Log in](https://uptimerobot.com/login) to Uptime Robot
 * Click "Add New Monitor", choose the HTTP(s) monitor type at a 5 minute interval.
 * Set the URL to use https and set it to the signIn endpoint (e.g., https://sidewalk-pittsburgh-test.cs.washington.edu/signIn).
+* Status pages: https://stats.uptimerobot.com/rTbgtXR7qe, https://stats.uptimerobot.com/dJ6VhYLo4Q
