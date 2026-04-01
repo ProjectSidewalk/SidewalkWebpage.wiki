@@ -5,8 +5,8 @@ To start, we'll show a simple example using the website [kepler.gl](https://kepl
 [[/images/final-kepler-map.png|map visualizing Project Sidewalk data]]
 
 1. Go to the Project Sidewalk API page for the city you want to look at. For example, https://sidewalk-sea.cs.washington.edu/api.
-2. Choose one of the API endpoints we provide and download the data. For this example, we'll use the 'Access Attributes' API endpoint, linked below. Feel free to edit the lat/lng values to cover the area you care about! Your browser may just open up the data in a new tab. Just hit "Ctrl-S" to save the data.
-    >https://sidewalk-sea.cs.washington.edu/v2/access/attributes?lat1=47.615&lng1=-122.307&lat2=47.623&lng2=-122.293
+2. Choose one of the API endpoints we provide and download the data. For this example, we'll use the 'Label Clusters' API endpoint. You can download the full dataset through our API page, but below is an example to download for a smaller part of the city.
+    >https://sidewalk-sea.cs.washington.edu/v3/api/labelClusters?bbox=-122.307,47.615,-122.293,47.623
 3. Head to https://kepler.gl/demo
 4. Start by saving your map so that you don't lose progress if you refresh the page. To save...
     1. In the upper left corner, click on the 'Cloud Storage' icon and then click 'Save'
