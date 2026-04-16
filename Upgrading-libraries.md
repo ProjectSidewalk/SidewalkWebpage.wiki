@@ -10,7 +10,7 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
     - Releases: https://www.scala-lang.org/download/all.html
     - How to update: edit the `scalaVersion` line in the build.sbt
     - Changelog: https://github.com/scala/scala/releases
-- sbt: 1.12.6
+- sbt: 1.12.9
     - Note: You may need to update the Play Framework at the same time as sbt for major updates.
     - Releases: https://github.com/sbt/sbt/releases
     - How to update: Set the version in project/build.properties. The new version will be downloaded and used automatically when you next run `npm start`
@@ -74,10 +74,6 @@ To upgrade the library, you should download the new version, and add the file to
     - Note: if we download a new one, prob need to remove the module.export line at the end
     - Download: https://cdn.jsdelivr.net/npm/async-lock@1.4.1/lib/index.min.js
     - Version list: https://github.com/rogierschouten/async-lock/releases
-- backbone: 1.6.1
-    - Changelog: https://backbonejs.org/#changelog
-    - Download: https://github.com/jashkenas/backbone/blob/master/backbone-min.js
-    - Check version: `Backbone.VERSION`
 - betterknown: 1.2.0
     - Download: https://unpkg.com/betterknown
     - Version list: https://www.npmjs.com/package/betterknown?activeTab=versions
@@ -89,8 +85,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Download CSS: https://unpkg.com/bootstrap-datepicker@1.9.0/dist/css/bootstrap-datepicker.min.css
     - Changelog: https://github.com/uxsolutions/bootstrap-datepicker/blob/master/CHANGELOG.md
     - Note: There are also language-specific files that we haven't bothered with yet since it's only on admin pages right now.
-- bowser: 1.9.4
-    - Note: We're at least one major release behind here. Their Github page says "Version 2.0 has drastically changed the API", so I punted on making the upgrade. It would be a good idea to upgrade though, as we use this library to determine what type of browser the user is using; being many years out of date here likely causes problems!
+- bowser: 2.14.1
     - Releases: https://www.npmjs.com/package/bowser/v/1.9.4?activeTab=versions
     - Changelog: https://github.com/bowser-js/bowser/releases
 - chart.js: 4.5.1
@@ -109,7 +104,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Note: Upgrading to v24+ involves some breaking changes that I haven't tested out yet. The changelog linked below links to a migration guide that we can work through. In the meantime, it's worth updating the minor versions as they come out.
     - Download: https://unpkg.com/i18next/dist/umd/i18next.min.js
     - Changelog: https://github.com/i18next/i18next/blob/master/CHANGELOG.md
-- i18nextXHRBackend: 3.0.2
+- i18nextXHRBackend: 3.0.4
     - Download for minified file is linked on this page: https://github.com/i18next/i18next-http-backend
     - Changelog: https://github.com/i18next/i18next-http-backend/blob/master/CHANGELOG.md
 - infra3dapi: 1.7.0
@@ -123,7 +118,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Changelog: https://github.com/js-cookie/js-cookie/releases
 - kinetic: 4.4.3
     - I think that we just use this for the hand animation in the Explore page's tutorial? According to [the Github](https://github.com/ericdrowell/KineticJS), it's no longer being maintained. Looks like we could upgrade it to 5.1.0 at some point and call it a day.
-- mapbox-gl js & css: 3.20.0
+- mapbox-gl js & css: 3.21.0
     - Download most recent using script tags here: https://docs.mapbox.com/mapbox-gl-js/guides/install/
     - Changelog: https://github.com/mapbox/mapbox-gl-js/blob/main/CHANGELOG.md
     - Check version: `mapboxgl.version`
@@ -155,6 +150,3 @@ To upgrade the library, you should download the new version, and add the file to
 - turf.js: 7.3.4
     - Download (change version number in URL): https://unpkg.com/@turf/turf@7.1.0/turf.min.js
     - Changelog: https://github.com/Turfjs/turf/releases
-- underscore: 1.10.2
-    - I _think_ that I tried upgrading versions, and it broke something. iirc, I determined that we don't use this library enough for it to be worthwhile to work through the upgrades. But I didn't document it at the time, so I could be wrong!
-    - Changelog: https://underscorejs.org/#changelog
