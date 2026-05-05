@@ -55,6 +55,10 @@ You can always ask questions in Slack #interns. We are here to help!
 | paterson-nj | sidewalk_paterson |
 | richmond-va | sidewalk_richmond |
 | fort-wayne-in | sidewalk_fort_wayne |
+| virden-il | sidewalk_virden |
+| gainesville-fl | sidewalk_gainesville |
+| sao-paulo-brazil | sidewalk_sao_paulo |
+| winterthur-infra3d | sidewalk_winterthur_infra3d |
 
 ### could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
