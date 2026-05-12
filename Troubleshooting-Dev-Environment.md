@@ -59,6 +59,7 @@ You can always ask questions in Slack #interns. We are here to help!
 | gainesville-fl | sidewalk_gainesville |
 | sao-paulo-brazil | sidewalk_sao_paulo |
 | winterthur-infra3d | sidewalk_winterthur_infra3d |
+| waltham-ma | sidewalk_waltham |
 
 ### could not execute query: ERROR:  schema "public" already exists
 If you see an error like:
