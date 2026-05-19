@@ -135,6 +135,9 @@ To upgrade the library, you should download the new version, and add the file to
     - Download main file: https://momentjs.com/
     - Download individual language files: https://github.com/moment/moment/tree/develop/locale
     - Changelog: https://github.com/moment/moment/blob/develop/CHANGELOG.md
+- pannellum: 2.5.7
+    - Download: https://pannellum.org/download/
+    - Changelog: https://github.com/mpetroff/pannellum/blob/2.5.7/changelog.md
 - panzoom: 9.4.4
     - Download: https://unpkg.com/panzoom@9.4.4/dist/panzoom.min.js
     - Version list: https://github.com/anvaka/panzoom/tags
