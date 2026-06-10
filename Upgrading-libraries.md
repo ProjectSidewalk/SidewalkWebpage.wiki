@@ -100,6 +100,13 @@ To upgrade the library, you should download the new version, and add the file to
     - Changelog: https://github.com/d3/d3/releases
 - dataTable.bootstrap / jquery.dataTables
     - TODO: We need to figure out what's going on with these libraries and their relationships to jquery and bootstrap.
+- floating-ui: 1.7.6 (floating-ui.dom), 1.7.5 (floating-ui.core)
+    - Note: Start by looking for most recent dom version. Make sure that you pick a core version that satisfies the dependency listed.
+    - Changelog: https://github.com/floating-ui/floating-ui/releases
+    - Versions (dom): https://registry.npmjs.org/@floating-ui/dom/latest
+    - Versions (core): https://registry.npmjs.org/@floating-ui/core/latest
+    - Download (dom): https://cdn.jsdelivr.net/npm/@floating-ui/dom@1.7.6
+    - Download (core): https://cdn.jsdelivr.net/npm/@floating-ui/core@1.7.5
 - i18next: 23.16.8
     - Note: Upgrading to v24+ involves some breaking changes that I haven't tested out yet. The changelog linked below links to a migration guide that we can work through. In the meantime, it's worth updating the minor versions as they come out.
     - Download: https://unpkg.com/i18next/dist/umd/i18next.min.js
