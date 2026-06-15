@@ -52,7 +52,7 @@ After making any changes, you'll want to rerun `npm start` to trigger the new ve
 - scala-parallel-collections: 1.2.0
     - Releases: https://mvnrepository.com/artifact/org.scala-lang.modules/scala-parallel-collections
 - play-bootstrap: 1.6.1-P28-B3
-    - Note: The version number, 1.6.1 is the newest. Looks like there haven't been updates since April, 2020. The P28-B3 at the end of the version number means "Play version 2.8, Bootstrap version 3". We're using Boostrap 3 right now (not Bootstrap 4). And Play 2.8 was the newest version when the most recent version of play-bootstrap was released. The library continues to function despite not being updated in 5+ years. We have very few pages that actually use it (really just our authentication pages). I don't expect this library to be updated again, and we're likely just going to keep using it until it breaks and we're forced to figure something else out!
+    - Note: The version number, 1.6.1 is the newest. Looks like there haven't been updates since April, 2020. The P28-B3 at the end of the version number means "Play version 2.8, Bootstrap version 3". We're using Boostrap 3 right now (not Bootstrap 4). And Play 2.8 was the newest version when the most recent version of play-bootstrap was released. The library continues to function despite not being updated in 5+ years. We have very few pages that actually use it (really just our authentication pages). I don't expect this library to be updated again. We're also trying to move away from Bootstrap, so it would be great to find an alternative.
     - Releases: https://mvnrepository.com/artifact/com.adrianhurt/play-bootstrap
     - Docs: https://playframework.github.io/play-bootstrap/
 - jai_core: 1.1.3
@@ -79,12 +79,13 @@ To upgrade the library, you should download the new version, and add the file to
     - Version list: https://www.npmjs.com/package/betterknown?activeTab=versions
     - Changelog: https://github.com/placemark/betterknown/releases
 - bootstrap: 3.3.5
-    - Note: Upgrading to a newer version of bootstrap would be a huge undertaking, so it's been put off for now. Though I'm sure that we could upgrade from 3.3.5 to 3.4.1!
+    - Note: Upgrading to a newer version of bootstrap would be a huge undertaking, so it's been put off for now. Though we'd rather just remove our dependency on Bootstrap entirely. I've begun the slow transition away from it, but it's also a huge undertaking.
 - bootstrap-datepicker: 1.9.0
     - Download JS: https://unpkg.com/bootstrap-datepicker@1.9.0/dist/js/bootstrap-datepicker.min.js
     - Download CSS: https://unpkg.com/bootstrap-datepicker@1.9.0/dist/css/bootstrap-datepicker.min.css
     - Changelog: https://github.com/uxsolutions/bootstrap-datepicker/blob/master/CHANGELOG.md
     - Note: There are also language-specific files that we haven't bothered with yet since it's only on admin pages right now.
+    - Note: We'd like to remove our dependency on Bootstrap entirely. I've begun the slow transition away from it, but it's a huge undertaking.
 - bowser: 2.14.1
     - Releases: https://www.npmjs.com/package/bowser/v/1.9.4?activeTab=versions
     - Changelog: https://github.com/bowser-js/bowser/releases
@@ -100,6 +101,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Changelog: https://github.com/d3/d3/releases
 - dataTable.bootstrap / jquery.dataTables
     - TODO: We need to figure out what's going on with these libraries and their relationships to jquery and bootstrap.
+    - Note: We'd like to remove our dependency on Bootstrap/jQuery entirely. I've begun the slow transition away from it, but it's a huge undertaking.
 - floating-ui: 1.7.6 (floating-ui.dom), 1.7.5 (floating-ui.core)
     - Note: Start by looking for most recent dom version. Make sure that you pick a core version that satisfies the dependency listed.
     - Changelog: https://github.com/floating-ui/floating-ui/releases
@@ -120,6 +122,7 @@ To upgrade the library, you should download the new version, and add the file to
     - Changelog: https://developers.infra3d.com/javascript-api/reference/index.html#md:changelog
 - jquery.magnific-popup
     - Not sure what's going on with this library at all. Probably need to figure out our jquery situation first.
+    - Note: We'd like to remove our dependency on jQuery entirely. I've begun the slow transition away from it, but it's a huge undertaking.
 - js-cookie: 3.0.5
     - Download: https://unpkg.com/js-cookie
     - Changelog: https://github.com/js-cookie/js-cookie/releases
@@ -155,7 +158,7 @@ To upgrade the library, you should download the new version, and add the file to
 - selectize.js: 0.15.2
     - Download: https://selectize.dev/docs/intro
     - Changelog: https://github.com/selectize/selectize.js/releases
-    - NOTE: This library is no longer being maintained (last release in 2022). From [this thread](https://github.com/selectize/selectize.js/issues/2205), it's suggested that [tom-select](https://github.com/orchidjs/tom-select), a fork of selectize that is more modern and moves away from jQuery, might be the way to go. And it does seem to be maintained with recent commits as of this writing in early 2026.
+    - NOTE: This library is no longer being maintained (last release in 2022). From [this thread](https://github.com/selectize/selectize.js/issues/2205), it's suggested that [tom-select](https://github.com/orchidjs/tom-select), a fork of selectize that is more modern and moves away from jQuery, might be the way to go. And it does seem to be maintained with recent commits as of this writing in early 2026. We are starting our slow transition away from jQuery, so that sounds like a good plan.
 - three.js: 0.160.1
     - Download: https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js
     - Changelog: https://github.com/mrdoob/three.js/releases
