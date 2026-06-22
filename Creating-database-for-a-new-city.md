@@ -2,7 +2,7 @@ This is intended to be a nearly comprehensive guide for how to download a new ci
 
 ## Prepare the road network using QGIS
 
-#### Downloading road network data
+### Downloading road network data
 There are a few options for downloading road network data from OSM. Below are a few I've found, in increasing order of complexity. However the easier ones have upper limits to how much data can be downloaded at once, so if you're downloading data for a very large area you may need to use a more complicated option.
 
 1. https://extract.bbbike.org/ is the easiest option. Just make a bounding box that encompasses the entire city (but try to make it as small as possible while still getting the whole city). You can see the boundaries of a city using lots of different tools, including Google Maps. I generally use OSM XML 7z format, though the file can be quite large for bigger cities. An ESRI Shapefile is more compact, but I usually find weird errors in Shapefiles from bbbike. Right after importing the street data into QGIS, I usually export it again as a Shapefile locally to improve performancein QGIS. Note that on the [bbbike status page](https://download.bbbike.org/osm/extract/) you can get a link back to your map so that you can download it in a different format (really useful if you carefully sculpted around city boundaries).
@@ -19,21 +19,21 @@ There are a few options for downloading road network data from OSM. Below are a 
           --write-pbf <output-file>.pbf
         ```
 
-#### Downloading data on city limits / neighborhoods
+### Downloading data on city limits / neighborhoods
 - First try and find the data available for download on the city's website. This was super easy for DC, as they have a big open data initiative, but other places (especially smaller places like Newberg, OR) may not have that data readily available for download online. If you can't find it online, it is best to contact the city to ask for this information, because I can't imagine how they wouldn't have those files somewhere.
 - If you need to get in touch with the city, you can try and find the boundary data elsewhere on the internet in the meantime. This is the site I've used for this: https://osm-boundaries.com/. I've found that the boundary data can also be out of date (can cross-reference with what the boundary looks like in Google Maps). If the boundary in this open dataset seems to match up with Google Maps exactly, I wouldn't worry so much about getting the exact data from the city government.
 
-#### Install QGIS
+### Install QGIS
 https://www.qgis.org/en/site/forusers/download.html
 
-#### Importing a shapefile into QGIS
+### Importing a shapefile into QGIS
 Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 
-#### Make sure projection is EPSG:4326, WGS 84
+### Make sure projection is EPSG:4326, WGS 84
 - Check the CRS (coordinate reference system) by going to the properties for each layer you add and checking the Information tab
 - If the CRS is not EPSG:4326, WGS 84, exit the properties, right click on the layer and choose Export -> Save Features As... Pick the correct CRS there. This will tranform the shapefile and save a new version in the correct CRS.
 
-#### Create neighborhoods if we have none, or split up neighborhoods if they are too large
+### Create neighborhoods if we have none, or split up neighborhoods if they are too large
 <details>
     <summary>You'll only need to do this if you can't track down a dataset with neighborhoods for the city or if the neighborhoods you have turn out to be way too large (in the sum of the lengths of the streets). For neighborhoods that are too large, I typically wait until I get to the end of the process, then check the sum of the lengths of the streets in the neighborhood. Then I will start from the beginning, splitting up the neighborhoods that are too large on the 2nd attempt. I start over just to prevent us from splitting up neighborhoods that we don't need to. Click the arrow to expand if you need to do this.</summary>
 
@@ -49,15 +49,15 @@ Go to Layer -> Add layer -> Add vector layer, and find the .shp file
 - If you want to split the polygon into more parts, you can continue to do so! Just follow the same process again to split one of those smaller polygons into two even smaller ones.
 </details>
 
-#### Cleaning up neighborhood geometries
+### Cleaning up neighborhood geometries
 <details>
     <summary><p>NOTE: This section is new and is a result of some experimenting that I've been doing. It requires a lot of refinement. My goal while creating databases for the next few cities is to refine an algorithmic process for this. I'm really just listing a few tools that can be helpful below. This process can also be time consuming, so it's best to try and time box the process unless the quality of the boundaries is especially important.</p></summary>
 
 The problem: The neighborhood boundary data that we download often has small errors in it. Neighborhoods may overlap with each other slightly, or they may have small gaps between them, etc. Something like a small gap between two neighborhoods can be an issue if a road geometry happens to run through that gap; if it runs parallel to the gap, a large portion of the street could be excluded from our database.
 
 Some tools that can help to check for errors in the neighborhoods:
+1. "Topology checker" plugin (my preferred tool). Install the plugin and then go to Vector -> Topology Checker. I used this one more than anything else. I think that this is from a plugin that you have to specifically add, but it's easy to do from the plugin menu. I usually added checks for "must not overlap", "must not have gaps", "must not have duplicates", and "must not have invalid geometries".
 1. "Check Validity" tool. Try with both the GEOS and QGIS options, each of them can catch different errors in my experience. Might want to use in conjunction with the "Fix geometries" tool.
-1. "Topology checker" plugin. Install the plugin and then go to Vector -> Topology Checker. I used this one more than anything else. I think that this is from a plugin that you have to specifically add, but it's easy to do from the plugin menu. I usually added checks for "must not overlap", "must not have gaps", "must not have duplicates", and "must not have invalid geometries".
 1. "Check Geometries" plugin. Install the plugin and then go to Vector -> Check Geometries. Probably want to check all the "geometry" options. Assuming some of the "topology" options could be useful too.
 
 Some tools to try out, where the order to use them in _may_ be close to correct:
@@ -68,20 +68,20 @@ Some tools to try out, where the order to use them in _may_ be close to correct:
 1. "v.clean" tool with the "rmdupl" option. This one can help to get rid of overlaps between neighborhoods. I thought that when I did this the first time that it just did exactly what I wanted, but the second time I used it, it actually made one or more new polygons out of the overlapping areas instead of dealing with them in a more automated way. The easiest way to deal with these cases is to delete all of the tiny sliver polygons, then use the vertex tool to remove a bunch of vertices around the area, and hopefully the polygons will line up correctly again. There are also tools I didn't try that could help to remove sliver polygons. Needs more testing.
 </details>
 
-#### Create a new unique index for the regions
+### Create a new unique index for the regions
 - Go to the properties for the region layer -> Fields -> Field Calculator
 - Give the output field the name `region_id`, choose row number to output and click Ok.
 ![](images/field-calculator-street.png)
 
-#### Import the street data
+### Import the street data
 If it is in shapefile format, you should be able to just import the roads.shp file. If it is in the OSM format, you should be able to select just the "lines" (shouldn't need the multilinestrings).
 
-#### Remove streets outside the city
+### Remove streets outside the city
 This isn't strictly necessary, but you will definitely want to do it for large cities (or if you just requested the road network for a very large bounding box). It will drastically improve the running time of the algorithm that splits streets at intersections. You can do this by selecting features by area and deleting them.
 
 Just make sure to check every time you highlight some streets to verify that none of them are actually part of the road network of the city. A caveat: if a street only intersects a neighborhood polygon just a tiny bit near it's endpoint, it is actually best to just delete that street. That little tiny piece of a street would end up being a street that someone has to audit, and it is a bit of a confusing experience for the user.
 
-#### Filter the streets
+### Filter the streets
 - In QGIS, right click on the polylines layer and click on "Filter"
 - Add this line 
     ```
@@ -94,35 +94,35 @@ Just make sure to check every time you highlight some streets to verify that non
     ```
 - NOTE if you downloaded data in another format, the attribute might be called "type" instead of "highway".
 
-#### Check that we aren't missing important streets
+### Check that we aren't missing important streets (visual spot check)
 - In QGIS, add a Google Maps layer by right-clicking on XYZ Tiles -> New Connection. Name it "Google Maps". The URL is `https://mt0.google.com/vt/lyrs=m&x={x}&y={y}&z={z}`. Set Max. Zoom Level to 19.
 - Make sure that the streets are overlaid on Google Maps, and look around for streets that are not in our road network that look like they are streets according to Google.
 - As you find such streets, take a look at those streets in GSV. If the streets are clearly alleyways that we wouldn't want users to audit, you can move on to another street.
 - Try to sample around the city and look for streets that seem like they would be large enough that they should be included. It's also helpful to look for areas where the streets that are included or not look sort of random.
 - TODO what exactly should we do in this situation? It might depend on the scope of the problem and size of the city. We might just manually include streets that we realize should be there. Maybe we go back and fix those streets in OSM and do the data import again later. Or maybe we just include all the "service road" or "alley" streets in cities where the data looks particularly messed up.
 
-#### Split lines along intersections
+### Split lines along intersections
 - Processing -> Toolbox -> Vector overlay tools -> Split with lines (use roads for input _and_ split layers)
 
-#### Make sure we don't lose parts of streets that run along city boundary
+### Make sure we don't lose parts of streets that run along city boundary
 City boundaries often run approximately along a road. Due to slight discrepancies between OSM and your neighborhood geometry data source, along with errors in converting between coordinate systems, this can mean that roads along the edge of a city can be partially inside the city and partially outside. Or they might be entirely outside the boundary by just a few meters. Either way, it's likely that whoever is auditing the streets in the city will want those roads included in the dataset! _NOTE: Although this can happen on the boundaries between neighborhoods as well, the downsides aren't as bad because we still have the data in our system. Plus that would be way more boundaries to fix when setting up a database. It might be worth doing if the city is small or you care a lot about the data quality on a granular level_.
 - Increase the pixel width of the streets, making it easier to see when they are outside the boundary.
 - Look carefully around the city boundary for streets running parallel to the edge. Anywhere where the street falls outside the boundary, use the `Vertex tool` to edit the neighborhood boundary to add a bit of a buffer to include the street fully.
 - One way to make finding the places where segments are missing might be to run the next step (using the `Intersection` tool), hiding the original street layer, then increasing the pixel width of the streets. You should be able to see gaps in the streets, which will tell you where to adjust the neighborhood boundaries. Once they're all fixed, you can run the following step again with the updated polygons.
 - NOTE: This is also a good time to remove streets along the boundary where only a tiny piece of it would be inside the city. This reduces the number of tiny segments assigned to users.
 
-#### Filter within city limits and apply `region_id` to streets
+### Filter within city limits and apply `region_id` to streets
 - Go to Vector -> Geoprocessing tools -> Intersection
 - Input layer should be the newly split roads, overlay layer the neighborhood polygons
 
-#### Make sure you have single-linestrings not multi-linestrings
+### Make sure you have single-linestrings not multi-linestrings
 Use the Processing -> Toolbox -> Vector geometry -> Multipart to Singleparts
 
-#### Create a new unique index for the streets
+### Create a new unique index for the streets
 - Go to the properties for the streets layer -> Fields -> Field Calculator
 - Give the output field the name `road_id`, set output type to integer, set the expression to `@row_number`, and click Ok.
 
-#### Create a blank schema in your db:
+### Create a blank schema in your db:
 Make sure you have psql version 16.2. Our schema was created using that version psql. We may not be able to restore database dumps created using a vastly different version of psql.
 
 Note: if this is not someone internal who's making the db, then makes sure to initialize the `sidewalk_login` schema by running `pg_restore -U sidewalk -Fc -d sidewalk /opt/sidewalk_init_users-dump` in the db container.
@@ -133,7 +133,7 @@ From the root SidewalkWebpage directory, run the following (where `new_city_name
 make create-new-schema name=sidewalk_<new_city_name>
 ```
 
-#### Put the data in the database
+### Put the data in the database
 - Connect your database to QGIS by going to Layer -> Add Layer -> Add PostGISLayers... Use "sidewalk" as the user and pw.
 - Go to Database -> DB Manager -> DB Manager -> PostGIS -> sidewalk -> `sidewalk_<new-city-name>`
 - Click on Import Layer/File, choose the layer with your roads, put it in the `sidewalk_<new-city-name>` schema, call it `qgis_road`, fill in the primary key with `road_id`, make sure to check "Do not promote to multi-part".
@@ -143,19 +143,20 @@ make create-new-schema name=sidewalk_<new_city_name>
 I've written a handy script to do this! Simply run `make fill-new-schema`. It will prompt you for a few parameters. Some notes on those below:
 * Region data source: try to use a URL or an email address if someone manually created them
 * Region name column: if you don't have region names ready, you could use the `region_id` column for now and update manually later
-* Regions to include/exclude: I'll be adding scripts to do these after the fact in the future and will link to them from here
+* Regions to include/exclude: If you're not sure now, you can hide/reveal regions later using `make reveal-or-hide-neighborhoods`
 
 ## Run the site for the first time!
-* If you're Mikey, load the dev env for a different city and sign in to your Project Sidewalk account.
+* If you're part of the Project Sidewalk team, and this city is meant to be added to our brought online like the rest of our cities, **first load the dev env for a different city and sign in** to your Project Sidewalk account. We need to do this so that any logs that are created while testing in your dev environment have a corresponding user that already exists in the production `sidewalk_login` schema.
 * Check a few configs in the database. Below are the entries that should be updated to see most of the functionality for the website:
     * double check the following, which should have been set reasonably from the `fill-new-schema` script: open_status (fully or partially), city_center_lat/lng, and southwest/northeast_boundary_lat/lng
     * excluded_tags: Copy from the most similar city (we're using Pittsburgh's set by default). Unfortunately, you'll need to take into account any changes to the tags since the dump was created, which you can do by checking which evolution file we're at and seeing what new ones have been added). Later on, you'll want to check the Explore page and look at the list for every label type to make sure that no tags are being included incorrectly.
-* Add the English name for the city in the `conf/messages` file. Add the state and country names if they are not already there. Then enter each name into Google Translate to see if a specific entry should be added to the files for any other languages.
-* There are just a few configs to add in the `conf/cityparams.conf` file. Mostly just things like the URL, etc. Instructions for the Google Analytics ID are below, and can be skipped for now.
+* In Claude Code, ask it to add the configs for a new city. I've created [a skill](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/.claude/skills/add-city-configs/SKILL.md) for it, so it should do everything correctly. Note that the Google Analytics ID will be filled in in a later step. Some things to spot check:
+    * All languages that need translations have them
+    * The URL is set the way you want in `conf/cityparams.conf`
 * In the `docker-compose.yml`, set the `DATABASE_USER` to `sidewalk_<new-city-name>` and the `SIDEWALK_CITY_ID` to the new one that you created in the `cityparams.conf`. Run `make dev` and `npm start`.
-* Visit the landing page using the same browser where you're signed in in your dev environment, but don't visit the Explore page quite yet! Verify that the map is panned to the correct city, and that the neighborhood names and such look correct. Now is the time to mess with the `default_map_zoom` in the `config` table to get the maps looking just right.
+* Visit the landing page using the same browser where you're signed in in your dev environment, but don't visit the Explore page quite yet! Verify that the map is panned to the correct city, and that the neighborhood names and such look correct. Now is the time to mess with the `default_map_zoom` in the `config` table to get the maps looking just right. Note that you'll need to clear the Play cache from the Admin page every time you update the map zoom in the `config` table.
 
-## Optional: Filter for streets in boundary separate from neighborhoods
+## Optional: Filter for streets in a non-neighborhood boundary
 <details>
     <summary>We often start off working on just a subset of streets around transit stations, for example. In this case, we'll be given a different set of region boundaries for it, and we want to only reveal those streets.</summary>
 * Use the "extract by location" tool back in qgis. Extract features from your finished street layer, comparing to features from your given boundary. Check the "intersect" box.
@@ -180,7 +181,7 @@ I've written a handy script to do this! Simply run `make fill-new-schema`. It wi
 </details>
 
 ## Removing streets with no imagery
-* Create a CSV from the following query, naming it `street_edge_endpoints.csv`. Note that if you are starting with only a subset of the neighborhoods, you probably want to filter for just those regions in this query.
+* Create a CSV from the following query, naming it `street_edge_endpoints.csv` and saving it in the root project directory. Note that if you are starting with only a subset of the neighborhoods, you'll want to filter for just those regions in this query.
     ```
     SELECT street_edge.street_edge_id, region_id, x1, y1, x2, y2, geom
     FROM street_edge
@@ -188,7 +189,7 @@ I've written a handy script to do this! Simply run `make fill-new-schema`. It wi
     WHERE street_edge.deleted = FALSE
         AND street_edge.street_edge_id <> (SELECT tutorial_street_edge_id FROM config);
     ```
-* Run the `check_streets_for_imagery.py` file (`python2 check_streets_for_imagery.py`). Depending on the city, this could take a very long time. You can leave it to run in the background. But it will occasionally fail to connect with the Google Maps servers and quit. Just restart the script and it will start from where it left off. When it is completely finished, you will have a CSV named `db/scripts/streets_with_no_imagery.csv`.
+* Run the `check_streets_for_imagery.py` file (`python2 check_streets_for_imagery.py`). Depending on the city, this could take a very long time. You can leave it to run in the background. But it may occasionally fail to connect with the Google Maps servers and quit. Just restart the script and it will start from where it left off. When it is completely finished, you will have a CSV named `db/scripts/streets_with_no_imagery.csv`.
 * Run the following script to mark the streets with no imagery as deleted, remove their entries from the `street_edge_priority` table, and wipe the `region_completion` table so that it will repopulate with the correct distances.
     ```
     make hide-streets-without-imagery
@@ -199,7 +200,7 @@ I've written a handy script to do this! Simply run `make fill-new-schema`. It wi
 * You'll need to create a new Google Analytics ID for this city (if you're working on our team). Log in to [Google Analytics](https://analytics.google.com/), click on "Admin" in the bottom left, create a new account and call it "Project Sidewalk \<new-city-name\>". Try to copy the same setup parameters as for the other accounts. Once you create the account you should get a new ID that you can add to the `cityparams.conf` file. You'll need to make a separate property for the prod and test server. When you create a property, you'll then create a data stream; the data stream is what will give you your Google Analytics ID.
 * You'll need to log in to the [Google Cloud Console](https://console.cloud.google.com/), click on APIs & Services -> Credentials. Click on the main API key, and add the future URLs for the test and prod servers to the list of websites that can be used with the API key.
 * Once you've made the changes above, you can visit the audit page and test to make sure the entire site works.
-* Finally you'll then want to fill in any remaining params in the `config` table.
+* Finally you'll then want to fill in any remaining params in the `config` table (though this can be done after the db is live).
     * `update-offset-hours` can be set to any integer, we just use it to spread out work on the server. I have a spreadsheet that I'm using to organize this [here](https://docs.google.com/spreadsheets/d/1l1S14m35sQADGKhF5lLUJIOPQ2zZkBHO3_-n0k0mj5w/edit?gid=610993286#gid=610993286).
 * Now is probably a good time to add the configs for the new city to the [Troubleshooting](Troubleshooting-Dev-Environment) wiki page.
 
