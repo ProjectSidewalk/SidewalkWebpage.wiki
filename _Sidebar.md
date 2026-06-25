@@ -22,7 +22,7 @@
 
 [Editor Setup](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/editor-setup.md)
 
-[Description of Logged Events](Descriptions-of-Logged-Events)
+[Description of Logged Events](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/logged-events.md)
 
 [Revealing/Hiding Regions](Revealing-hiding-regions)
 
@@ -36,7 +36,7 @@
 
 [Deploying to the Server](Deploying-code-to-the-server)
 
-[Editing the Tutorial](Editing-the-Tutorial)
+[Editing the Tutorial](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/public/javascripts/SVLabel/src/onboarding/README.md)
 
-[Developer Notes](Developer-notes)
+[Developer Notes](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/data-notes.md)
 </details>
