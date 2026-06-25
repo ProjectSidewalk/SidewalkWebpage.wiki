@@ -1,3 +1,6 @@
+We will likely be removing/deleting this in favor of our APIDocs: https://projectsidewalk.org/api
+
+---
 This likely won't be the final form or location for our API documentation, but I am at least going to include my answers to peoples' questions about our API here so I don't have to do the work of explaining multiple times. And then we can use this info to [create formal documentation](https://github.com/ProjectSidewalk/SidewalkWebpage/issues/2754) sometime soon.
 
 #### How does clustering work for /attributes and /attributesWithLabels
