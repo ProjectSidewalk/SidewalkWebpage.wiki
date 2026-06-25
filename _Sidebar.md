@@ -30,7 +30,7 @@
 
 [Adding New Road Geometries](Adding-New-Road-Geometries-to-a-Database)
 
-[Adding a New Language](Adding-a-New-Language)
+[Adding a New Language](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/internationalization.md)
 
 [Creating a New Database](Creating-database-for-a-new-city)
 

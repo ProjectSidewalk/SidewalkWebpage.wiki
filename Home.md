@@ -45,4 +45,6 @@ To contribute code, follow these steps:
 1. Set up your dev environment by following [`docs/dev-environment.md`](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/dev-environment.md) in the repo.
 2. Pick an issue to work on, then follow [`CONTRIBUTING.md`](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/CONTRIBUTING.md).
 
+📚 **Developer documentation now lives in the repository.** See [Where documentation lives](https://github.com/ProjectSidewalk/SidewalkWebpage#where-documentation-lives) for the repo-vs-wiki split — the wiki keeps operational runbooks, city-deployment/GIS guides, and visual tutorials.
+
 Otherwise, you can click on the pages to the right of this text area to get started (under the 'Pages' menu).
