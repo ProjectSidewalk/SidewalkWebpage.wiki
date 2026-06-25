@@ -38,7 +38,5 @@
 
 [Editing the Tutorial](Editing-the-Tutorial)
 
-[How to Create a GIF](How-to-create-a-gif)
-
 [Developer Notes](Developer-notes)
 </details>
