@@ -16,17 +16,17 @@
 
 [Contributing Code](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/CONTRIBUTING.md)
 
-[Style Guide](Style-Guide)
+[Style Guide](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/style-guide.md)
 
 [Troubleshooting Dev Env](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/dev-environment.md#troubleshooting)
 
-[Developing With IntelliJ IDEA](Developing-with-IntelliJ-IDEA)
+[Editor Setup](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/editor-setup.md)
 
 [Description of Logged Events](Descriptions-of-Logged-Events)
 
 [Revealing/Hiding Regions](Revealing-hiding-regions)
 
-[Upgrading libraries](Upgrading-libraries)
+[Upgrading libraries](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/upgrading-libraries.md)
 
 [Adding New Road Geometries](Adding-New-Road-Geometries-to-a-Database)
 
