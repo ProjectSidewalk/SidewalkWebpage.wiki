@@ -12,13 +12,13 @@
     <h3>Developer Resources</h3>
 </summary>
 
-[Dev Environment Setup](Dev-Environment-Setup)
+[Dev Environment Setup](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/dev-environment.md)
 
-[Contributing Code](Process-for-contributing-new-code)
+[Contributing Code](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/CONTRIBUTING.md)
 
 [Style Guide](Style-Guide)
 
-[Troubleshooting Dev Env](Troubleshooting-Dev-Environment)
+[Troubleshooting Dev Env](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/dev-environment.md#troubleshooting)
 
 [Developing With IntelliJ IDEA](Developing-with-IntelliJ-IDEA)
 

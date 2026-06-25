@@ -202,7 +202,7 @@ I've written a handy script to do this! Simply run `make fill-new-schema`. It wi
 * Once you've made the changes above, you can visit the audit page and test to make sure the entire site works.
 * Finally you'll then want to fill in any remaining params in the `config` table (though this can be done after the db is live).
     * `update-offset-hours` can be set to any integer, we just use it to spread out work on the server. I have a spreadsheet that I'm using to organize this [here](https://docs.google.com/spreadsheets/d/1l1S14m35sQADGKhF5lLUJIOPQ2zZkBHO3_-n0k0mj5w/edit?gid=610993286#gid=610993286).
-* Now is probably a good time to add the configs for the new city to the [Troubleshooting](Troubleshooting-Dev-Environment) wiki page.
+* Now is probably a good time to add the new city to the City IDs table in [`docs/dev-environment.md`](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/dev-environment.md#city-ids) (and `conf/cityparams.conf`, the source of truth).
 
 
 ## Get a server set up with this database
