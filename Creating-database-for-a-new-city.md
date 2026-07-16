@@ -238,7 +238,7 @@ This is section is only necessary if the goal of setting up this database is to 
 * Make sure the production server is set up before setting up the pano scraper.
 * Log on to the `sftp` UW server (ask Mikey how to get on it) and create a new directory for the city.
 * In your own file system, create a file called `log.csv` with the same headers we have for the scraper logs for other cities. Make sure the file does not end in a newline with the command `truncate -s -1 log.csv`.
-* On the SFTP server with the panos, create a new directory `sidewalk_panos/Panoramas/scrapes_dump_<city-name>`.
+* On the SFTP server with the panos, create a new directory `sidewalk_panos/Panoramas/<city-id>`.
 * Optionally, `chmod 775 <new-dir-name>` to match the others.
 * In that directory, run `put /<local>/<path>/<to>/log.csv` to upload that file to the remote server.
 * Log on to the EC2 Instance (ask Mikey how to get on it). Edit the `/var/spool/cron/crontabs/ubuntu` and add a new entry for the new city. Just copy one of the other commands and change the storage location on the sftp server and the new city's URL.
