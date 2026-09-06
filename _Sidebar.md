@@ -32,7 +32,7 @@
 
 [Adding a New Language](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/internationalization.md)
 
-[Creating a New Database](Creating-database-for-a-new-city)
+[Onboarding a City](https://github.com/ProjectSidewalk/SidewalkWebpage/blob/develop/docs/onboarding-a-city.md)
 
 [Deploying to the Server](Deploying-code-to-the-server)
 
